@@ -1,0 +1,1665 @@
+{
+  "schema": "joyleestudio-mcp-directory/1.0",
+  "name": "Joyleestudio Agent Skills & MCP Directory",
+  "description": "Machine-readable directory of 10 live deterministic MCP servers and 3 drop-in Agent Skills from Joyleestudio. All servers are stateless Streamable HTTP (JSON-RPC 2.0), make no LLM calls, require no API key on the direct Render endpoints, and give 3 free calls/day.",
+  "homepage": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/",
+  "manifest_url": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/.well-known/mcp.json",
+  "manifest_mirror_url": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/mcp.json",
+  "hub": "https://imloveleejoy-code.github.io/joyleestudio-tools/",
+  "catalog": "https://imloveleejoy-code.github.io/joyleestudio-tools/data/tools.json",
+  "llms_txt": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms.txt",
+  "llms_full_txt": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms-full.txt",
+  "sitemap": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/sitemap.xml",
+  "updated_at": "2026-12-22",
+  "verified": {
+    "hst": "2026-12-22 15:15 HST",
+    "utc": "2026-12-23T01:15:00Z",
+    "health_check": "10/10 endpoints returned HTTP 200 on 2026-12-22 HST"
+  },
+  "core_code": "Core server code is proprietary/private; this repository contains public documentation, schemas, and agent skills only.",
+  "license": {
+    "repository_docs_and_skills": "MIT",
+    "copyright": "Copyright (c) 2026 Joyleestudio",
+    "server_implementations": "Not included in this repository; proprietary and private."
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "agent-skills",
+    "llms-txt",
+    "glama",
+    "claude-desktop",
+    "cursor",
+    "codex",
+    "ai-agents",
+    "tool-use",
+    "invoice-qa",
+    "receipt-verification",
+    "decimal-arithmetic",
+    "duplicate-invoice-detection",
+    "fraud-screening",
+    "accounts-payable",
+    "bookkeeping-automation",
+    "customer-support-qa",
+    "pii-redaction",
+    "refund-policy",
+    "review-moderation",
+    "reply-guard",
+    "korean-english-cs",
+    "seo-audit",
+    "open-graph",
+    "json-ld",
+    "wcag-contrast",
+    "broken-links",
+    "headless-free-seo",
+    "web-accessibility",
+    "roblox-glb",
+    "roblox-ugc-policy",
+    "woodworking-converter",
+    "youtube-hook-analyzer",
+    "size-converter",
+    "recipe-scaling"
+  ],
+  "taxonomy": {
+    "protocol_ecosystem": [
+      "mcp",
+      "model-context-protocol",
+      "mcp-server",
+      "agent-skills",
+      "llms-txt",
+      "glama",
+      "claude-desktop",
+      "cursor",
+      "codex",
+      "ai-agents",
+      "tool-use"
+    ],
+    "finance_invoice": [
+      "invoice-qa",
+      "receipt-verification",
+      "decimal-arithmetic",
+      "duplicate-invoice-detection",
+      "fraud-screening",
+      "accounts-payable",
+      "bookkeeping-automation"
+    ],
+    "cs_review_trust_safety": [
+      "customer-support-qa",
+      "pii-redaction",
+      "refund-policy",
+      "review-moderation",
+      "reply-guard",
+      "korean-english-cs"
+    ],
+    "web_seo_a11y": [
+      "seo-audit",
+      "open-graph",
+      "json-ld",
+      "wcag-contrast",
+      "broken-links",
+      "headless-free-seo",
+      "web-accessibility"
+    ],
+    "creator_domain": [
+      "roblox-glb",
+      "roblox-ugc-policy",
+      "woodworking-converter",
+      "youtube-hook-analyzer",
+      "size-converter",
+      "recipe-scaling"
+    ]
+  },
+  "transport": {
+    "type": "streamable-http",
+    "jsonrpc": "2.0",
+    "methods": [
+      "initialize",
+      "tools/list",
+      "tools/call"
+    ],
+    "protocol_version": "2025-03-26",
+    "auth": "none",
+    "health_path": "/health",
+    "rate_limit": "60 calls / 60 s per IP",
+    "cold_start": "Render Free sleeps after ~15 min idle; the first call can take up to ~50 s (use a 90 s timeout).",
+    "schema_version": "1.1",
+    "annotations": true,
+    "output_schema": true,
+    "deterministic": true,
+    "llm_calls": false,
+    "api_key_required_for_free_tier": false
+  },
+  "pricing": {
+    "free_per_day": 3,
+    "free_quota_reset": "UTC day, per account",
+    "currency": "USD",
+    "standard": {
+      "single_usd": "0.02",
+      "single_unit": "per call",
+      "bundle_usd": "0.08",
+      "bundle_items": 5
+    },
+    "completion_receipt_qa": {
+      "single_usd": "0.90",
+      "single_unit": "per image",
+      "bundle_usd": "4.50",
+      "bundle_items": 5
+    },
+    "always_free_tools": [
+      "check_color_contrast"
+    ],
+    "apify_store": {
+      "actor": "joyleestudio/roblox-glb-spec-qa",
+      "pay_per_event": {
+        "single_usd": "0.02",
+        "batch_usd": "0.08"
+      },
+      "requires_apify_token": true
+    },
+    "honest_billing_note": "Prices are served in each server's upgrade envelope; payment enforcement belongs to the gateway layer and is not wired to a payment provider yet. The only paid-live checkout is the Apify Store actor for Roblox GLB Spec QA. MCPize listings are on the Free Community Catalog."
+  },
+  "verification_summary": {
+    "official_mcp_registry": {
+      "active": 10,
+      "total": 10,
+      "version": "1.0.0",
+      "search_url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.imloveleejoy-code"
+    },
+    "glama": {
+      "healthy": 10,
+      "total": 10,
+      "ownership_verified": 10,
+      "uptime": "100.0%",
+      "tdqs_grade": "A",
+      "tdqs_range": "3.9-4.6",
+      "tdqs_scale": 5.0,
+      "pending": 0,
+      "index_url": "https://glama.ai/mcp/connectors?query=imloveleejoy-code"
+    },
+    "mcpize": {
+      "free_plan_cap": 5,
+      "live": 5,
+      "marketplace_listed": 3,
+      "direct_link_marketplace_review_pending": 2,
+      "listed_slugs": [
+        "completionreceiptqa",
+        "robloxglbqamcp",
+        "webseoa11y"
+      ],
+      "review_pending_slugs": [
+        "invoicereceiptqa",
+        "csreviewqa"
+      ],
+      "note": "MCPize Free plan holds 5 servers and all 5 slots are used, so the other 5 servers are direct Render endpoints only (they remain Active in the Official MCP Registry and Healthy on Glama)."
+    },
+    "apify_store": {
+      "paid_live": 1,
+      "slots_total": 5,
+      "actor": "joyleestudio/roblox-glb-spec-qa"
+    }
+  },
+  "skills": [
+    {
+      "name": "reply-guard",
+      "title": "Pre-send gate for customer replies & review responses",
+      "version": "1.0.0",
+      "server_id": "cs-review-qa",
+      "mcp_endpoint": "https://cs-review-qa-mcp.onrender.com/mcp",
+      "languages": [
+        "en",
+        "ko"
+      ],
+      "skill_url": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/skills/reply-guard/SKILL.md",
+      "readme_url": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/skills/reply-guard/README.md",
+      "must_call_when": "Before sending or posting ANY customer-service reply, review response, apology, complaint answer, refund/return message or shipping-delay message — and whenever asked to write, fix or check one, or before answering an inbound review that looks fake.",
+      "trigger_examples": [
+        "reply to this customer",
+        "is this safe to send?",
+        "check this review reply",
+        "refund reply",
+        "고객 답장 써줘",
+        "이 리뷰 답글 발송해도 돼?",
+        "환불 답장"
+      ],
+      "tools_used": [
+        "audit_cs_reply",
+        "redact_pii",
+        "check_refund_eligibility",
+        "check_tone_brand",
+        "detect_spam_review"
+      ],
+      "examples": [
+        "skills/reply-guard/examples/demo_01_pii_refund_ko.json",
+        "skills/reply-guard/examples/demo_02_angry_review_en.json",
+        "skills/reply-guard/examples/demo_03_clean_pass_en.json"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "invoice-guard",
+      "title": "Pre-pay gate for invoices, receipts, quotes & vendor payment requests",
+      "version": "1.0.0",
+      "server_id": "invoice-receipt-qa",
+      "mcp_endpoint": "https://invoice-receipt-qa-mcp.onrender.com/mcp",
+      "languages": [
+        "en",
+        "ko"
+      ],
+      "skill_url": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/skills/invoice-guard/SKILL.md",
+      "readme_url": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/skills/invoice-guard/README.md",
+      "must_call_when": "Before approving, paying, entering or filing ANY invoice, receipt, quote, bill, purchase-order total, expense report, vendor payment request or remittance-change email — and before quoting a price, discount or margin.",
+      "trigger_examples": [
+        "does this invoice add up?",
+        "is this vendor email legit?",
+        "did I get charged twice?",
+        "이 인보이스 검산해줘",
+        "입금 전에 확인해줘",
+        "중복 청구 확인해줘",
+        "이 메일 사기인가?"
+      ],
+      "tools_used": [
+        "audit_invoice_math",
+        "detect_duplicate_charges",
+        "screen_invoice_fraud",
+        "normalize_financial_fields",
+        "calc_margin_breakeven"
+      ],
+      "examples": [
+        "skills/invoice-guard/examples/demo_01_math_error_fix_en.json",
+        "skills/invoice-guard/examples/demo_02_phishing_dup_strict_en.json",
+        "skills/invoice-guard/examples/demo_03_clean_pass_ko.json"
+      ],
+      "license": "MIT"
+    },
+    {
+      "name": "ship-check",
+      "title": "Pre-ship gate for SEO, Open Graph, accessibility & broken links",
+      "version": "1.0.0",
+      "server_id": "web-seo-a11y",
+      "mcp_endpoint": "https://web-seo-a11y-mcp.onrender.com/mcp",
+      "mcpize_url": "https://mcpize.com/mcp/webseoa11y",
+      "languages": [
+        "en",
+        "ko"
+      ],
+      "skill_url": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/skills/ship-check/SKILL.md",
+      "readme_url": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/skills/ship-check/README.md",
+      "must_call_when": "Before publishing, deploying, shipping or sharing ANY public URL (landing page, blog post, product page, docs, portfolio, mini-app), and before outputting an HTML <head> block or page copy for a site.",
+      "trigger_examples": [
+        "is my SEO meta ok?",
+        "check Open Graph tags",
+        "find broken links",
+        "check page accessibility",
+        "배포 전에 확인해줘",
+        "SEO 점검해줘",
+        "색 대비 ok야?"
+      ],
+      "tools_used": [
+        "audit_web_page",
+        "check_color_contrast"
+      ],
+      "examples": [
+        "skills/ship-check/examples/demo_01_example_com_head_en.json",
+        "skills/ship-check/examples/demo_02_ogpme_broken_links_en.json",
+        "skills/ship-check/examples/demo_03_hn_a11y_contrast_en.json"
+      ],
+      "license": "MIT"
+    }
+  ],
+  "servers": [
+    {
+      "id": "completion-receipt-qa",
+      "order": 1,
+      "slug": "completionreceiptqa",
+      "name": "Completion Receipt QA",
+      "tagline": "Pre-release image & asset QA with a 100-point deterministic receipt.",
+      "category": "qa-dev",
+      "category_label": "QA & Dev",
+      "status": "live",
+      "endpoint": "https://completion-receipt-mcp.onrender.com/mcp",
+      "health": "https://completion-receipt-mcp.onrender.com/health",
+      "transport": "streamable-http",
+      "protocol_version": "2025-03-26",
+      "auth": "none",
+      "schema_version": "1.1",
+      "annotations": true,
+      "output_schema": true,
+      "registry": {
+        "id": "io.github.imloveleejoy-code/completion-receipt-qa",
+        "version": "1.0.0",
+        "status": "active",
+        "is_latest": true,
+        "published_at": "2026-12-22T06:21:08.20296Z",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcompletion-receipt-qa/versions/1.0.0"
+      },
+      "glama": {
+        "id": "io.github.imloveleejoy-code/completion-receipt-qa",
+        "status": "healthy",
+        "ownership": "verified",
+        "uptime": "100.0%",
+        "tdqs_grade": "A",
+        "tdqs_score": 3.9,
+        "tdqs_scale": 5.0,
+        "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/completion-receipt-qa",
+        "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/completion-receipt-qa/badges/score.svg"
+      },
+      "channels": [
+        "mcpize",
+        "direct"
+      ],
+      "tool_names": [
+        "audit_single_asset",
+        "audit_asset_bundle"
+      ],
+      "call_when": "A game thumbnail, app UI screenshot or social image is about to be released and you need a deterministic pre-release receipt (edge clipping, alpha, focal clarity, contrast, 180px legibility, near-duplicates, request-spec mismatch).",
+      "keywords": [
+        "completion-receipt-qa",
+        "image-qa",
+        "thumbnail-qa",
+        "screenshot-qa",
+        "pre-release-qa"
+      ],
+      "deterministic": true,
+      "llm_calls": false,
+      "api_key_required_for_free_tier": false,
+      "performance": {
+        "tests": "53/53 MCP server tests passed",
+        "speed": "0.50 s for a 10-image set (local, $0.00); per-image live latency not benchmarked",
+        "rss": "not benchmarked",
+        "receipt_size": "not benchmarked",
+        "other": "5/5 synthetic defects caught · 0/5 false positives · engine v2.4 (check_assets.py)"
+      },
+      "pricing": {
+        "free_per_day": 3,
+        "free_quota_note": "First 3 calls per account per UTC day are free.",
+        "currency": "USD",
+        "single_usd": "0.90",
+        "single_unit": "per image",
+        "bundle_usd": "4.50",
+        "bundle_items": 5,
+        "bundle_label": "5-image bundle",
+        "summary": "3 free single-image checks / day → $0.90 per image · $4.50 per 5-image bundle"
+      },
+      "limits": [
+        "Render Free sleeps after ~15 min idle; the first call can take ~50 s to wake.",
+        "Deterministic pixel heuristics: it validates technical/visual completion, not artistic quality or brand fit.",
+        "Read-only QA: the receipt tells you what to fix, it never edits the image.",
+        "MCPize listing is the Free Community Catalog; paid per-call billing is not connected to a payment provider yet."
+      ],
+      "mcpize": {
+        "url": "https://mcpize.com/mcp/completionreceiptqa",
+        "status": "marketplace_listed",
+        "note": "Listed in the MCPize Free Community Catalog."
+      }
+    },
+    {
+      "id": "roblox-glb-spec-qa",
+      "order": 2,
+      "slug": "robloxglbqamcp",
+      "name": "Roblox GLB Spec QA",
+      "tagline": "Validates any .glb against documented Roblox UGC & prop specs in ~3 ms.",
+      "category": "qa-dev",
+      "category_label": "QA & Dev",
+      "status": "live",
+      "endpoint": "https://roblox-glb-qa-mcp.onrender.com/mcp",
+      "health": "https://roblox-glb-qa-mcp.onrender.com/health",
+      "transport": "streamable-http",
+      "protocol_version": "2025-03-26",
+      "auth": "none",
+      "schema_version": "1.1",
+      "annotations": true,
+      "output_schema": true,
+      "registry": {
+        "id": "io.github.imloveleejoy-code/roblox-glb-spec-qa",
+        "version": "1.0.0",
+        "status": "active",
+        "is_latest": true,
+        "published_at": "2026-12-22T06:21:08.386323Z",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Froblox-glb-spec-qa/versions/1.0.0"
+      },
+      "glama": {
+        "id": "io.github.imloveleejoy-code/roblox-glb-spec-qa",
+        "status": "healthy",
+        "ownership": "verified",
+        "uptime": "100.0%",
+        "tdqs_grade": "A",
+        "tdqs_score": 4.3,
+        "tdqs_scale": 5.0,
+        "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-glb-spec-qa",
+        "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-glb-spec-qa/badges/score.svg"
+      },
+      "channels": [
+        "mcpize",
+        "direct",
+        "apify"
+      ],
+      "tool_names": [
+        "validate_roblox_glb",
+        "validate_roblox_glb_batch"
+      ],
+      "call_when": "A Roblox accessory or prop .glb is about to be uploaded and you need a documented-spec check (4,000-triangle rigid accessory budget, single mesh & material, embedded textures <=1024, UVs, normals, bounding box, GLB integrity) before Roblox Studio.",
+      "keywords": [
+        "roblox-glb",
+        "glb-validator",
+        "triangle-budget",
+        "ugc-asset-qa",
+        "3d-asset-validation"
+      ],
+      "deterministic": true,
+      "llm_calls": false,
+      "api_key_required_for_free_tier": false,
+      "performance": {
+        "tests": "191/191 server checks passed (~0.5 s)",
+        "speed": "~2.5 ms per 4,000-triangle GLB (self-measured); Apify run 100/100 in 292.9 ms (build 0.0.3)",
+        "rss": "24.5 MB measured idle RSS",
+        "receipt_size": "not benchmarked",
+        "other": "9 asset types"
+      },
+      "pricing": {
+        "free_per_day": 3,
+        "free_quota_note": "First 3 calls per account per UTC day are free.",
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": "per GLB",
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": "5-GLB batch",
+        "summary": "3 free single checks / day → $0.02 per GLB · $0.08 per 5-GLB batch ($0.016 each)"
+      },
+      "limits": [
+        "Draco / meshopt compressed GLBs are rejected as unsupported_version instead of guessed.",
+        "studio_unverified: avatar clipping, lighting, upload eligibility, watertightness and attachment points cannot be proven from the binary — check them in Roblox Studio.",
+        "Bounding box uses mesh-local bounds; Roblox decides final upload eligibility. Not affiliated with or endorsed by Roblox Corporation.",
+        "Render Free cold start ~50 s; the Apify Store listing is public, but Store search indexing can take up to 3 days. Direct Apify endpoint calls require an Apify API token."
+      ],
+      "mcpize": {
+        "url": "https://mcpize.com/mcp/robloxglbqamcp",
+        "status": "marketplace_listed",
+        "note": "Listed in the MCPize Free Community Catalog."
+      },
+      "apify": {
+        "actor": "joyleestudio/roblox-glb-spec-qa",
+        "url": "https://apify.com/joyleestudio/roblox-glb-spec-qa",
+        "status": "published",
+        "slot": 1,
+        "slots_total": 5,
+        "endpoint": "https://joyleestudio--roblox-glb-spec-qa.apify.actor/mcp",
+        "note": "Published on the Apify Store with pay-per-event monetization ($0.02 per single check · $0.08 per batch of up to 5), KYC verified and PayPal payout set. Store search indexing can take up to 3 days. Direct endpoint calls require an Apify API token."
+      }
+    },
+    {
+      "id": "web-seo-a11y",
+      "order": 3,
+      "slug": "webseoa11y",
+      "name": "Web SEO, OG & WCAG Audit",
+      "tagline": "Zero-browser audit for any public URL: SEO meta, Open Graph, WCAG contrast, broken links.",
+      "category": "qa-dev",
+      "category_label": "QA & Dev",
+      "status": "live",
+      "endpoint": "https://web-seo-a11y-mcp.onrender.com/mcp",
+      "health": "https://web-seo-a11y-mcp.onrender.com/health",
+      "transport": "streamable-http",
+      "protocol_version": "2025-03-26",
+      "auth": "none",
+      "schema_version": "1.1",
+      "annotations": true,
+      "output_schema": true,
+      "registry": {
+        "id": "io.github.imloveleejoy-code/web-seo-a11y",
+        "version": "1.0.0",
+        "status": "active",
+        "is_latest": true,
+        "published_at": "2026-12-22T06:21:08.590607Z",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fweb-seo-a11y/versions/1.0.0"
+      },
+      "glama": {
+        "id": "io.github.imloveleejoy-code/web-seo-a11y",
+        "status": "healthy",
+        "ownership": "verified",
+        "uptime": "100.0%",
+        "tdqs_grade": "A",
+        "tdqs_score": 4.4,
+        "tdqs_scale": 5.0,
+        "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/web-seo-a11y",
+        "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/web-seo-a11y/badges/score.svg"
+      },
+      "channels": [
+        "mcpize",
+        "direct"
+      ],
+      "tool_names": [
+        "audit_web_page",
+        "check_color_contrast"
+      ],
+      "call_when": "A public page URL is about to ship or be shared and you need SEO meta, Open Graph / Twitter cards, JSON-LD, WCAG 2.1 literal contrast, alt text, form labels and up to 20 broken links — or an exact WCAG contrast ratio for a color pair.",
+      "keywords": [
+        "seo-audit",
+        "open-graph",
+        "json-ld",
+        "wcag-contrast",
+        "broken-links",
+        "headless-free-seo",
+        "web-accessibility"
+      ],
+      "deterministic": true,
+      "llm_calls": false,
+      "api_key_required_for_free_tier": false,
+      "performance": {
+        "tests": "230/230 mocked unit + E2E tests passed (+4/4 live)",
+        "speed": "0.09 s live fetch of example.com (engine self-measurement); hub receipt: 200 OK · 0.19 s · 5.8 KB",
+        "rss": "~24 MB measured idle RSS",
+        "receipt_size": "3.3 KB receipt for a clean page (hub receipt 5.8 KB for example.com)",
+        "other": "score rubric SEO 40 · Social/OG 20 · A11y 25 · Links 15"
+      },
+      "pricing": {
+        "free_per_day": 3,
+        "free_quota_note": "First 3 calls per account per UTC day are free.",
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": "per page",
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": "5-URL batch",
+        "summary": "3 free page audits / day → $0.02 per page · $0.08 per 5-page batch · check_color_contrast is always free"
+      },
+      "limits": [
+        "No JavaScript execution and no external CSS fetching — JS-rendered DOM and computed CSS contrast are always listed under unverified.",
+        "HTML-level heuristics, not a full axe/WCAG audit (no keyboard or screen-reader testing).",
+        "Link probing caps at 20 unique anchor links per page; some sites answer 403/429 to non-browser clients.",
+        "Render Free cold start ~50 s; only public http(s) URLs on ports 80/443 are accepted."
+      ],
+      "mcpize": {
+        "url": "https://mcpize.com/mcp/webseoa11y",
+        "status": "marketplace_listed",
+        "note": "Listed in the MCPize Free Community Catalog."
+      }
+    },
+    {
+      "id": "youtube-hook-analyzer",
+      "order": 4,
+      "slug": "youtube-transcript-hook-analyzer",
+      "name": "YouTube & Shorts Hook Analyzer",
+      "tagline": "Transcript + first-3-second hook analysis for any YouTube video or Short, as structured JSON.",
+      "category": "creator",
+      "category_label": "Creator",
+      "status": "live",
+      "endpoint": "https://youtube-transcript-hook-mcp.onrender.com/mcp",
+      "health": "https://youtube-transcript-hook-mcp.onrender.com/health",
+      "transport": "streamable-http",
+      "protocol_version": "2025-03-26",
+      "auth": "none",
+      "schema_version": "1.1",
+      "annotations": true,
+      "output_schema": true,
+      "registry": {
+        "id": "io.github.imloveleejoy-code/youtube-transcript-hook",
+        "version": "1.0.0",
+        "status": "active",
+        "is_latest": true,
+        "published_at": "2026-12-22T06:21:08.78838Z",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fyoutube-transcript-hook/versions/1.0.0"
+      },
+      "glama": {
+        "id": "io.github.imloveleejoy-code/youtube-transcript-hook",
+        "status": "healthy",
+        "ownership": "verified",
+        "uptime": "100.0%",
+        "tdqs_grade": "A",
+        "tdqs_score": 4.0,
+        "tdqs_scale": 5.0,
+        "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/youtube-transcript-hook",
+        "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/youtube-transcript-hook/badges/score.svg"
+      },
+      "channels": [
+        "direct"
+      ],
+      "tool_names": [
+        "extract_transcript_hook",
+        "extract_transcript_batch"
+      ],
+      "call_when": "You need the opening hook and a clean transcript of a YouTube video or Short (watch, youtu.be, shorts, live, embed, mobile URL or 11-char ID) for analysis.",
+      "keywords": [
+        "youtube-hook-analyzer",
+        "youtube-transcript",
+        "shorts-hook",
+        "hook-score",
+        "creator-tools"
+      ],
+      "deterministic": true,
+      "llm_calls": false,
+      "api_key_required_for_free_tier": false,
+      "performance": {
+        "tests": "230/230 hermetic tests passed (~0.8 s)",
+        "speed": "0.5–1.3 s live transcript fetch when YouTube allows",
+        "rss": "28.3 MB measured idle RSS",
+        "receipt_size": "not benchmarked",
+        "other": "11 EN/KO hook pattern tags"
+      },
+      "pricing": {
+        "free_per_day": 3,
+        "free_quota_note": "First 3 calls per account per UTC day are free.",
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": "per video",
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": "5-video batch",
+        "summary": "3 free single calls / day → $0.02 per video · $0.08 per 5-video batch ($0.016 each)"
+      },
+      "limits": [
+        "YouTube throttles shared cloud IPs: the endpoint returns a structured error_code: rate_limited instead of guessing (observed on Render at deploy time).",
+        "Public videos with captions only; live streams need a caption track. Hook scoring is a deterministic heuristic rubric, not semantic understanding, and transcripts are not translated.",
+        "In-memory free quota resets on restart and is per instance; real billing belongs to the gateway.",
+        "Render Free cold start ~50 s; direct Render endpoint only — MCPize Free 5-server cap reached (5/5)."
+      ],
+      "mcpize": null
+    },
+    {
+      "id": "global-size-converter",
+      "order": 5,
+      "slug": "global-size-converter",
+      "name": "Global Size Converter",
+      "tagline": "Source-cited clothing, shoe, ring, belt, hat and pet size conversions across 11 tables.",
+      "category": "commerce",
+      "category_label": "Commerce",
+      "status": "live",
+      "endpoint": "https://global-size-converter-mcp.onrender.com/mcp",
+      "health": "https://global-size-converter-mcp.onrender.com/health",
+      "transport": "streamable-http",
+      "protocol_version": "2025-03-26",
+      "auth": "none",
+      "schema_version": "1.1",
+      "annotations": true,
+      "output_schema": true,
+      "registry": {
+        "id": "io.github.imloveleejoy-code/global-size-converter",
+        "version": "1.0.0",
+        "status": "active",
+        "is_latest": true,
+        "published_at": "2026-12-22T06:21:08.984117Z",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fglobal-size-converter/versions/1.0.0"
+      },
+      "glama": {
+        "id": "io.github.imloveleejoy-code/global-size-converter",
+        "status": "healthy",
+        "ownership": "verified",
+        "uptime": "100.0%",
+        "tdqs_grade": "A",
+        "tdqs_score": 4.2,
+        "tdqs_scale": 5.0,
+        "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/global-size-converter",
+        "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/global-size-converter/badges/score.svg"
+      },
+      "channels": [
+        "direct"
+      ],
+      "tool_names": [
+        "convert_single_size",
+        "convert_size_chart_bundle",
+        "list_supported_categories"
+      ],
+      "call_when": "A clothing, shoe, ring, belt, hat, dog or cat apparel size must be converted between US / UK / EU / JP / KR systems, or a size chart bundle with cited sources is needed.",
+      "keywords": [
+        "size-converter",
+        "shoe-size-conversion",
+        "clothing-size-chart",
+        "ring-size",
+        "pet-size"
+      ],
+      "deterministic": true,
+      "llm_calls": false,
+      "api_key_required_for_free_tier": false,
+      "performance": {
+        "tests": "109/109 tests passed (2026-12-21)",
+        "speed": "0.087 s live lookup (women's US 7, 200 OK)",
+        "rss": "not benchmarked",
+        "receipt_size": "not benchmarked",
+        "other": "11 tables · 150 rows · 30 cited sources"
+      },
+      "pricing": {
+        "free_per_day": 3,
+        "free_quota_note": "First 3 calls per account per UTC day are free.",
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": "per lookup",
+        "bundle_usd": "0.08",
+        "bundle_items": 50,
+        "bundle_label": "50-SKU bundle",
+        "summary": "3 free lookups / day → $0.02 per lookup · $0.08 per 50-SKU bundle"
+      },
+      "limits": [
+        "Render Free cold start ~50 s after ~15 min idle; direct Render endpoint only — MCPize Free 5-server cap reached (5/5).",
+        "Exact rows only: unknown values return status unverified with nearest rows, never interpolated sizes.",
+        "Brand-specific charts (Nike/Adidas/Uniqlo/Zara) are a variance note, not separate tables.",
+        "Pet ranges follow one cited brand chart per species — measure your pet before ordering."
+      ],
+      "mcpize": null
+    },
+    {
+      "id": "tastefullyjoy-kitchen",
+      "order": 6,
+      "slug": "tastefullyjoy-kitchen",
+      "name": "TastefullyJOY Kitchen MCP",
+      "tagline": "Deterministic kitchen calculator: non-linear recipe scaling, 5-country cups, appliances, allergens and kimchi salt %.",
+      "category": "kitchen",
+      "category_label": "Kitchen",
+      "status": "live",
+      "endpoint": "https://tastefullyjoy-kitchen-mcp.onrender.com/mcp",
+      "health": "https://tastefullyjoy-kitchen-mcp.onrender.com/health",
+      "transport": "streamable-http",
+      "protocol_version": "2025-03-26",
+      "auth": "none",
+      "schema_version": "1.1",
+      "annotations": true,
+      "output_schema": true,
+      "registry": {
+        "id": "io.github.imloveleejoy-code/tastefullyjoy-kitchen",
+        "version": "1.0.0",
+        "status": "active",
+        "is_latest": true,
+        "published_at": "2026-12-22T22:11:59.781974Z",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Ftastefullyjoy-kitchen/versions/1.0.0"
+      },
+      "glama": {
+        "id": "io.github.imloveleejoy-code/tastefullyjoy-kitchen",
+        "status": "healthy",
+        "ownership": "verified",
+        "uptime": "100.0%",
+        "tdqs_grade": "A",
+        "tdqs_score": 4.1,
+        "tdqs_scale": 5.0,
+        "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/tastefullyjoy-kitchen",
+        "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/tastefullyjoy-kitchen/badges/score.svg"
+      },
+      "channels": [
+        "direct"
+      ],
+      "tool_names": [
+        "scale_recipe",
+        "convert_cooking_unit",
+        "convert_appliance",
+        "decode_allergens",
+        "calc_kimchi_salt"
+      ],
+      "call_when": "A recipe must be scaled to a new yield, a cooking unit or appliance setting must be converted, an allergen declaration is needed for US / KR / EU, or kimchi salt % must be calculated.",
+      "keywords": [
+        "recipe-scaling",
+        "cooking-unit-conversion",
+        "allergen-check",
+        "kimchi-salt",
+        "air-fryer-conversion"
+      ],
+      "deterministic": true,
+      "llm_calls": false,
+      "api_key_required_for_free_tier": false,
+      "performance": {
+        "tests": "110 server tests passed (incl. 27 engine + 18 golden vectors)",
+        "speed": "not benchmarked (live deploy smoke: GET /llms.txt 0.101 s)",
+        "rss": "not benchmarked",
+        "receipt_size": "not benchmarked",
+        "other": "3 recipes · 31 ingredients · 5 country cup systems · 9/19/14 allergens"
+      },
+      "pricing": {
+        "free_per_day": 3,
+        "free_quota_note": "First 3 calls per account per UTC day are free.",
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": "per call",
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": "5-call kitchen bundle",
+        "summary": "3 free calls / day → $0.02 per call · $0.08 per 5-call kitchen bundle"
+      },
+      "limits": [
+        "Kitchen guidance only — not a packaged-food regulatory label or a food-safety measurement.",
+        "Unverified densities (gochugaru, soy sauce, gochujang, coarse salt …) return status unverified with value null instead of an invented gram count.",
+        "Air-fryer time (×0.77) is an estimate and microwave/stovetop results are approximate; strict=true turns them into errors.",
+        "Render Free cold start ~50 s after ~15 min idle; direct Render endpoint only — MCPize Free 5-server cap reached (5/5)."
+      ],
+      "mcpize": null
+    },
+    {
+      "id": "invoice-receipt-qa",
+      "order": 7,
+      "slug": "invoice-receipt-qa",
+      "name": "Invoice & Receipt QA MCP",
+      "tagline": "Deterministic invoice & receipt QA: Decimal-exact math audit, duplicate charges, fraud screening, field normalization and margin.",
+      "category": "commerce",
+      "category_label": "Commerce",
+      "status": "live",
+      "endpoint": "https://invoice-receipt-qa-mcp.onrender.com/mcp",
+      "health": "https://invoice-receipt-qa-mcp.onrender.com/health",
+      "transport": "streamable-http",
+      "protocol_version": "2025-03-26",
+      "auth": "none",
+      "schema_version": "1.1",
+      "annotations": true,
+      "output_schema": true,
+      "registry": {
+        "id": "io.github.imloveleejoy-code/invoice-receipt-qa",
+        "version": "1.0.0",
+        "status": "active",
+        "is_latest": true,
+        "published_at": "2026-12-22T23:26:49.803208Z",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Finvoice-receipt-qa/versions/1.0.0"
+      },
+      "glama": {
+        "id": "io.github.imloveleejoy-code/invoice-receipt-qa",
+        "status": "healthy",
+        "ownership": "verified",
+        "uptime": "100.0%",
+        "tdqs_grade": "A",
+        "tdqs_score": 4.6,
+        "tdqs_scale": 5.0,
+        "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/invoice-receipt-qa",
+        "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/invoice-receipt-qa/badges/score.svg"
+      },
+      "channels": [
+        "mcpize",
+        "direct"
+      ],
+      "tool_names": [
+        "audit_invoice_math",
+        "detect_duplicate_charges",
+        "screen_invoice_fraud",
+        "normalize_financial_fields",
+        "calc_margin_breakeven"
+      ],
+      "call_when": "An invoice, receipt, quote, bill, expense list or vendor payment email must be verified before paying, approving, entering or filing — or a price, discount or margin decision needs exact numbers.",
+      "keywords": [
+        "invoice-qa",
+        "receipt-verification",
+        "decimal-arithmetic",
+        "duplicate-invoice-detection",
+        "fraud-screening",
+        "accounts-payable",
+        "bookkeeping-automation"
+      ],
+      "deterministic": true,
+      "llm_calls": false,
+      "api_key_required_for_free_tier": false,
+      "performance": {
+        "tests": "158/158 server tests passed (incl. a local check that average tool latency is < 5 ms)",
+        "speed": "live deploy smoke: audit_invoice_math 0.097 s, normalize_financial_fields 0.090 s (single calls)",
+        "rss": "not benchmarked",
+        "receipt_size": "not benchmarked",
+        "other": "51 rule ids · 32 ISO 4217 currencies (4 zero-decimal) · 36 phone · 31 postal-code countries"
+      },
+      "pricing": {
+        "free_per_day": 3,
+        "free_quota_note": "First 3 calls per account per UTC day are free.",
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": "per call",
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": "5-call invoice bundle",
+        "summary": "3 free calls / day → $0.02 per call · $0.08 per 5-call invoice bundle"
+      },
+      "limits": [
+        "Rule-based red flags only — not a legal determination or proof of fraud.",
+        "Ambiguous dates are never guessed: both candidates are returned until date_order is set explicitly.",
+        "Decimal-exact arithmetic only — no currency conversion and no live exchange rates.",
+        "Render Free cold start ~50 s after ~15 min idle; MCPize listing works by direct link but stays hidden from the marketplace until review passes."
+      ],
+      "mcpize": {
+        "url": "https://mcpize.com/mcp/invoicereceiptqa",
+        "status": "direct_link_marketplace_review_pending",
+        "note": "Live on MCPize by direct link; marketplace listing review pending (hidden from the MCPize catalogue during review)."
+      }
+    },
+    {
+      "id": "cs-review-qa",
+      "order": 8,
+      "slug": "cs-review-qa",
+      "name": "CS & Review Safety QA MCP",
+      "tagline": "Deterministic CS reply & review QA: PII, refund promises, spam signals, refund policy, redaction and tone.",
+      "category": "commerce",
+      "category_label": "Commerce",
+      "status": "live",
+      "endpoint": "https://cs-review-qa-mcp.onrender.com/mcp",
+      "health": "https://cs-review-qa-mcp.onrender.com/health",
+      "transport": "streamable-http",
+      "protocol_version": "2025-03-26",
+      "auth": "none",
+      "schema_version": "1.1",
+      "annotations": true,
+      "output_schema": true,
+      "registry": {
+        "id": "io.github.imloveleejoy-code/cs-review-qa",
+        "version": "1.0.0",
+        "status": "active",
+        "is_latest": true,
+        "published_at": "2026-12-22T23:26:49.975185Z",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcs-review-qa/versions/1.0.0"
+      },
+      "glama": {
+        "id": "io.github.imloveleejoy-code/cs-review-qa",
+        "status": "healthy",
+        "ownership": "verified",
+        "uptime": "100.0%",
+        "tdqs_grade": "A",
+        "tdqs_score": 4.6,
+        "tdqs_scale": 5.0,
+        "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/cs-review-qa",
+        "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/cs-review-qa/badges/score.svg"
+      },
+      "channels": [
+        "mcpize",
+        "direct"
+      ],
+      "tool_names": [
+        "audit_cs_reply",
+        "detect_spam_review",
+        "check_refund_eligibility",
+        "redact_pii",
+        "check_tone_brand"
+      ],
+      "call_when": "A customer-service reply, review response, apology, complaint answer or refund/return message is about to be sent or posted; an inbound review looks fake or spammy; a refund decision must follow store policy; text with customer PII must be masked; or brand tone / SLA wording must be checked.",
+      "keywords": [
+        "customer-support-qa",
+        "pii-redaction",
+        "refund-policy",
+        "review-moderation",
+        "reply-guard",
+        "korean-english-cs"
+      ],
+      "deterministic": true,
+      "llm_calls": false,
+      "api_key_required_for_free_tier": false,
+      "performance": {
+        "tests": "206/206 server tests passed",
+        "speed": "not benchmarked (live deploy smoke: GET /llms.txt 0.100 s)",
+        "rss": "not benchmarked",
+        "receipt_size": "not benchmarked",
+        "other": "30 rules · 8 PII categories · 14 refund categories · 48 spam keywords · 14 link shorteners"
+      },
+      "pricing": {
+        "free_per_day": 3,
+        "free_quota_note": "First 3 calls per account per UTC day are free.",
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": "per call",
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": "5-call CS bundle",
+        "summary": "3 free calls / day → $0.02 per call · $0.08 per 5-call CS bundle"
+      },
+      "limits": [
+        "Rule-based indicators only — not proof of fraud, legal advice or a final decision on a reviewer.",
+        "Draft, review and text inputs are never echoed back raw — only character count and a sha256 prefix.",
+        "English and Korean rules; other languages return partial coverage rather than an invented verdict.",
+        "Render Free cold start ~50 s after ~15 min idle; MCPize listing works by direct link but stays hidden from the marketplace until review passes."
+      ],
+      "mcpize": {
+        "url": "https://mcpize.com/mcp/csreviewqa",
+        "status": "direct_link_marketplace_review_pending",
+        "note": "Live on MCPize by direct link; marketplace listing review pending (hidden from the MCPize catalogue during review)."
+      }
+    },
+    {
+      "id": "roblox-ugc-policy",
+      "order": 9,
+      "slug": "roblox-ugc-policy",
+      "name": "Roblox UGC Policy QA MCP",
+      "tagline": "Deterministic Roblox UGC pre-upload policy QA: metadata, attachment names, texture policy, rejection triage and Robux net.",
+      "category": "qa-dev",
+      "category_label": "QA & Dev",
+      "status": "live",
+      "endpoint": "https://roblox-ugc-policy-mcp.onrender.com/mcp",
+      "health": "https://roblox-ugc-policy-mcp.onrender.com/health",
+      "transport": "streamable-http",
+      "protocol_version": "2025-03-26",
+      "auth": "none",
+      "schema_version": "1.1",
+      "annotations": true,
+      "output_schema": true,
+      "registry": {
+        "id": "io.github.imloveleejoy-code/roblox-ugc-policy",
+        "version": "1.0.0",
+        "status": "active",
+        "is_latest": true,
+        "published_at": "2026-12-22T23:37:36.69376Z",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Froblox-ugc-policy/versions/1.0.0"
+      },
+      "glama": {
+        "id": "io.github.imloveleejoy-code/roblox-ugc-policy",
+        "status": "healthy",
+        "ownership": "verified",
+        "uptime": "100.0%",
+        "tdqs_grade": "A",
+        "tdqs_score": 4.5,
+        "tdqs_scale": 5.0,
+        "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-ugc-policy",
+        "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-ugc-policy/badges/score.svg"
+      },
+      "channels": [
+        "direct"
+      ],
+      "tool_names": [
+        "audit_ugc_metadata",
+        "validate_attachment_category",
+        "check_texture_policy",
+        "triage_ugc_rejection",
+        "calc_ugc_robux_net"
+      ],
+      "call_when": "A Roblox UGC item is about to be uploaded or priced and you need metadata audited (prohibited IP/brand terms, obfuscation, impersonation, links, promo), an attachment name validated, texture metadata policy checked, a rejection triaged, or Robux net / DevEx estimated.",
+      "keywords": [
+        "roblox-ugc-policy",
+        "ugc-metadata",
+        "attachment-validation",
+        "texture-policy",
+        "robux-calculator"
+      ],
+      "deterministic": true,
+      "llm_calls": false,
+      "api_key_required_for_free_tier": false,
+      "performance": {
+        "tests": "224/224 server tests passed",
+        "speed": "not benchmarked (live deploy smoke: GET /llms.txt 0.088 s)",
+        "rss": "not benchmarked",
+        "receipt_size": "not benchmarked",
+        "other": "32 UGC-* rule ids · 120 IP/brand terms · 14 canonical attachment names · 20 rejection signals"
+      },
+      "pricing": {
+        "free_per_day": 3,
+        "free_quota_note": "First 3 calls per account per UTC day are free.",
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": "per call",
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": "5-call UGC policy bundle",
+        "summary": "3 free calls / day → $0.02 per call · $0.08 per 5-call Roblox UGC pre-upload policy bundle"
+      },
+      "limits": [
+        "Rule-based policy signals only — not legal advice and not an official Roblox moderation decision. Verify against the current Marketplace policy and Creator Hub before uploading or pricing.",
+        "Obfuscation detection is heuristic (leetspeak and spaced letters are normalized); unusual substitutions or homoglyphs can be missed. Texture checks are metadata-only and cannot read pixels — missing facts return unverified.",
+        "Roblox fees, revenue share and DevEx rates change (upload fee 80 Robux, DevEx $0.0038, 30,000 Earned Robux minimum as of 2026-12-22). calc_ugc_robux_net is an estimate, not financial advice.",
+        "Render Free cold start ~50 s after ~15 min idle; direct Render endpoint only — MCPize Free 5-server cap reached (5/5). Not affiliated with or endorsed by Roblox Corporation."
+      ],
+      "mcpize": null
+    },
+    {
+      "id": "grain-woodworking",
+      "order": 10,
+      "slug": "grain-woodworking",
+      "name": "Grain by Joy Woodworking MCP",
+      "tagline": "Deterministic woodworking calculator: lumber sizes, board feet, wood glossary, screw/pilot sizes and sandpaper grit.",
+      "category": "woodworking",
+      "category_label": "Woodworking",
+      "status": "live",
+      "endpoint": "https://grain-woodworking-mcp.onrender.com/mcp",
+      "health": "https://grain-woodworking-mcp.onrender.com/health",
+      "transport": "streamable-http",
+      "protocol_version": "2025-03-26",
+      "auth": "none",
+      "schema_version": "1.1",
+      "annotations": true,
+      "output_schema": true,
+      "registry": {
+        "id": "io.github.imloveleejoy-code/grain-woodworking",
+        "version": "1.0.0",
+        "status": "active",
+        "is_latest": true,
+        "published_at": "2026-12-22T23:37:36.847631Z",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fgrain-woodworking/versions/1.0.0"
+      },
+      "glama": {
+        "id": "io.github.imloveleejoy-code/grain-woodworking",
+        "status": "healthy",
+        "ownership": "verified",
+        "uptime": "100.0%",
+        "tdqs_grade": "A",
+        "tdqs_score": 4.6,
+        "tdqs_scale": 5.0,
+        "url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/grain-woodworking",
+        "badge_url": "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/grain-woodworking/badges/score.svg"
+      },
+      "channels": [
+        "direct"
+      ],
+      "tool_names": [
+        "convert_wood_length",
+        "calc_board_feet",
+        "lookup_lumber_size",
+        "lookup_wood_term",
+        "convert_hardware_grit"
+      ],
+      "call_when": "A woodworking question needs exact numbers or terminology — length / fractional-inch conversion, board feet or area, lumber or plywood lookup (incl. Korean field terms), woodworking glossary translation, metric <-> UNC fastener / pilot hole, or sandpaper grit conversion.",
+      "keywords": [
+        "woodworking-converter",
+        "board-feet",
+        "lumber-size",
+        "wood-glossary",
+        "sandpaper-grit",
+        "fastener-conversion"
+      ],
+      "deterministic": true,
+      "llm_calls": false,
+      "api_key_required_for_free_tier": false,
+      "performance": {
+        "tests": "164/164 server tests passed (incl. 19/19 engine)",
+        "speed": "live deploy smoke: lookup_lumber_size 0.087 s, tools/list 0.092 s (single calls)",
+        "rss": "not benchmarked",
+        "receipt_size": "not benchmarked",
+        "other": "60 terms × 6 language columns · 17 lumber sizes · 18 Korean field terms · 9 fastener pairs · 20 grit rows"
+      },
+      "pricing": {
+        "free_per_day": 3,
+        "free_quota_note": "First 3 calls per account per UTC day are free.",
+        "currency": "USD",
+        "single_usd": "0.02",
+        "single_unit": "per call",
+        "bundle_usd": "0.08",
+        "bundle_items": 5,
+        "bundle_label": "5-call woodworking bundle",
+        "summary": "3 free calls / day → $0.02 per call · $0.08 per 5-call woodworking bundle"
+      },
+      "limits": [
+        "Woodworking reference only — not a substitute for measuring your actual stock. Dimensional lumber values are standard NIST PS 20 / SFPA table sizes and plywood varies by mill, moisture and panel.",
+        "Korean field names (다루끼, 투바이, 오비끼 …) are slang; the lookup gives the nearest US product and a live store search URL — not an equivalence guarantee and not a price.",
+        "No stored store prices — Home Depot / Lowe's links are live search URLs built from the stored phrase; confirm price, stock and local size at the store.",
+        "Render Free cold start ~50 s after ~15 min idle; direct Render endpoint only — MCPize Free 5-server cap reached (5/5)."
+      ],
+      "mcpize": null
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these MCP servers free?",
+      "answer": "Yes. Every server gives 3 free calls/day per account (UTC). After that: $0.02 per call or $0.08 per 5-call bundle (Completion Receipt QA: $0.90 per image, $4.50 per 5-image bundle; Global Size Converter bundle: 50 SKUs). check_color_contrast is always free. Honest billing note: prices are served in each server's upgrade envelope and payment enforcement is not wired to a payment provider yet; the only paid-live checkout is the Apify Store actor for Roblox GLB Spec QA."
+    },
+    {
+      "question": "Do I need an API key or an account?",
+      "answer": "No. The 10 direct Render endpoints are stateless Streamable HTTP at POST /mcp with no authentication and no API key for the free tier. Only the Apify Actor endpoint for Roblox GLB Spec QA requires an Apify API token."
+    },
+    {
+      "question": "Do these servers call an LLM?",
+      "answer": "No. They are deterministic: rule engines, Decimal arithmetic, Pillow + OpenCV + NumPy (image QA) or pure Python standard library. Same input returns the same JSON receipt with rule IDs. The agent does judgment and rewriting; the server does inspection."
+    },
+    {
+      "question": "What does a response look like?",
+      "answer": "A compact JSON receipt: verdict (pass, needs_fix or unverified, plus domain verdicts such as hold, block, duplicates_found or high_risk), a 0-100 score where applicable, issues[] with rule IDs and one-line fixes, and an explicit unverified[] or studio_unverified list for what cannot be proven. Errors come back as structured error_code values instead of guesses."
+    },
+    {
+      "question": "Which MCP server verifies invoice math and catches duplicate charges or phishing?",
+      "answer": "Invoice & Receipt QA MCP (invoice-receipt-qa) at https://invoice-receipt-qa-mcp.onrender.com/mcp: audit_invoice_math, detect_duplicate_charges, screen_invoice_fraud, normalize_financial_fields and calc_margin_breakeven. Live example: an invoice stating 2 x $19.99 = $40.00 returns needs_fix 25/100 with the fix 39.98, then passes 100/100 after correction. On MCPize it is a direct link; Marketplace review pending."
+    },
+    {
+      "question": "How do I stop an AI agent from leaking customer PII or promising refunds it can't give?",
+      "answer": "Use the reply-guard skill on top of CS & Review Safety QA MCP (cs-review-qa): redact_pii masks emails, phones, Luhn-checked cards, national IDs, accounts, order IDs, addresses and IPs; check_refund_eligibility grounds any money promise in your policy JSON; audit_cs_reply flags PII exposure, unauthorized refund promises, legal or medical certainty, hostile tone and missing apology, next step or contact, and never echoes the draft back. Live example: a Korean refund reply with 4 PII leaks and a full-refund promise scored 0/100 and was rewritten to pass 100/100."
+    },
+    {
+      "question": "Can these tools check my website's SEO, Open Graph tags and WCAG contrast without a headless browser?",
+      "answer": "Yes. Web SEO, OG & WCAG Audit (web-seo-a11y) offers audit_web_page (SEO 40, Social/OG 20, A11y 25, Links 15; up to 20 links plus og:image reachability) and check_color_contrast (always free). It is zero-browser: no JavaScript execution and no external CSS fetching, so JS-rendered DOM and computed CSS contrast are always listed as unverified. Live examples: example.com needs_fix 60/100 then a copy-paste head fix; ogp.me 8/20 broken links then BLOCK; news.ycombinator.com contrast 3.54:1 to 4.56:1 with #707070."
+    },
+    {
+      "question": "Is there a Roblox GLB and UGC validator MCP?",
+      "answer": "Yes, two. Roblox GLB Spec QA (roblox-glb-spec-qa, validate_roblox_glb) checks the .glb file itself: 4,000-triangle rigid accessory budget, single mesh and material, textures up to 1024, UVs, normals, bounding box and 9 asset types. Roblox UGC Policy QA (roblox-ugc-policy) checks the policy layer: audit_ugc_metadata, validate_attachment_category, check_texture_policy, triage_ugc_rejection and calc_ugc_robux_net. Neither is affiliated with or endorsed by Roblox Corporation."
+    },
+    {
+      "question": "Are these servers in the Official MCP Registry and on Glama?",
+      "answer": "Yes. Official MCP Registry 10/10 Active (version 1.0.0, namespace io.github.imloveleejoy-code); Glama 10/10 Healthy with ownership verified, uptime 100.0% and TDQS grade A (3.9-4.6 / 5.0); MCPize 5 live, of which 3 are marketplace-listed (completionreceiptqa, robloxglbqamcp, webseoa11y) and 2 are direct link with Marketplace review pending (invoicereceiptqa, csreviewqa); Apify Store 1 paid live (roblox-glb-spec-qa). Status verified 2026-12-22 HST."
+    },
+    {
+      "question": "How do I connect these servers to Claude Desktop, Cursor, Claude Code or Codex?",
+      "answer": "Claude Desktop: Settings, Connectors, Add custom connector, paste a /mcp URL. Cursor: .cursor/mcp.json with a url entry. Claude Code: claude mcp add --transport http <name> <url>. Codex: [mcp_servers.<name>] url = \"<your /mcp URL>\" or codex mcp add <name> --url <url>. Allow a 90 s timeout for the Render Free cold start (up to about 50 s after about 15 min idle)."
+    }
+  ],
+  "json_ld": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/#website",
+        "name": "Joyleestudio Agent Skills & MCP Directory",
+        "url": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/",
+        "inLanguage": "en",
+        "description": "Public documentation, schemas and drop-in Agent Skills for 10 live, deterministic MCP servers from Joyleestudio: invoice QA, CS reply safety, web SEO/OG/WCAG audit, Roblox GLB & UGC policy QA, image QA, YouTube hook analysis, size conversion, kitchen calculator and woodworking calculator."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/#server-completion-receipt-qa",
+        "name": "Completion Receipt QA",
+        "alternateName": "completion-receipt-qa",
+        "url": "https://completion-receipt-mcp.onrender.com/mcp",
+        "description": "Pre-release image & asset QA with a 100-point deterministic receipt.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "QA & Dev",
+        "operatingSystem": "Any (Streamable HTTP MCP)",
+        "softwareVersion": "1.0.0",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "audit_single_asset — 1 image → full numeric receipt with score, evidence and a 3-line fix (free daily taste).",
+          "audit_asset_bundle — Up to 5 images → per-file verdicts, duplicate pairs, request-spec check and prioritized fix list."
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "3 free calls/day per account (UTC); then $0.90 per image or $4.50 5-image bundle"
+        },
+        "identifier": "io.github.imloveleejoy-code/completion-receipt-qa",
+        "sameAs": [
+          "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/completion-receipt-qa",
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcompletion-receipt-qa/versions/1.0.0"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Joyleestudio",
+          "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/#server-roblox-glb-spec-qa",
+        "name": "Roblox GLB Spec QA",
+        "alternateName": "roblox-glb-spec-qa",
+        "url": "https://roblox-glb-qa-mcp.onrender.com/mcp",
+        "description": "Validates any .glb against documented Roblox UGC & prop specs in ~3 ms.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "QA & Dev",
+        "operatingSystem": "Any (Streamable HTTP MCP)",
+        "softwareVersion": "1.0.0",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "validate_roblox_glb — One GLB via HTTPS URL or base64 → full receipt with verdict, score, metrics, checks and fixes.",
+          "validate_roblox_glb_batch — 1–5 GLBs in one call; a bad item never fails the rest of the batch."
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "3 free calls/day per account (UTC); then $0.02 per GLB or $0.08 5-GLB batch"
+        },
+        "identifier": "io.github.imloveleejoy-code/roblox-glb-spec-qa",
+        "sameAs": [
+          "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-glb-spec-qa",
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Froblox-glb-spec-qa/versions/1.0.0"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Joyleestudio",
+          "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/#server-web-seo-a11y",
+        "name": "Web SEO, OG & WCAG Audit",
+        "alternateName": "web-seo-a11y",
+        "url": "https://web-seo-a11y-mcp.onrender.com/mcp",
+        "description": "Zero-browser audit for any public URL: SEO meta, Open Graph, WCAG contrast, broken links.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "QA & Dev",
+        "operatingSystem": "Any (Streamable HTTP MCP)",
+        "softwareVersion": "1.0.0",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "audit_web_page — Audit one public page across SEO 40 · Social/OG 20 · A11y 25 · Links 15 (check_links toggles link probing).",
+          "check_color_contrast — Free WCAG 2.1 contrast ratio calculator with nearest-passing color hint."
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "3 free calls/day per account (UTC); then $0.02 per page or $0.08 5-URL batch"
+        },
+        "identifier": "io.github.imloveleejoy-code/web-seo-a11y",
+        "sameAs": [
+          "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/web-seo-a11y",
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fweb-seo-a11y/versions/1.0.0"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Joyleestudio",
+          "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/#server-youtube-hook-analyzer",
+        "name": "YouTube & Shorts Hook Analyzer",
+        "alternateName": "youtube-hook-analyzer",
+        "url": "https://youtube-transcript-hook-mcp.onrender.com/mcp",
+        "description": "Transcript + first-3-second hook analysis for any YouTube video or Short, as structured JSON.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Creator",
+        "operatingSystem": "Any (Streamable HTTP MCP)",
+        "softwareVersion": "1.0.0",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "extract_transcript_hook — One video → deduped transcript, hook_3s / hook_10s, pattern tags, 0–100 hook score (free daily taste).",
+          "extract_transcript_batch — Up to 5 URLs in one call with per-URL results and error codes; partial failures stay isolated."
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "3 free calls/day per account (UTC); then $0.02 per video or $0.08 5-video batch"
+        },
+        "identifier": "io.github.imloveleejoy-code/youtube-transcript-hook",
+        "sameAs": [
+          "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/youtube-transcript-hook",
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fyoutube-transcript-hook/versions/1.0.0"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Joyleestudio",
+          "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/#server-global-size-converter",
+        "name": "Global Size Converter",
+        "alternateName": "global-size-converter",
+        "url": "https://global-size-converter-mcp.onrender.com/mcp",
+        "description": "Source-cited clothing, shoe, ring, belt, hat and pet size conversions across 11 tables.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Commerce",
+        "operatingSystem": "Any (Streamable HTTP MCP)",
+        "softwareVersion": "1.0.0",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "convert_single_size — One size lookup (e.g. Women's US 7 → UK 4.5 · EU 38 · JP 24.0 cm · KR 240 mm) with fit tip, variance note and sources.",
+          "convert_size_chart_bundle — 1–50 SKUs per call with per-row status, nearest rows for misses, summary counts and a CSV export string.",
+          "list_supported_categories — Catalog of categories, segments, systems, value ranges, row counts and sources."
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "3 free calls/day per account (UTC); then $0.02 per lookup or $0.08 50-SKU bundle"
+        },
+        "identifier": "io.github.imloveleejoy-code/global-size-converter",
+        "sameAs": [
+          "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/global-size-converter",
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fglobal-size-converter/versions/1.0.0"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Joyleestudio",
+          "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/#server-tastefullyjoy-kitchen",
+        "name": "TastefullyJOY Kitchen MCP",
+        "alternateName": "tastefullyjoy-kitchen",
+        "url": "https://tastefullyjoy-kitchen-mcp.onrender.com/mcp",
+        "description": "Deterministic kitchen calculator: non-linear recipe scaling, 5-country cups, appliances, allergens and kimchi salt %.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Kitchen",
+        "operatingSystem": "Any (Streamable HTTP MCP)",
+        "softwareVersion": "1.0.0",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "scale_recipe — Scale a bundled recipe (korean-beef-bulgogi, easy-korean-kimchi, jalape-o-cheddar-soft-pretzels) or inline JSON by target yield or multiplier — non-linear kitchen curves with a reason per ingredient, 5-country cups, timeline.",
+          "convert_cooking_unit — Cups, spoons, ml, L, fl oz, pint, quart, gallon, g, kg, oz, lb. Volume↔mass only with 5 verified densities; Korean pantry items return unverified instead of an invented gram figure.",
+          "convert_appliance — Oven °F ↔ °C ↔ fan ↔ gas mark 1–9 ↔ air fryer (with ×0.77 time estimate), microwave wattage/time and a 5-step stovetop ladder (US Low–High ↔ KR 약불–강불 ↔ induction 1–10).",
+          "decode_allergens — US FDA 9, KR MFDS 19 and EU 14 cross-check: ready declaration text, triggering ingredients, tokens not on that market's list (sesame and fish are not on KR 19), brand cautions.",
+          "calc_kimchi_salt — Salt % of vegetable mass (salt g / vegetable g × 100), salting vs seasoning split (default 85% / 15%) and coarse sea salt spoon ranges."
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "3 free calls/day per account (UTC); then $0.02 per call or $0.08 5-call kitchen bundle"
+        },
+        "identifier": "io.github.imloveleejoy-code/tastefullyjoy-kitchen",
+        "sameAs": [
+          "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/tastefullyjoy-kitchen",
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Ftastefullyjoy-kitchen/versions/1.0.0"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Joyleestudio",
+          "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/#server-invoice-receipt-qa",
+        "name": "Invoice & Receipt QA MCP",
+        "alternateName": "invoice-receipt-qa",
+        "url": "https://invoice-receipt-qa-mcp.onrender.com/mcp",
+        "description": "Deterministic invoice & receipt QA: Decimal-exact math audit, duplicate charges, fraud screening, field normalization and margin.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Commerce",
+        "operatingSystem": "Any (Streamable HTTP MCP)",
+        "softwareVersion": "1.0.0",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "audit_invoice_math — Decimal-exact invoice math audit: line totals, subtotal, discount, tax (after/before discount base), shipping, tip and total checked within one minor unit; verdict pass | needs_fix | unverified with a one-line fix per issue (IR-MATH-01..06).",
+          "detect_duplicate_charges — Finds exact, same-reference, near-date and likely duplicate charges across 1–200 transactions, clusters the pairs and reports saveable savings (duplicate risk 0–100, IR-DUP-01..07).",
+          "screen_invoice_fraud — Rule-based invoice fraud screening in English and Korean: urgency, bank-account changes, gift cards / crypto, lookalike and mismatched domains, risky links and attachment types. verdict low_risk | caution | high_risk, 0–100 score (IR-FRAUD-01..17).",
+          "normalize_financial_fields — Ambiguity-safe normalization: dates → ISO 8601 (both candidates returned when ambiguous), locale money and numbers → exact decimal strings, phones → E.164, postal codes validated per country (IR-NORM-01..10).",
+          "calc_margin_breakeven — Waste-adjusted cost, payment / platform / delivery fees, net profit and margin, breakeven price, target-margin and floor price, max discount (IR-MB-01..09)."
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "3 free calls/day per account (UTC); then $0.02 per call or $0.08 5-call invoice bundle"
+        },
+        "identifier": "io.github.imloveleejoy-code/invoice-receipt-qa",
+        "sameAs": [
+          "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/invoice-receipt-qa",
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Finvoice-receipt-qa/versions/1.0.0"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Joyleestudio",
+          "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/#server-cs-review-qa",
+        "name": "CS & Review Safety QA MCP",
+        "alternateName": "cs-review-qa",
+        "url": "https://cs-review-qa-mcp.onrender.com/mcp",
+        "description": "Deterministic CS reply & review QA: PII, refund promises, spam signals, refund policy, redaction and tone.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Commerce",
+        "operatingSystem": "Any (Streamable HTTP MCP)",
+        "softwareVersion": "1.0.0",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "audit_cs_reply — Pre-send audit of a CS reply: PII exposure (masked evidence), unauthorized refund/compensation promises, legal/medical certainty, hostile tone, missing apology / next step / contact. verdict pass | needs_fix, 0–100 score (CR-REPLY-01..05); the draft is never echoed back.",
+          "detect_spam_review — Spam / fake review risk signals 0–100: shortened links, off-platform contact, promo keywords, rating–text mismatch, near-duplicate text (Jaccard), new account, unverified purchase, competitor mention. verdict likely_genuine | suspicious | likely_spam (CR-SPAM-01..08).",
+          "check_refund_eligibility — Refund eligibility from a store policy JSON: return window, opened / used, defect path, final sale, restocking fee, auto-refund limit. verdict eligible | partial | ineligible | manual_review (CR-REFUND-01..07).",
+          "redact_pii — Deterministic PII redaction before logs or LLM prompts: email, phone, Luhn-valid card, national_id, account, order_id, address, ip. label | mask | redacted styles; matched values are never returned (CR-PII-01..03).",
+          "check_tone_brand — Tone & brand rules: word count, polite vs impolite markers, forbidden / required terms, sign-off, emoji and exclamation limits, numeric response promises vs SLA hours. verdict pass | needs_fix (CR-TONE-01..06)."
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "3 free calls/day per account (UTC); then $0.02 per call or $0.08 5-call CS bundle"
+        },
+        "identifier": "io.github.imloveleejoy-code/cs-review-qa",
+        "sameAs": [
+          "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/cs-review-qa",
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcs-review-qa/versions/1.0.0"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Joyleestudio",
+          "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/#server-roblox-ugc-policy",
+        "name": "Roblox UGC Policy QA MCP",
+        "alternateName": "roblox-ugc-policy",
+        "url": "https://roblox-ugc-policy-mcp.onrender.com/mcp",
+        "description": "Deterministic Roblox UGC pre-upload policy QA: metadata, attachment names, texture policy, rejection triage and Robux net.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "QA & Dev",
+        "operatingSystem": "Any (Streamable HTTP MCP)",
+        "softwareVersion": "1.0.0",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "audit_ugc_metadata — Pre-upload audit of a UGC item name + description: prohibited IP/brand terms, leetspeak and spaced-letter obfuscation, Roblox impersonation, external links and promo wording, plus a safe suggested title in EN/KO.",
+          "validate_attachment_category — Checks an accessory category and Attachment name against the official Roblox table — 8 categories, 14 canonical names, typos, legacy and rig-only names.",
+          "check_texture_policy — Texture metadata policy check: ≤2,048 px per side, square, minimum 64 px, alpha thresholds, PNG/JPEG vs TGA/WebP, and text / signature / logo flags. Missing facts return unverified.",
+          "triage_ugc_rejection — Classifies a rejection message or symptom (EN/KO) as technical_upload, moderation_policy, mixed or unknown with confidence and a 6-step prioritized checklist.",
+          "calc_ugc_robux_net — Robux net estimate: price × units, creator share, upload fee and publishing advance, break-even units and DevEx USD vs the 30,000 Earned Robux minimum."
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "3 free calls/day per account (UTC); then $0.02 per call or $0.08 5-call UGC policy bundle"
+        },
+        "identifier": "io.github.imloveleejoy-code/roblox-ugc-policy",
+        "sameAs": [
+          "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-ugc-policy",
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Froblox-ugc-policy/versions/1.0.0"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Joyleestudio",
+          "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/#server-grain-woodworking",
+        "name": "Grain by Joy Woodworking MCP",
+        "alternateName": "grain-woodworking",
+        "url": "https://grain-woodworking-mcp.onrender.com/mcp",
+        "description": "Deterministic woodworking calculator: lumber sizes, board feet, wood glossary, screw/pilot sizes and sandpaper grit.",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Woodworking",
+        "operatingSystem": "Any (Streamable HTTP MCP)",
+        "softwareVersion": "1.0.0",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "convert_wood_length — mm ↔ cm ↔ m ↔ decimal inch ↔ fractional inch (1/16 · 1/32 · 1/64) ↔ ft+in — parses 2 3/8, 8' 4 1/2\", 600mm — with rounding error in mm and all three denominators.",
+          "calc_board_feet — Board feet BF = t × w × L ÷ 12 × qty × (1 + waste%) with m³, Korean 재(사이), waste 0/10/15/20 %, optional $/BF cost and 평 ↔ m² ↔ ft² area mode.",
+          "lookup_lumber_size — Lumber lookup: 17 dimensional sizes (2×4 actual 1-1/2 × 3-1/2 in.), 5 plywood thicknesses, 8 grades, 2 sheet sizes and 18 Korean field terms → nearest US product + live Home Depot / Lowe's search URLs.",
+          "lookup_wood_term — 60-term woodworking glossary with US / UK / Korean standard / Korean field slang / Japanese / German columns in 5 categories; query any column (chisel, 대패, Hobel, のみ).",
+          "convert_hardware_grit — M3–M12 ↔ US UNC fasteners with tap drills and wood-screw pilot holes (#4–#14), plus P40–P2000 sandpaper grit ↔ CAMI / JIS / micron with nearest-row and ambiguity flags."
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "3 free calls/day per account (UTC); then $0.02 per call or $0.08 5-call woodworking bundle"
+        },
+        "identifier": "io.github.imloveleejoy-code/grain-woodworking",
+        "sameAs": [
+          "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/grain-woodworking",
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fgrain-woodworking/versions/1.0.0"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Joyleestudio",
+          "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/#faq",
+        "isPartOf": {
+          "@id": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/#website"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are these MCP servers free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every server gives 3 free calls/day per account (UTC). After that: $0.02 per call or $0.08 per 5-call bundle (Completion Receipt QA: $0.90 per image, $4.50 per 5-image bundle; Global Size Converter bundle: 50 SKUs). check_color_contrast is always free. Honest billing note: prices are served in each server's upgrade envelope and payment enforcement is not wired to a payment provider yet; the only paid-live checkout is the Apify Store actor for Roblox GLB Spec QA."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an API key or an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The 10 direct Render endpoints are stateless Streamable HTTP at POST /mcp with no authentication and no API key for the free tier. Only the Apify Actor endpoint for Roblox GLB Spec QA requires an Apify API token."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do these servers call an LLM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. They are deterministic: rule engines, Decimal arithmetic, Pillow + OpenCV + NumPy (image QA) or pure Python standard library. Same input returns the same JSON receipt with rule IDs. The agent does judgment and rewriting; the server does inspection."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a response look like?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A compact JSON receipt: verdict (pass, needs_fix or unverified, plus domain verdicts such as hold, block, duplicates_found or high_risk), a 0-100 score where applicable, issues[] with rule IDs and one-line fixes, and an explicit unverified[] or studio_unverified list for what cannot be proven. Errors come back as structured error_code values instead of guesses."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which MCP server verifies invoice math and catches duplicate charges or phishing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Invoice & Receipt QA MCP (invoice-receipt-qa) at https://invoice-receipt-qa-mcp.onrender.com/mcp: audit_invoice_math, detect_duplicate_charges, screen_invoice_fraud, normalize_financial_fields and calc_margin_breakeven. Live example: an invoice stating 2 x $19.99 = $40.00 returns needs_fix 25/100 with the fix 39.98, then passes 100/100 after correction. On MCPize it is a direct link; Marketplace review pending."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop an AI agent from leaking customer PII or promising refunds it can't give?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the reply-guard skill on top of CS & Review Safety QA MCP (cs-review-qa): redact_pii masks emails, phones, Luhn-checked cards, national IDs, accounts, order IDs, addresses and IPs; check_refund_eligibility grounds any money promise in your policy JSON; audit_cs_reply flags PII exposure, unauthorized refund promises, legal or medical certainty, hostile tone and missing apology, next step or contact, and never echoes the draft back. Live example: a Korean refund reply with 4 PII leaks and a full-refund promise scored 0/100 and was rewritten to pass 100/100."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can these tools check my website's SEO, Open Graph tags and WCAG contrast without a headless browser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Web SEO, OG & WCAG Audit (web-seo-a11y) offers audit_web_page (SEO 40, Social/OG 20, A11y 25, Links 15; up to 20 links plus og:image reachability) and check_color_contrast (always free). It is zero-browser: no JavaScript execution and no external CSS fetching, so JS-rendered DOM and computed CSS contrast are always listed as unverified. Live examples: example.com needs_fix 60/100 then a copy-paste head fix; ogp.me 8/20 broken links then BLOCK; news.ycombinator.com contrast 3.54:1 to 4.56:1 with #707070."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a Roblox GLB and UGC validator MCP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, two. Roblox GLB Spec QA (roblox-glb-spec-qa, validate_roblox_glb) checks the .glb file itself: 4,000-triangle rigid accessory budget, single mesh and material, textures up to 1024, UVs, normals, bounding box and 9 asset types. Roblox UGC Policy QA (roblox-ugc-policy) checks the policy layer: audit_ugc_metadata, validate_attachment_category, check_texture_policy, triage_ugc_rejection and calc_ugc_robux_net. Neither is affiliated with or endorsed by Roblox Corporation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are these servers in the Official MCP Registry and on Glama?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Official MCP Registry 10/10 Active (version 1.0.0, namespace io.github.imloveleejoy-code); Glama 10/10 Healthy with ownership verified, uptime 100.0% and TDQS grade A (3.9-4.6 / 5.0); MCPize 5 live, of which 3 are marketplace-listed (completionreceiptqa, robloxglbqamcp, webseoa11y) and 2 are direct link with Marketplace review pending (invoicereceiptqa, csreviewqa); Apify Store 1 paid live (roblox-glb-spec-qa). Status verified 2026-12-22 HST."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I connect these servers to Claude Desktop, Cursor, Claude Code or Codex?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Claude Desktop: Settings, Connectors, Add custom connector, paste a /mcp URL. Cursor: .cursor/mcp.json with a url entry. Claude Code: claude mcp add --transport http <name> <url>. Codex: [mcp_servers.<name>] url = \"<your /mcp URL>\" or codex mcp add <name> --url <url>. Allow a 90 s timeout for the Render Free cold start (up to about 50 s after about 15 min idle)."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "sources": [
+    "https://imloveleejoy-code.github.io/joyleestudio-tools/data/tools.json",
+    "https://imloveleejoy-code.github.io/joyleestudio-tools/llms.txt",
+    "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms.txt",
+    "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms-full.txt"
+  ]
+}
