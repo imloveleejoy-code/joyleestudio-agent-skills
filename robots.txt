@@ -1,0 +1,58 @@
+# Joyleestudio Agent Skills & MCP Directory
+# All crawlers and AI agents are welcome (SEO + GEO / AI search indexing).
+
+User-agent: *
+Allow: /
+
+# AI crawlers explicitly allowed
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+# Agent entry points
+# llms.txt:    https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms.txt
+# llms-full:   https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms-full.txt
+# MCP manifest: https://imloveleejoy-code.github.io/joyleestudio-agent-skills/.well-known/mcp.json
+
+Sitemap: https://imloveleejoy-code.github.io/joyleestudio-agent-skills/sitemap.xml
