@@ -1,4 +1,4 @@
-# MCPlix Agent Skills & MCP Directory
+# MCPLIX Agent Skills & MCP Directory
 # All crawlers and AI agents are welcome (SEO + GEO / AI search indexing).
 
 User-agent: *

@@ -1,4 +1,4 @@
-# MCPlix Agent Skills & MCP Directory
+# MCPLIX Agent Skills & MCP Directory
 
 > Public documentation, schemas and drop-in Agent Skills for 10 live, deterministic MCP servers. Every server is stateless Streamable HTTP (JSON-RPC 2.0), makes no LLM calls, needs no API key on the direct Render endpoints, and gives 3 free calls/day. Receipts are compact JSON with verdict, 0–100 score, rule IDs, fixes and an explicit `unverified` list. Core server code is proprietary/private; this repository contains public documentation, schemas, and agent skills only.
 
@@ -50,7 +50,7 @@ Status snapshot (verified 2026-12-22 HST): Official MCP Registry 10/10 Active (v
 - Transport: HTTP POST to any `/mcp` URL, JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`), protocol version 2025-03-26. No authentication on direct Render endpoints. Health: `GET /health`. Rate limit: 60 calls / 60 s per IP. Render Free cold start: first call after ~15 min idle can take up to ~50 s — use a 90 s timeout.
 - Free tier: 3 free calls/day per account (UTC) on every server. Then $0.02/call or $0.08 per 5-call bundle (Completion Receipt QA: $0.90/image · $4.50 per 5-image bundle; Global Size Converter bundle: 50 SKUs; check_color_contrast is always free).
 - Honest billing note: prices are served in each server's upgrade envelope; payment enforcement is not wired to a payment provider yet. The only paid-live checkout is the Apify Store actor for Roblox GLB Spec QA ($0.02/GLB · $0.08 per 5-GLB batch; Apify endpoint requires an Apify API token).
-- Distribution: Official MCP Registry 10/10 Active https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.imloveleejoy-code · Glama 10/10 Healthy https://glama.ai/mcp/connectors?query=imloveleejoy-code · MCPize 5 live (3 listed · 2 direct link with marketplace review pending) · MCPlix Tool Hub https://imloveleejoy-code.github.io/joyleestudio-tools/
+- Distribution: Official MCP Registry 10/10 Active https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.imloveleejoy-code · Glama 10/10 Healthy https://glama.ai/mcp/connectors?query=imloveleejoy-code · MCPize 5 live (3 listed · 2 direct link with marketplace review pending) · MCPLIX Tool Hub https://imloveleejoy-code.github.io/joyleestudio-tools/
 
 ## Optional
 

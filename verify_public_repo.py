@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """verify_public_repo.py — automated security + quality verification for the
-MCPlix Agent Skills & MCP Directory (public draft).
+MCPLIX Agent Skills & MCP Directory (public draft).
 
 Run from anywhere:  python3 projects/joyleestudio-skills-public/verify_public_repo.py
 Exit code 0 and "ALL PASS (0 issues)" only when every check passes.
@@ -488,7 +488,7 @@ def main() -> int:
     check("F5", "Required statement 'Core server code is proprietary/private; …' present in README, llms.txt, llms-full.txt, mcp.json, CONTRIBUTING.md, index.html", not stmt_missing, f"missing: {stmt_missing or 'none'}")
 
     lic = read("LICENSE")
-    check("F6", "LICENSE is MIT, Copyright (c) 2026 MCPlix, with proprietary-code scope note", "MIT License" in lic and "Copyright (c) 2026 MCPlix" in lic and "proprietary/private" in lic, "")
+    check("F6", "LICENSE is MIT, Copyright (c) 2026 MCPLIX, with proprietary-code scope note", "MIT License" in lic and "Copyright (c) 2026 MCPLIX" in lic and "proprietary/private" in lic, "")
 
     llms_head = llms.lstrip().splitlines()
     llms_struct = bool(llms_head) and llms_head[0].startswith("# ") and any(l.startswith("> ") for l in llms_head[:8]) and llms.count("\n## ") >= 5
@@ -625,7 +625,7 @@ def main() -> int:
     # ------------------------------------------------------------------ report
     width = max(len(r[0]) for r in results) + 1
     failures = [r for r in results if not r[2]]
-    print("== MCPlix public repo verification ==")
+    print("== MCPLIX public repo verification ==")
     for cid, name, ok, detail in results:
         status = "PASS" if ok else "FAIL"
         print(f"[{status}] {cid:<{width}} {name}" + (f"  — {detail}" if detail else ""))

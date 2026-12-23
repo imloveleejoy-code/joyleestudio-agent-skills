@@ -1,6 +1,6 @@
 # DIRECTORY_LISTINGS.md — copy-paste canonical blurbs (verified 2026-12-22 HST)
 
-Canonical listing copy for MCP directories, awesome-lists, launch posts and AI-answer surfaces. Every number and URL here comes from the verified records (MCPlix Tool Hub `data/tools.json`, server deploy records, live receipts). Nothing is published yet — copy from here when Joy approves a listing.
+Canonical listing copy for MCP directories, awesome-lists, launch posts and AI-answer surfaces. Every number and URL here comes from the verified records (MCPLIX Tool Hub `data/tools.json`, server deploy records, live receipts). Nothing is published yet — copy from here when Joy approves a listing.
 
 - **Repository / GitHub Pages:** https://imloveleejoy-code.github.io/joyleestudio-agent-skills/
 - **Tool Hub:** https://imloveleejoy-code.github.io/joyleestudio-tools/
@@ -33,7 +33,7 @@ Drop-in Agent Skills and 10 deterministic MCP servers for AI agents: invoice QA,
 ### English full description (about 1,100 chars)
 
 ```text
-MCPlix Agent Skills & MCP Directory is the public home of 10 live, deterministic MCP servers and 3 drop-in Agent Skills for Claude, Cursor, Codex, ChatGPT and any Streamable HTTP agent.
+MCPLIX Agent Skills & MCP Directory is the public home of 10 live, deterministic MCP servers and 3 drop-in Agent Skills for Claude, Cursor, Codex, ChatGPT and any Streamable HTTP agent.
 
 Every server is stateless Streamable HTTP (JSON-RPC 2.0), makes no LLM calls, needs no API key on the direct Render endpoints, and gives 3 free calls/day per account (UTC): $0.02 per call or $0.08 per 5-call bundle after that (Completion Receipt QA: $0.90 per image, $4.50 per 5-image bundle; check_color_contrast is always free). Each call returns a compact JSON receipt with a verdict, a 0–100 score where applicable, rule IDs, one-line fixes and an explicit unverified list for what cannot be proven.
 
@@ -45,7 +45,7 @@ Verified 2026-12-22 HST: Official MCP Registry 10/10 Active (v1.0.0); Glama 10/1
 ### Korean one-liner / 설명
 
 ```text
-MCPlix 에이전트 스킬·MCP 디렉터리 — 결정론적 MCP 서버 10종과 무료 드롭인 스킬 3종(고객 답장 reply-guard · 인보이스 검산 invoice-guard · 배포 전 SEO 점검 ship-check). 하루 3회 무료, LLM 호출 없음, API 키 불필요, 컴팩트 JSON 영수증.
+MCPLIX 에이전트 스킬·MCP 디렉터리 — 결정론적 MCP 서버 10종과 무료 드롭인 스킬 3종(고객 답장 reply-guard · 인보이스 검산 invoice-guard · 배포 전 SEO 점검 ship-check). 하루 3회 무료, LLM 호출 없음, API 키 불필요, 컴팩트 JSON 영수증.
 ```
 
 ---
@@ -96,7 +96,7 @@ Only measured values. **not benchmarked** = no verified measurement in the recor
 ### 4.1 Smithery
 
 - **What to submit:** the 10 servers individually (Server URL = the `/mcp` endpoint), or the GitHub repository as a listing pointing at the hub.
-- **Name:** `MCPlix MCP QA Suite` (or each server's name from the README table).
+- **Name:** `MCPLIX MCP QA Suite` (or each server's name from the README table).
 - **Description:** use the 147-char meta description (§1).
 - **Homepage / repo:** https://imloveleejoy-code.github.io/joyleestudio-agent-skills/ · Hub: https://imloveleejoy-code.github.io/joyleestudio-tools/
 - **Tags:** §2 (Protocol & Ecosystem + the server's cluster).
@@ -105,7 +105,7 @@ Only measured values. **not benchmarked** = no verified measurement in the recor
 
 ### 4.2 PulseMCP
 
-- **Server name:** `MCPlix Agent Skills & MCP Directory` (one listing) or each server.
+- **Server name:** `MCPLIX Agent Skills & MCP Directory` (one listing) or each server.
 - **Short description (one-liner):** §1 96-char line.
 - **Long description:** §1 English full description.
 - **Website / docs:** https://imloveleejoy-code.github.io/joyleestudio-agent-skills/ · https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms-full.txt
@@ -114,7 +114,7 @@ Only measured values. **not benchmarked** = no verified measurement in the recor
 
 ### 4.3 mcp.so
 
-- **Name:** `MCPlix MCP QA Suite` — 10 deterministic Streamable HTTP MCP servers.
+- **Name:** `MCPLIX MCP QA Suite` — 10 deterministic Streamable HTTP MCP servers.
 - **Description:** §1 298-char catalog blurb.
 - **Link:** https://imloveleejoy-code.github.io/joyleestudio-tools/
 - **Server endpoints:** see §4.1 list. **Tags:** §2.
@@ -125,15 +125,15 @@ Only measured values. **not benchmarked** = no verified measurement in the recor
 Add one row under the fitting section (Developer Tools / QA, or per-server rows under the relevant categories). One entry per PR is the common rule — check the current CONTRIBUTING.md first.
 
 ```markdown
-| [MCPlix MCP suite](https://imloveleejoy-code.github.io/joyleestudio-tools/) | 10 deterministic MCP servers for AI agents — invoice math/fraud QA, CS reply safety & PII redaction, web SEO/OG/WCAG audit, Roblox GLB & UGC policy QA, image receipt QA, YouTube hook analysis, size converter, kitchen calculator, woodworking calculator (Streamable HTTP, no LLM, 3 free calls/day) | ✅ |
+| [MCPLIX MCP suite](https://imloveleejoy-code.github.io/joyleestudio-tools/) | 10 deterministic MCP servers for AI agents — invoice math/fraud QA, CS reply safety & PII redaction, web SEO/OG/WCAG audit, Roblox GLB & UGC policy QA, image receipt QA, YouTube hook analysis, size converter, kitchen calculator, woodworking calculator (Streamable HTTP, no LLM, 3 free calls/day) | ✅ |
 ```
 
-PR title: `Add MCPlix MCP suite (10 deterministic QA & domain MCP servers)`
+PR title: `Add MCPLIX MCP suite (10 deterministic QA & domain MCP servers)`
 
 PR body (copy):
 
 ```text
-Adds one entry for the MCPlix MCP suite — 10 live Streamable HTTP MCP servers, all Active in the Official MCP Registry (v1.0.0) and Healthy on Glama (ownership verified, TDQS grade A 3.9–4.6 / 5.0).
+Adds one entry for the MCPLIX MCP suite — 10 live Streamable HTTP MCP servers, all Active in the Official MCP Registry (v1.0.0) and Healthy on Glama (ownership verified, TDQS grade A 3.9–4.6 / 5.0).
 
 - Hub: https://imloveleejoy-code.github.io/joyleestudio-tools/
 - Agent index: https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms.txt
@@ -179,7 +179,7 @@ Docs + llms-full.txt: https://imloveleejoy-code.github.io/joyleestudio-agent-ski
 ### 4.7 llms.txt / AI directory submission line
 
 ```text
-MCPlix Agent Skills & MCP Directory — https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms.txt
+MCPLIX Agent Skills & MCP Directory — https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms.txt
 ```
 
 ---

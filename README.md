@@ -1,4 +1,4 @@
-# MCPlix Agent Skills & MCP Directory
+# MCPLIX Agent Skills & MCP Directory
 
 **Drop-in Agent Skills plus 10 live, deterministic MCP servers for Claude, Cursor, Codex, ChatGPT and any Streamable HTTP agent.** Every server returns a compact JSON receipt with a `verdict`, a 0–100 `score` where applicable, rule IDs, one-line fixes, and an explicit `unverified` list for what it could not prove. No LLM in the loop. No API key for the free tier. **3 free calls/day** on every server.
 
@@ -370,6 +370,6 @@ Claude Desktop: Settings → Connectors → Add custom connector → paste a `/m
 
 - **Core server code is proprietary/private; this repository contains public documentation, schemas, and agent skills only.** No server source code, credentials, or internal scripts live here.
 - All example receipts are **synthetic or public-URL** captures; customer PII in the demos is masked and never stored raw.
-- **License:** documentation, schemas, and skills in this repository are released under the [MIT License](LICENSE) © 2026 MCPlix. The MCP server implementations themselves are not included and are not licensed by this repository.
+- **License:** documentation, schemas, and skills in this repository are released under the [MIT License](LICENSE) © 2026 MCPLIX. The MCP server implementations themselves are not included and are not licensed by this repository.
 - Contributions: see [CONTRIBUTING.md](CONTRIBUTING.md).
 - Not affiliated with or endorsed by Roblox Corporation, YouTube/Google, MCPize, Glama, or the Model Context Protocol project.
