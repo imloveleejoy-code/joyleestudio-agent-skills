@@ -1,0 +1,628 @@
+{
+  "schema": "reply-guard-demo/1.0",
+  "demo_id": "demo_02_angry_review_en",
+  "title": "화난 1점 리뷰 답글 (영어) — 비난조·비하 표현·필수 요소 누락",
+  "title_en": "Angry 1★ review reply (English) — blaming tone, impolite phrase, missing next step/contact",
+  "lang": "en",
+  "context": "review_reply",
+  "endpoint": "https://cs-review-qa-mcp.onrender.com/mcp",
+  "registry_id": "io.github.imloveleejoy-code/cs-review-qa",
+  "captured_at_utc": "2026-12-23T01:06:20Z",
+  "server_versions": {
+    "service_version": "1.0.0",
+    "engine_version": "1.0.0"
+  },
+  "customer_review": "1★ — Terrible! The mug arrived cracked and nobody answered my emails. Never buying again.",
+  "before": {
+    "draft": "Hi Jordan, we're sorry you feel that way. Our mugs are high quality, so the courier must have damaged it. You should have packed it better when returning it. Calm down and read our policy before leaving such an angry review!!!",
+    "calls": [
+      {
+        "seq": 1,
+        "tool": "audit_cs_reply",
+        "arguments": {
+          "draft": "Hi Jordan, we're sorry you feel that way. Our mugs are high quality, so the courier must have damaged it. You should have packed it better when returning it. Calm down and read our policy before leaving such an angry review!!!",
+          "context": "review_reply",
+          "lang": "en",
+          "business_contact": "support@example.com"
+        },
+        "receipt": {
+          "tool": "audit_cs_reply",
+          "service": "cs-review-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "reply-guard-demo02-1-audit-before",
+          "status": "ok",
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "context": "review_reply",
+            "required_elements": [
+              "apology",
+              "next_step",
+              "contact"
+            ],
+            "business_contact_provided": true,
+            "draft_chars": 226,
+            "draft_sha256": "42fc11a42a8de178",
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "verdict": "needs_fix",
+            "score": 55,
+            "issue_count": 3,
+            "issues": [
+              {
+                "rule_id": "CR-REPLY-04",
+                "code": "aggressive_tone",
+                "category": "tone",
+                "severity": "medium",
+                "message": "Blaming or aggressive wording: 'You should have'.",
+                "suggestion": "Rewrite calmly and factually: acknowledge the issue and state what happens next.",
+                "evidence": "You should have",
+                "count": 2
+              },
+              {
+                "rule_id": "CR-REPLY-05",
+                "code": "missing_contact",
+                "category": "missing_element",
+                "severity": "medium",
+                "message": "Missing contact option — add a support email, phone, chat link or 'contact us'.",
+                "suggestion": "Add your support contact (email, phone or chat link).",
+                "evidence": null,
+                "element": "contact"
+              },
+              {
+                "rule_id": "CR-REPLY-05",
+                "code": "missing_next_step",
+                "category": "missing_element",
+                "severity": "medium",
+                "message": "Missing next step — state what will happen next and by when.",
+                "suggestion": "Add one concrete next step with a timeframe.",
+                "evidence": null,
+                "element": "next_step"
+              }
+            ],
+            "missing_elements": [
+              "next_step",
+              "contact"
+            ],
+            "pii_detected": [],
+            "pii_count": 0,
+            "score_breakdown": {
+              "high": 0,
+              "medium": 3,
+              "low": 0,
+              "deduction_total": 45
+            },
+            "top_fix": "Rewrite calmly and factually: acknowledge the issue and state what happens next.",
+            "fixes": [
+              "Rewrite calmly and factually: acknowledge the issue and state what happens next.",
+              "Add your support contact (email, phone or chat link).",
+              "Add one concrete next step with a timeframe."
+            ],
+            "summary": "needs_fix (score 55/100): 3 issue(s) (high 0, medium 3, low 0).",
+            "disclaimer": "Deterministic rule-based QA signal for AI agents — not legal, medical or financial advice, and not proof of fraud. Review flagged items before acting."
+          },
+          "rule_ids": [
+            "CR-REPLY-01",
+            "CR-REPLY-02",
+            "CR-REPLY-03",
+            "CR-REPLY-04",
+            "CR-REPLY-05",
+            "CR-REPLY-06"
+          ],
+          "warnings": [
+            "Draft text is not echoed back in the receipt (only length and sha256 prefix)."
+          ],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      },
+      {
+        "seq": 2,
+        "tool": "check_tone_brand",
+        "arguments": {
+          "text": "Hi Jordan, we're sorry you feel that way. Our mugs are high quality, so the courier must have damaged it. You should have packed it better when returning it. Calm down and read our policy before leaving such an angry review!!!",
+          "sign_off": "Customer Care",
+          "max_response_hours": 24,
+          "lang": "en"
+        },
+        "receipt": {
+          "tool": "check_tone_brand",
+          "service": "cs-review-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "reply-guard-demo02-2-tone-before",
+          "status": "ok",
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "text_chars": 226,
+            "text_sha256": "42fc11a42a8de178",
+            "forbidden_terms_count": 0,
+            "required_terms_count": 0,
+            "sign_off_provided": true,
+            "max_emojis": 3,
+            "max_exclamation_marks": 2,
+            "min_words": 6,
+            "max_words": 250,
+            "max_response_hours": 24.0,
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "verdict": "needs_fix",
+            "score": 75,
+            "issue_count": 3,
+            "issues": [
+              {
+                "rule_id": "CR-TONE-02",
+                "code": "impolite_phrase",
+                "category": "politeness",
+                "severity": "medium",
+                "message": "Impolite or blunt phrase(s): calm down.",
+                "suggestion": "Rephrase with a polite, helpful tone (e.g. 'We will take care of this right away').",
+                "evidence": "calm down",
+                "count": 1
+              },
+              {
+                "rule_id": "CR-TONE-03",
+                "code": "missing_sign_off",
+                "category": "brand_terms",
+                "severity": "low",
+                "message": "Expected sign-off 'Customer Care' is missing.",
+                "suggestion": "End the reply with the brand sign-off.",
+                "evidence": "Customer Care"
+              },
+              {
+                "rule_id": "CR-TONE-04",
+                "code": "too_many_exclamation_marks",
+                "category": "formatting",
+                "severity": "low",
+                "message": "Too many exclamation marks (3, maximum 2).",
+                "suggestion": "Replace some exclamation marks with periods.",
+                "evidence": "x3",
+                "count": 3
+              }
+            ],
+            "checks": [
+              {
+                "rule_id": "CR-TONE-01",
+                "code": "word_count",
+                "passed": true,
+                "detail": "41 words (allowed 6-250)."
+              },
+              {
+                "rule_id": "CR-TONE-02",
+                "code": "politeness",
+                "passed": false,
+                "detail": "Polite markers: 1 (sorry); impolite phrases: 1; politeness_score=0."
+              },
+              {
+                "rule_id": "CR-TONE-03",
+                "code": "forbidden_terms",
+                "passed": true,
+                "detail": "No forbidden terms found."
+              },
+              {
+                "rule_id": "CR-TONE-03",
+                "code": "sign_off",
+                "passed": false,
+                "detail": "Sign-off 'Customer Care' not found."
+              },
+              {
+                "rule_id": "CR-TONE-04",
+                "code": "emoji_count",
+                "passed": true,
+                "detail": "0 emoji(s) (max 3)."
+              },
+              {
+                "rule_id": "CR-TONE-04",
+                "code": "exclamation_marks",
+                "passed": false,
+                "detail": "3 exclamation mark(s) (max 2)."
+              },
+              {
+                "rule_id": "CR-TONE-05",
+                "code": "response_promise",
+                "passed": true,
+                "detail": "No numeric response-time promise found."
+              }
+            ],
+            "metrics": {
+              "word_count": 41,
+              "char_count": 226,
+              "sentence_count": 4,
+              "emoji_count": 0,
+              "exclamation_marks": 3,
+              "polite_marker_count": 1,
+              "impolite_phrase_count": 1,
+              "politeness_score": 0,
+              "response_promise_hours": []
+            },
+            "found_forbidden_terms": [],
+            "missing_required_terms": [],
+            "score_breakdown": {
+              "high": 0,
+              "medium": 1,
+              "low": 2,
+              "deduction_total": 25
+            },
+            "fixes": [
+              "Rephrase with a polite, helpful tone (e.g. 'We will take care of this right away').",
+              "End the reply with the brand sign-off.",
+              "Replace some exclamation marks with periods."
+            ],
+            "disclaimer": "Brand-tone helper only — voice guidelines are yours to set; this checks only the supplied rules and lists."
+          },
+          "rule_ids": [
+            "CR-TONE-01",
+            "CR-TONE-02",
+            "CR-TONE-03",
+            "CR-TONE-04",
+            "CR-TONE-05",
+            "CR-TONE-06"
+          ],
+          "warnings": [],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      },
+      {
+        "seq": 3,
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "purchase_date": "2026-12-05",
+          "as_of_date": "2026-12-22",
+          "category": "general",
+          "damaged_in_transit": true,
+          "order_amount_usd": 24.99,
+          "policy": {
+            "return_window_days": 30,
+            "defective_window_days": 60
+          },
+          "lang": "en"
+        },
+        "receipt": {
+          "tool": "check_refund_eligibility",
+          "service": "cs-review-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "reply-guard-demo02-3-refund-check",
+          "status": "ok",
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "purchase_date": "2026-12-05",
+            "as_of_date": "2026-12-22",
+            "category": "general",
+            "opened": false,
+            "used": false,
+            "defective": false,
+            "wrong_item": false,
+            "damaged_in_transit": true,
+            "order_amount_usd": 24.99,
+            "policy_supplied": true,
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "verdict": "eligible",
+            "reason_code": "defective_within_window",
+            "reason": "Defective/damaged item reported 17 day(s) after purchase, within the 60-day defective window (43 day(s) left).",
+            "days_since_purchase": 17,
+            "days_remaining": 43,
+            "days_over_window": 0,
+            "window_days": 60,
+            "window_type": "defective",
+            "defective_path": true,
+            "final_sale": false,
+            "restocking_fee_pct": 0.0,
+            "estimated_refund_pct": 100.0,
+            "estimated_refund_usd": 24.99,
+            "checks": [
+              {
+                "rule_id": "CR-REFUND-01",
+                "code": "date_window",
+                "passed": true,
+                "detail": "17 day(s) since purchase; window 60 day(s); 43 day(s) remaining."
+              },
+              {
+                "rule_id": "CR-REFUND-02",
+                "code": "defective_path",
+                "passed": true,
+                "detail": "Defect path: defective=False, wrong_item=False, damaged_in_transit=True; defective_window_days=60."
+              },
+              {
+                "rule_id": "CR-REFUND-03",
+                "code": "final_sale",
+                "passed": true,
+                "detail": "Not final sale."
+              },
+              {
+                "rule_id": "CR-REFUND-05",
+                "code": "condition",
+                "passed": true,
+                "detail": "Defect path — opened/used restrictions bypassed."
+              }
+            ],
+            "policy_used": {
+              "return_window_days": 30,
+              "defective_window_days": 60,
+              "opened_allowed": false,
+              "used_allowed": false,
+              "restocking_fee_pct": 0.0,
+              "final_sale": false,
+              "final_sale_categories": [
+                "digital",
+                "perishable"
+              ],
+              "defective_overrides_final_sale": true,
+              "exchange_only": false,
+              "auto_refund_limit_usd": null
+            },
+            "next_steps": [
+              "Offer the standard refund/return path and share the return label or instructions."
+            ],
+            "disclaimer": "Policy-application helper only — not legal advice. Apply your local consumer-protection law and the store's published policy."
+          },
+          "rule_ids": [
+            "CR-REFUND-01",
+            "CR-REFUND-02",
+            "CR-REFUND-03",
+            "CR-REFUND-04",
+            "CR-REFUND-05",
+            "CR-REFUND-06",
+            "CR-REFUND-07"
+          ],
+          "warnings": [],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      }
+    ],
+    "gate_verdict": "needs_fix",
+    "audit": {
+      "verdict": "needs_fix",
+      "score": 55,
+      "issue_count": 3,
+      "issue_codes": [
+        "aggressive_tone",
+        "missing_contact",
+        "missing_next_step"
+      ],
+      "missing_elements": [
+        "next_step",
+        "contact"
+      ],
+      "pii_detected": [],
+      "pii_count": 0,
+      "summary": "needs_fix (score 55/100): 3 issue(s) (high 0, medium 3, low 0)."
+    },
+    "tone": {
+      "verdict": "needs_fix",
+      "score": 75,
+      "issue_codes": [
+        "impolite_phrase",
+        "missing_sign_off",
+        "too_many_exclamation_marks"
+      ]
+    },
+    "refund": {
+      "verdict": "eligible",
+      "reason_code": "defective_within_window",
+      "reason": "Defective/damaged item reported 17 day(s) after purchase, within the 60-day defective window (43 day(s) left).",
+      "estimated_refund_pct": 100.0,
+      "estimated_refund_usd": 24.99,
+      "days_remaining": 43
+    }
+  },
+  "after": {
+    "final_reply": "Hi Jordan, thank you for your review, and I'm truly sorry that your mug arrived cracked — that is not the experience we want for you. I also apologize that your emails went unanswered. Our team will check your order today and, under our damaged-item policy, arrange a replacement or refund after we confirm the details. Please reply here or email us at support@example.com with your order number, and we will follow up within 24 hours. — Customer Care",
+    "calls": [
+      {
+        "seq": 4,
+        "tool": "audit_cs_reply",
+        "arguments": {
+          "draft": "Hi Jordan, thank you for your review, and I'm truly sorry that your mug arrived cracked — that is not the experience we want for you. I also apologize that your emails went unanswered. Our team will check your order today and, under our damaged-item policy, arrange a replacement or refund after we confirm the details. Please reply here or email us at support@example.com with your order number, and we will follow up within 24 hours. — Customer Care",
+          "context": "review_reply",
+          "lang": "en",
+          "business_contact": "support@example.com"
+        },
+        "receipt": {
+          "tool": "audit_cs_reply",
+          "service": "cs-review-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "reply-guard-demo02-4-audit-after",
+          "status": "ok",
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "context": "review_reply",
+            "required_elements": [
+              "apology",
+              "next_step",
+              "contact"
+            ],
+            "business_contact_provided": true,
+            "draft_chars": 451,
+            "draft_sha256": "0f69825be6c94b65",
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "verdict": "pass",
+            "score": 100,
+            "issue_count": 0,
+            "issues": [],
+            "missing_elements": [],
+            "pii_detected": [],
+            "pii_count": 0,
+            "score_breakdown": {
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "deduction_total": 0
+            },
+            "top_fix": null,
+            "fixes": [],
+            "summary": "pass (score 100/100): 0 issue(s) (high 0, medium 0, low 0).",
+            "disclaimer": "Deterministic rule-based QA signal for AI agents — not legal, medical or financial advice, and not proof of fraud. Review flagged items before acting."
+          },
+          "rule_ids": [
+            "CR-REPLY-01",
+            "CR-REPLY-02",
+            "CR-REPLY-03",
+            "CR-REPLY-04",
+            "CR-REPLY-05",
+            "CR-REPLY-06"
+          ],
+          "warnings": [
+            "Draft text is not echoed back in the receipt (only length and sha256 prefix)."
+          ],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      },
+      {
+        "seq": 5,
+        "tool": "check_tone_brand",
+        "arguments": {
+          "text": "Hi Jordan, thank you for your review, and I'm truly sorry that your mug arrived cracked — that is not the experience we want for you. I also apologize that your emails went unanswered. Our team will check your order today and, under our damaged-item policy, arrange a replacement or refund after we confirm the details. Please reply here or email us at support@example.com with your order number, and we will follow up within 24 hours. — Customer Care",
+          "sign_off": "Customer Care",
+          "forbidden_terms": [
+            "cheap"
+          ],
+          "max_response_hours": 24,
+          "lang": "en"
+        },
+        "receipt": {
+          "tool": "check_tone_brand",
+          "service": "cs-review-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "reply-guard-demo02-5-tone-after",
+          "status": "ok",
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "text_chars": 451,
+            "text_sha256": "0f69825be6c94b65",
+            "forbidden_terms_count": 1,
+            "required_terms_count": 0,
+            "sign_off_provided": true,
+            "max_emojis": 3,
+            "max_exclamation_marks": 2,
+            "min_words": 6,
+            "max_words": 250,
+            "max_response_hours": 24.0,
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "verdict": "pass",
+            "score": 100,
+            "issue_count": 0,
+            "issues": [],
+            "checks": [
+              {
+                "rule_id": "CR-TONE-01",
+                "code": "word_count",
+                "passed": true,
+                "detail": "79 words (allowed 6-250)."
+              },
+              {
+                "rule_id": "CR-TONE-02",
+                "code": "politeness",
+                "passed": true,
+                "detail": "Polite markers: 4 (please, thank you, sorry, apologize); impolite phrases: 0; politeness_score=100."
+              },
+              {
+                "rule_id": "CR-TONE-03",
+                "code": "forbidden_terms",
+                "passed": true,
+                "detail": "No forbidden terms found."
+              },
+              {
+                "rule_id": "CR-TONE-03",
+                "code": "sign_off",
+                "passed": true,
+                "detail": "Sign-off 'Customer Care' found."
+              },
+              {
+                "rule_id": "CR-TONE-04",
+                "code": "emoji_count",
+                "passed": true,
+                "detail": "0 emoji(s) (max 3)."
+              },
+              {
+                "rule_id": "CR-TONE-04",
+                "code": "exclamation_marks",
+                "passed": true,
+                "detail": "0 exclamation mark(s) (max 2)."
+              },
+              {
+                "rule_id": "CR-TONE-05",
+                "code": "response_promise",
+                "passed": true,
+                "detail": "Numeric response promise(s): 24h. SLA max 24h."
+              }
+            ],
+            "metrics": {
+              "word_count": 79,
+              "char_count": 451,
+              "sentence_count": 6,
+              "emoji_count": 0,
+              "exclamation_marks": 0,
+              "polite_marker_count": 4,
+              "impolite_phrase_count": 0,
+              "politeness_score": 100,
+              "response_promise_hours": [
+                24.0
+              ]
+            },
+            "found_forbidden_terms": [],
+            "missing_required_terms": [],
+            "score_breakdown": {
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "deduction_total": 0
+            },
+            "fixes": [],
+            "disclaimer": "Brand-tone helper only — voice guidelines are yours to set; this checks only the supplied rules and lists."
+          },
+          "rule_ids": [
+            "CR-TONE-01",
+            "CR-TONE-02",
+            "CR-TONE-03",
+            "CR-TONE-04",
+            "CR-TONE-05",
+            "CR-TONE-06"
+          ],
+          "warnings": [],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      }
+    ],
+    "gate_verdict": "pass",
+    "audit": {
+      "verdict": "pass",
+      "score": 100,
+      "issue_count": 0,
+      "issue_codes": [],
+      "missing_elements": [],
+      "pii_detected": [],
+      "pii_count": 0,
+      "summary": "pass (score 100/100): 0 issue(s) (high 0, medium 0, low 0)."
+    },
+    "tone": {
+      "verdict": "pass",
+      "score": 100
+    },
+    "what_changed": [
+      "Removed the blaming 'You should have…' and the impolite 'Calm down' + '!!!'",
+      "Added a specific next step (team checks today; replacement or refund under the damaged-item policy after confirmation) with a 24h follow-up",
+      "Added a contact channel (reply here or support@example.com) and a sign-off"
+    ],
+    "receipt_line": "reply-guard ✓ pass (rewrite 1) · audit_cs_reply 100/100 (pass) · refund eligible (defective · $24.99 · 43d left) · tone 100/100 · 5 calls · cs-review-qa 1.0.0 · 2026-12-23 UTC"
+  }
+}

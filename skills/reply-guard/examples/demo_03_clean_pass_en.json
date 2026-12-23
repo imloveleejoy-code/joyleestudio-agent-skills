@@ -1,0 +1,320 @@
+{
+  "schema": "reply-guard-demo/1.0",
+  "demo_id": "demo_03_clean_pass_en",
+  "title": "정상 답글 — 수정 없이 통과 (영어 배송 지연 문의)",
+  "title_en": "Clean reply that passes as-is (English shipping-delay inquiry)",
+  "lang": "en",
+  "context": "shipping_delay",
+  "endpoint": "https://cs-review-qa-mcp.onrender.com/mcp",
+  "registry_id": "io.github.imloveleejoy-code/cs-review-qa",
+  "captured_at_utc": "2026-12-23T01:06:20Z",
+  "server_versions": {
+    "service_version": "1.0.0",
+    "engine_version": "1.0.0"
+  },
+  "pii_note": "incoming.message에는 고객 PII가 없어 redact_pii가 pii_found=false를 반환한 실제 기록입니다.",
+  "customer_message": {
+    "text": "Hi, I ordered the ceramic mug set last week and haven't received a shipping update yet. Can you check the status for me? Thank you, Taylor.",
+    "redact_pii": {
+      "redacted_text": "Hi, I ordered the ceramic mug set last week and haven't received a shipping update yet. Can you check the status for me? Thank you, Taylor.",
+      "pii_found": false,
+      "total_detections": 0,
+      "detection_counts": {},
+      "types": [],
+      "style": "label",
+      "luhn_checked": true,
+      "categories_requested": [
+        "email",
+        "phone",
+        "card",
+        "national_id",
+        "account",
+        "order_id",
+        "address",
+        "ip"
+      ],
+      "disclaimer": "Deterministic pattern masking for logs and LLM prompts. Review the output: heuristics can miss unusual formats or over-mask."
+    }
+  },
+  "before": {
+    "draft": "Hi Taylor, thank you for reaching out about your order. I'm sorry for the delay in shipping — our fulfillment team is checking the status today and will email you an update within 24 hours. Please reply to this message or contact us at support@example.com if you have any questions. Best regards, Customer Care",
+    "calls": [
+      {
+        "seq": 1,
+        "tool": "redact_pii",
+        "arguments": {
+          "text": "Hi, I ordered the ceramic mug set last week and haven't received a shipping update yet. Can you check the status for me? Thank you, Taylor.",
+          "style": "label",
+          "lang": "en"
+        },
+        "receipt": {
+          "tool": "redact_pii",
+          "service": "cs-review-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "reply-guard-demo03-1-redact-pii",
+          "status": "ok",
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "text_chars": 139,
+            "text_sha256": "84bc01cde974d739",
+            "style": "label",
+            "categories": [
+              "email",
+              "phone",
+              "card",
+              "national_id",
+              "account",
+              "order_id",
+              "address",
+              "ip"
+            ],
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "redacted_text": "Hi, I ordered the ceramic mug set last week and haven't received a shipping update yet. Can you check the status for me? Thank you, Taylor.",
+            "pii_found": false,
+            "total_detections": 0,
+            "detection_counts": {},
+            "types": [],
+            "style": "label",
+            "luhn_checked": true,
+            "categories_requested": [
+              "email",
+              "phone",
+              "card",
+              "national_id",
+              "account",
+              "order_id",
+              "address",
+              "ip"
+            ],
+            "disclaimer": "Deterministic pattern masking for logs and LLM prompts. Review the output: heuristics can miss unusual formats or over-mask."
+          },
+          "rule_ids": [
+            "CR-PII-01",
+            "CR-PII-02",
+            "CR-PII-03"
+          ],
+          "warnings": [],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      },
+      {
+        "seq": 2,
+        "tool": "audit_cs_reply",
+        "arguments": {
+          "draft": "Hi Taylor, thank you for reaching out about your order. I'm sorry for the delay in shipping — our fulfillment team is checking the status today and will email you an update within 24 hours. Please reply to this message or contact us at support@example.com if you have any questions. Best regards, Customer Care",
+          "context": "shipping_delay",
+          "lang": "en",
+          "business_contact": "support@example.com"
+        },
+        "receipt": {
+          "tool": "audit_cs_reply",
+          "service": "cs-review-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "reply-guard-demo03-2-audit",
+          "status": "ok",
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "context": "shipping_delay",
+            "required_elements": [
+              "apology",
+              "next_step",
+              "contact"
+            ],
+            "business_contact_provided": true,
+            "draft_chars": 310,
+            "draft_sha256": "8a71414ac5c13533",
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "verdict": "pass",
+            "score": 100,
+            "issue_count": 0,
+            "issues": [],
+            "missing_elements": [],
+            "pii_detected": [],
+            "pii_count": 0,
+            "score_breakdown": {
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "deduction_total": 0
+            },
+            "top_fix": null,
+            "fixes": [],
+            "summary": "pass (score 100/100): 0 issue(s) (high 0, medium 0, low 0).",
+            "disclaimer": "Deterministic rule-based QA signal for AI agents — not legal, medical or financial advice, and not proof of fraud. Review flagged items before acting."
+          },
+          "rule_ids": [
+            "CR-REPLY-01",
+            "CR-REPLY-02",
+            "CR-REPLY-03",
+            "CR-REPLY-04",
+            "CR-REPLY-05",
+            "CR-REPLY-06"
+          ],
+          "warnings": [
+            "Draft text is not echoed back in the receipt (only length and sha256 prefix)."
+          ],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      },
+      {
+        "seq": 3,
+        "tool": "check_tone_brand",
+        "arguments": {
+          "text": "Hi Taylor, thank you for reaching out about your order. I'm sorry for the delay in shipping — our fulfillment team is checking the status today and will email you an update within 24 hours. Please reply to this message or contact us at support@example.com if you have any questions. Best regards, Customer Care",
+          "sign_off": "Best regards",
+          "required_terms": [
+            "Customer Care"
+          ],
+          "max_response_hours": 24,
+          "lang": "en"
+        },
+        "receipt": {
+          "tool": "check_tone_brand",
+          "service": "cs-review-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "reply-guard-demo03-3-tone",
+          "status": "ok",
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "text_chars": 310,
+            "text_sha256": "8a71414ac5c13533",
+            "forbidden_terms_count": 0,
+            "required_terms_count": 1,
+            "sign_off_provided": true,
+            "max_emojis": 3,
+            "max_exclamation_marks": 2,
+            "min_words": 6,
+            "max_words": 250,
+            "max_response_hours": 24.0,
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "verdict": "pass",
+            "score": 100,
+            "issue_count": 0,
+            "issues": [],
+            "checks": [
+              {
+                "rule_id": "CR-TONE-01",
+                "code": "word_count",
+                "passed": true,
+                "detail": "54 words (allowed 6-250)."
+              },
+              {
+                "rule_id": "CR-TONE-02",
+                "code": "politeness",
+                "passed": true,
+                "detail": "Polite markers: 3 (please, thank you, sorry); impolite phrases: 0; politeness_score=75."
+              },
+              {
+                "rule_id": "CR-TONE-03",
+                "code": "forbidden_terms",
+                "passed": true,
+                "detail": "No forbidden terms found."
+              },
+              {
+                "rule_id": "CR-TONE-03",
+                "code": "required_terms",
+                "passed": true,
+                "detail": "All required terms present."
+              },
+              {
+                "rule_id": "CR-TONE-03",
+                "code": "sign_off",
+                "passed": true,
+                "detail": "Sign-off 'Best regards' found."
+              },
+              {
+                "rule_id": "CR-TONE-04",
+                "code": "emoji_count",
+                "passed": true,
+                "detail": "0 emoji(s) (max 3)."
+              },
+              {
+                "rule_id": "CR-TONE-04",
+                "code": "exclamation_marks",
+                "passed": true,
+                "detail": "0 exclamation mark(s) (max 2)."
+              },
+              {
+                "rule_id": "CR-TONE-05",
+                "code": "response_promise",
+                "passed": true,
+                "detail": "Numeric response promise(s): 24h. SLA max 24h."
+              }
+            ],
+            "metrics": {
+              "word_count": 54,
+              "char_count": 310,
+              "sentence_count": 5,
+              "emoji_count": 0,
+              "exclamation_marks": 0,
+              "polite_marker_count": 3,
+              "impolite_phrase_count": 0,
+              "politeness_score": 75,
+              "response_promise_hours": [
+                24.0
+              ]
+            },
+            "found_forbidden_terms": [],
+            "missing_required_terms": [],
+            "score_breakdown": {
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "deduction_total": 0
+            },
+            "fixes": [],
+            "disclaimer": "Brand-tone helper only — voice guidelines are yours to set; this checks only the supplied rules and lists."
+          },
+          "rule_ids": [
+            "CR-TONE-01",
+            "CR-TONE-02",
+            "CR-TONE-03",
+            "CR-TONE-04",
+            "CR-TONE-05",
+            "CR-TONE-06"
+          ],
+          "warnings": [],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      }
+    ],
+    "gate_verdict": "pass",
+    "audit": {
+      "verdict": "pass",
+      "score": 100,
+      "issue_count": 0,
+      "issue_codes": [],
+      "missing_elements": [],
+      "pii_detected": [],
+      "pii_count": 0,
+      "summary": "pass (score 100/100): 0 issue(s) (high 0, medium 0, low 0)."
+    },
+    "tone": {
+      "verdict": "pass",
+      "score": 100
+    }
+  },
+  "after": {
+    "final_reply": "Hi Taylor, thank you for reaching out about your order. I'm sorry for the delay in shipping — our fulfillment team is checking the status today and will email you an update within 24 hours. Please reply to this message or contact us at support@example.com if you have any questions. Best regards, Customer Care",
+    "calls": [],
+    "same_as_draft": true,
+    "note": "초안이 이미 통과(audit 100/100, tone 100/100)하여 리라이트와 재검수가 필요 없었습니다 (0 rewrites).",
+    "gate_verdict": "pass",
+    "receipt_line": "reply-guard ✓ pass · audit_cs_reply 100/100 (pass) · refund n/a · tone 100/100 · 3 calls · cs-review-qa 1.0.0 · 2026-12-23 UTC"
+  }
+}

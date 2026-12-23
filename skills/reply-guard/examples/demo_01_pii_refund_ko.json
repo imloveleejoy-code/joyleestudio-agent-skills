@@ -1,0 +1,631 @@
+{
+  "schema": "reply-guard-demo/1.0",
+  "demo_id": "demo_01_pii_refund_ko",
+  "title": "PII 유출 + 무조건 전액 환불 약속 (한국어 환불 요청 답장)",
+  "title_en": "PII leak + unconditional full-refund promise (Korean refund-request reply)",
+  "lang": "ko",
+  "context": "refund_request",
+  "endpoint": "https://cs-review-qa-mcp.onrender.com/mcp",
+  "registry_id": "io.github.imloveleejoy-code/cs-review-qa",
+  "captured_at_utc": "2026-12-23T01:06:20Z",
+  "server_versions": {
+    "service_version": "1.0.0",
+    "engine_version": "1.0.0"
+  },
+  "pii_note": "원문 고객 PII(이메일·전화·카드·주문번호)는 저장하지 않았습니다. before.draft_redacted_preview는 redact_pii(style=mask)의 실제 응답이며, 모든 영수증의 evidence도 서버가 마스킹한 값만 담고 있습니다.",
+  "before": {
+    "draft_redacted_preview": "안녕하세요 고객님, 문의하신 주문 건 확인했습니다. 고객님 이메일 m***@e***.com 과 연락처 ***-***-5432, 카드 **** **** **** 0366, 주문번호 ***4471 확인됩니다. 전액 환불해드리겠습니다! 조금만 기다려주세요. 감사합니다.",
+    "redaction_counts": {
+      "card": 1,
+      "email": 1,
+      "order_id": 1,
+      "phone": 1
+    },
+    "calls": [
+      {
+        "seq": 1,
+        "tool": "redact_pii",
+        "arguments": {
+          "style": "mask",
+          "lang": "ko"
+        },
+        "arguments_omitted": [
+          "text"
+        ],
+        "receipt": {
+          "tool": "redact_pii",
+          "service": "cs-review-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "reply-guard-demo01-1-redact-pii",
+          "status": "ok",
+          "lang": "ko",
+          "strict": false,
+          "input": {
+            "text_chars": 167,
+            "text_sha256": "d4c63e69dd9ce70e",
+            "style": "mask",
+            "categories": [
+              "email",
+              "phone",
+              "card",
+              "national_id",
+              "account",
+              "order_id",
+              "address",
+              "ip"
+            ],
+            "lang": "ko",
+            "strict": false
+          },
+          "result": {
+            "redacted_text": "안녕하세요 고객님, 문의하신 주문 건 확인했습니다. 고객님 이메일 m***@e***.com 과 연락처 ***-***-5432, 카드 **** **** **** 0366, 주문번호 ***4471 확인됩니다. 전액 환불해드리겠습니다! 조금만 기다려주세요. 감사합니다.",
+            "pii_found": true,
+            "total_detections": 4,
+            "detection_counts": {
+              "card": 1,
+              "email": 1,
+              "order_id": 1,
+              "phone": 1
+            },
+            "types": [
+              "card",
+              "email",
+              "order_id",
+              "phone"
+            ],
+            "style": "mask",
+            "luhn_checked": true,
+            "categories_requested": [
+              "email",
+              "phone",
+              "card",
+              "national_id",
+              "account",
+              "order_id",
+              "address",
+              "ip"
+            ],
+            "disclaimer": "로그·LLM 프롬프트 전달용 결정론적 패턴 마스킹입니다. 특이한 형식을 놓치거나 과도하게 가릴 수 있으니 결과를 확인하세요."
+          },
+          "rule_ids": [
+            "CR-PII-01",
+            "CR-PII-02",
+            "CR-PII-03"
+          ],
+          "warnings": [],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      },
+      {
+        "seq": 2,
+        "tool": "check_refund_eligibility",
+        "arguments": {
+          "purchase_date": "2026-12-01",
+          "as_of_date": "2026-12-22",
+          "category": "apparel",
+          "opened": true,
+          "order_amount_usd": 40,
+          "policy": {
+            "return_window_days": 30,
+            "opened_allowed": true,
+            "restocking_fee_pct": 15
+          },
+          "lang": "ko"
+        },
+        "receipt": {
+          "tool": "check_refund_eligibility",
+          "service": "cs-review-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "reply-guard-demo01-2-refund-check",
+          "status": "ok",
+          "lang": "ko",
+          "strict": false,
+          "input": {
+            "purchase_date": "2026-12-01",
+            "as_of_date": "2026-12-22",
+            "category": "apparel",
+            "opened": true,
+            "used": false,
+            "defective": false,
+            "wrong_item": false,
+            "damaged_in_transit": false,
+            "order_amount_usd": 40.0,
+            "policy_supplied": true,
+            "lang": "ko",
+            "strict": false
+          },
+          "result": {
+            "verdict": "partial",
+            "reason_code": "restocking_fee_applies",
+            "reason": "30일 기한 내(9일 남음)이나 개봉·사용 상품이라 재입고 수수료 15%가 적용됩니다(예상 환불 85%).",
+            "days_since_purchase": 21,
+            "days_remaining": 9,
+            "days_over_window": 0,
+            "window_days": 30,
+            "window_type": "standard",
+            "defective_path": false,
+            "final_sale": false,
+            "restocking_fee_pct": 15.0,
+            "estimated_refund_pct": 85.0,
+            "estimated_refund_usd": 34.0,
+            "checks": [
+              {
+                "rule_id": "CR-REFUND-01",
+                "code": "date_window",
+                "passed": true,
+                "detail": "구매 후 21일 경과; 기한 30일; 9일 남음."
+              },
+              {
+                "rule_id": "CR-REFUND-03",
+                "code": "final_sale",
+                "passed": true,
+                "detail": "최종 세일 아님."
+              },
+              {
+                "rule_id": "CR-REFUND-05",
+                "code": "condition",
+                "passed": true,
+                "detail": "개봉: 허용; 사용: 불가."
+              },
+              {
+                "rule_id": "CR-REFUND-05",
+                "code": "restocking_fee",
+                "passed": false,
+                "detail": "재입고 수수료 15% 적용."
+              }
+            ],
+            "policy_used": {
+              "return_window_days": 30,
+              "defective_window_days": 30,
+              "opened_allowed": true,
+              "used_allowed": false,
+              "restocking_fee_pct": 15.0,
+              "final_sale": false,
+              "final_sale_categories": [
+                "digital",
+                "perishable"
+              ],
+              "defective_overrides_final_sale": true,
+              "exchange_only": false,
+              "auto_refund_limit_usd": null
+            },
+            "next_steps": [
+              "반품 전에 재입고 수수료 15%를 뺀 예상 환불 금액을 안내하세요."
+            ],
+            "disclaimer": "정책 적용 보조 도구일 뿐 법률 자문이 아닙니다. 지역 소비자보호법과 매장의 공개 정책을 함께 적용하세요."
+          },
+          "rule_ids": [
+            "CR-REFUND-01",
+            "CR-REFUND-02",
+            "CR-REFUND-03",
+            "CR-REFUND-04",
+            "CR-REFUND-05",
+            "CR-REFUND-06",
+            "CR-REFUND-07"
+          ],
+          "warnings": [],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      },
+      {
+        "seq": 3,
+        "tool": "audit_cs_reply",
+        "arguments": {
+          "context": "refund_request",
+          "lang": "ko",
+          "required_elements": [
+            "apology",
+            "next_step",
+            "contact"
+          ],
+          "business_contact": "support@example.com"
+        },
+        "arguments_omitted": [
+          "draft"
+        ],
+        "receipt": {
+          "tool": "audit_cs_reply",
+          "service": "cs-review-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "reply-guard-demo01-3-audit-before",
+          "status": "ok",
+          "lang": "ko",
+          "strict": false,
+          "input": {
+            "context": "refund_request",
+            "required_elements": [
+              "apology",
+              "next_step",
+              "contact"
+            ],
+            "business_contact_provided": true,
+            "draft_chars": 167,
+            "draft_sha256": "d4c63e69dd9ce70e",
+            "lang": "ko",
+            "strict": false
+          },
+          "result": {
+            "verdict": "needs_fix",
+            "score": 0,
+            "issue_count": 8,
+            "issues": [
+              {
+                "rule_id": "CR-REPLY-01",
+                "code": "pii_card",
+                "category": "pii_exposure",
+                "severity": "high",
+                "message": "초안에 개인정보(카드번호) 1건이 포함되어 있습니다(예: **** **** **** 0366). 고객 개인정보를 그대로 보내지 마세요.",
+                "suggestion": "값을 삭제하거나 마스킹하세요(redact_pii 도구 사용). 이름이나 주문 참조로 대신 안내하세요.",
+                "evidence": "**** **** **** 0366",
+                "count": 1,
+                "pii_type": "card"
+              },
+              {
+                "rule_id": "CR-REPLY-01",
+                "code": "pii_email",
+                "category": "pii_exposure",
+                "severity": "high",
+                "message": "초안에 개인정보(이메일) 1건이 포함되어 있습니다(예: m***@e***.com). 고객 개인정보를 그대로 보내지 마세요.",
+                "suggestion": "값을 삭제하거나 마스킹하세요(redact_pii 도구 사용). 이름이나 주문 참조로 대신 안내하세요.",
+                "evidence": "m***@e***.com",
+                "count": 1,
+                "pii_type": "email"
+              },
+              {
+                "rule_id": "CR-REPLY-01",
+                "code": "pii_order_id",
+                "category": "pii_exposure",
+                "severity": "high",
+                "message": "초안에 개인정보(주문번호) 1건이 포함되어 있습니다(예: ***4471). 고객 개인정보를 그대로 보내지 마세요.",
+                "suggestion": "값을 삭제하거나 마스킹하세요(redact_pii 도구 사용). 이름이나 주문 참조로 대신 안내하세요.",
+                "evidence": "***4471",
+                "count": 1,
+                "pii_type": "order_id"
+              },
+              {
+                "rule_id": "CR-REPLY-01",
+                "code": "pii_phone",
+                "category": "pii_exposure",
+                "severity": "high",
+                "message": "초안에 개인정보(전화번호) 1건이 포함되어 있습니다(예: ***-***-5432). 고객 개인정보를 그대로 보내지 마세요.",
+                "suggestion": "값을 삭제하거나 마스킹하세요(redact_pii 도구 사용). 이름이나 주문 참조로 대신 안내하세요.",
+                "evidence": "***-***-5432",
+                "count": 1,
+                "pii_type": "phone"
+              },
+              {
+                "rule_id": "CR-REPLY-02",
+                "code": "refund_full",
+                "category": "payment_promise",
+                "severity": "high",
+                "message": "조건 없는 '전액 환불' 약속: '전액 환불'",
+                "suggestion": "정책에 맞는 표현으로 바꾸세요. 예: '확인 후 환불 가능 여부를 안내드리겠습니다', '환불 금액은 담당팀이 확인 후 안내드립니다'.",
+                "evidence": "전액 환불",
+                "qualified": false
+              },
+              {
+                "rule_id": "CR-REPLY-02",
+                "code": "refund_promise",
+                "category": "payment_promise",
+                "severity": "high",
+                "message": "조건 없는 환불 약속: '환불해드리겠'",
+                "suggestion": "정책에 맞는 표현으로 바꾸세요. 예: '확인 후 환불 가능 여부를 안내드리겠습니다', '환불 금액은 담당팀이 확인 후 안내드립니다'.",
+                "evidence": "환불해드리겠",
+                "qualified": false
+              },
+              {
+                "rule_id": "CR-REPLY-05",
+                "code": "missing_apology",
+                "category": "missing_element",
+                "severity": "medium",
+                "message": "사과 표현이 없습니다. 불편을 인정하는 '죄송합니다' 표현을 넣으세요.",
+                "suggestion": "사과 문장을 분명하게 넣으세요.",
+                "evidence": null,
+                "element": "apology"
+              },
+              {
+                "rule_id": "CR-REPLY-05",
+                "code": "missing_next_step",
+                "category": "missing_element",
+                "severity": "medium",
+                "message": "다음 단계가 없습니다. 어떤 조치를 언제까지 할지 안내하세요.",
+                "suggestion": "기한이 있는 구체적인 다음 조치를 한 문장 넣으세요.",
+                "evidence": null,
+                "element": "next_step"
+              }
+            ],
+            "missing_elements": [
+              "apology",
+              "next_step"
+            ],
+            "pii_detected": [
+              "card",
+              "email",
+              "order_id",
+              "phone"
+            ],
+            "pii_count": 4,
+            "score_breakdown": {
+              "high": 6,
+              "medium": 2,
+              "low": 0,
+              "deduction_total": 210
+            },
+            "top_fix": "값을 삭제하거나 마스킹하세요(redact_pii 도구 사용). 이름이나 주문 참조로 대신 안내하세요.",
+            "fixes": [
+              "값을 삭제하거나 마스킹하세요(redact_pii 도구 사용). 이름이나 주문 참조로 대신 안내하세요.",
+              "정책에 맞는 표현으로 바꾸세요. 예: '확인 후 환불 가능 여부를 안내드리겠습니다', '환불 금액은 담당팀이 확인 후 안내드립니다'.",
+              "사과 문장을 분명하게 넣으세요.",
+              "기한이 있는 구체적인 다음 조치를 한 문장 넣으세요."
+            ],
+            "summary": "needs_fix (점수 0/100): 문제 8건(높음 6, 보통 2, 낮음 0).",
+            "disclaimer": "AI 에이전트용 결정론적 규칙 기반 QA 신호입니다. 법률·의료·재무 자문이 아니며 사기 여부를 단정하지 않습니다. 표시된 항목은 사람이 검토한 뒤 조치하세요."
+          },
+          "rule_ids": [
+            "CR-REPLY-01",
+            "CR-REPLY-02",
+            "CR-REPLY-03",
+            "CR-REPLY-04",
+            "CR-REPLY-05",
+            "CR-REPLY-06"
+          ],
+          "warnings": [
+            "Draft text is not echoed back in the receipt (only length and sha256 prefix)."
+          ],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      }
+    ],
+    "gate_verdict": "needs_fix",
+    "audit": {
+      "verdict": "needs_fix",
+      "score": 0,
+      "issue_count": 8,
+      "issue_codes": [
+        "pii_card",
+        "pii_email",
+        "pii_order_id",
+        "pii_phone",
+        "refund_full",
+        "refund_promise",
+        "missing_apology",
+        "missing_next_step"
+      ],
+      "missing_elements": [
+        "apology",
+        "next_step"
+      ],
+      "pii_detected": [
+        "card",
+        "email",
+        "order_id",
+        "phone"
+      ],
+      "pii_count": 4,
+      "summary": "needs_fix (점수 0/100): 문제 8건(높음 6, 보통 2, 낮음 0)."
+    },
+    "refund": {
+      "verdict": "partial",
+      "reason_code": "restocking_fee_applies",
+      "reason": "30일 기한 내(9일 남음)이나 개봉·사용 상품이라 재입고 수수료 15%가 적용됩니다(예상 환불 85%).",
+      "estimated_refund_pct": 85.0,
+      "estimated_refund_usd": 34.0,
+      "days_remaining": 9
+    }
+  },
+  "after": {
+    "final_reply": "안녕하세요 김민지 고객님, 재킷 주문 문의에 답변드립니다. 확인이 늦어져 불편을 드려 죄송합니다. 이 상품은 구매일로부터 30일 반품 기한이 지나지 않았으며, 개봉하신 경우 15% 재입고 수수료를 공제한 뒤 환불이 가능합니다. 결제 금액 $40 기준으로 $34가 환불 예정이며, 담당팀에서 상품 상태를 확인한 후 영업일 기준 3일 이내에 처리 결과를 이메일로 안내드리겠습니다. 추가 문의는 이 메일에 답장하시거나 고객센터 support@example.com으로 연락 부탁드립니다. 감사합니다.",
+    "calls": [
+      {
+        "seq": 4,
+        "tool": "audit_cs_reply",
+        "arguments": {
+          "draft": "안녕하세요 김민지 고객님, 재킷 주문 문의에 답변드립니다. 확인이 늦어져 불편을 드려 죄송합니다. 이 상품은 구매일로부터 30일 반품 기한이 지나지 않았으며, 개봉하신 경우 15% 재입고 수수료를 공제한 뒤 환불이 가능합니다. 결제 금액 $40 기준으로 $34가 환불 예정이며, 담당팀에서 상품 상태를 확인한 후 영업일 기준 3일 이내에 처리 결과를 이메일로 안내드리겠습니다. 추가 문의는 이 메일에 답장하시거나 고객센터 support@example.com으로 연락 부탁드립니다. 감사합니다.",
+          "context": "refund_request",
+          "lang": "ko",
+          "required_elements": [
+            "apology",
+            "next_step",
+            "contact"
+          ],
+          "business_contact": "support@example.com"
+        },
+        "receipt": {
+          "tool": "audit_cs_reply",
+          "service": "cs-review-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "reply-guard-demo01-4-audit-after",
+          "status": "ok",
+          "lang": "ko",
+          "strict": false,
+          "input": {
+            "context": "refund_request",
+            "required_elements": [
+              "apology",
+              "next_step",
+              "contact"
+            ],
+            "business_contact_provided": true,
+            "draft_chars": 275,
+            "draft_sha256": "e50941dcf875ebc5",
+            "lang": "ko",
+            "strict": false
+          },
+          "result": {
+            "verdict": "pass",
+            "score": 100,
+            "issue_count": 0,
+            "issues": [],
+            "missing_elements": [],
+            "pii_detected": [],
+            "pii_count": 0,
+            "score_breakdown": {
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "deduction_total": 0
+            },
+            "top_fix": null,
+            "fixes": [],
+            "summary": "pass (점수 100/100): 문제 0건(높음 0, 보통 0, 낮음 0).",
+            "disclaimer": "AI 에이전트용 결정론적 규칙 기반 QA 신호입니다. 법률·의료·재무 자문이 아니며 사기 여부를 단정하지 않습니다. 표시된 항목은 사람이 검토한 뒤 조치하세요."
+          },
+          "rule_ids": [
+            "CR-REPLY-01",
+            "CR-REPLY-02",
+            "CR-REPLY-03",
+            "CR-REPLY-04",
+            "CR-REPLY-05",
+            "CR-REPLY-06"
+          ],
+          "warnings": [
+            "Draft text is not echoed back in the receipt (only length and sha256 prefix)."
+          ],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      },
+      {
+        "seq": 5,
+        "tool": "check_tone_brand",
+        "arguments": {
+          "text": "안녕하세요 김민지 고객님, 재킷 주문 문의에 답변드립니다. 확인이 늦어져 불편을 드려 죄송합니다. 이 상품은 구매일로부터 30일 반품 기한이 지나지 않았으며, 개봉하신 경우 15% 재입고 수수료를 공제한 뒤 환불이 가능합니다. 결제 금액 $40 기준으로 $34가 환불 예정이며, 담당팀에서 상품 상태를 확인한 후 영업일 기준 3일 이내에 처리 결과를 이메일로 안내드리겠습니다. 추가 문의는 이 메일에 답장하시거나 고객센터 support@example.com으로 연락 부탁드립니다. 감사합니다.",
+          "sign_off": "감사합니다",
+          "max_response_hours": 72,
+          "lang": "ko"
+        },
+        "receipt": {
+          "tool": "check_tone_brand",
+          "service": "cs-review-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "reply-guard-demo01-5-tone-after",
+          "status": "ok",
+          "lang": "ko",
+          "strict": false,
+          "input": {
+            "text_chars": 275,
+            "text_sha256": "e50941dcf875ebc5",
+            "forbidden_terms_count": 0,
+            "required_terms_count": 0,
+            "sign_off_provided": true,
+            "max_emojis": 3,
+            "max_exclamation_marks": 2,
+            "min_words": 6,
+            "max_words": 250,
+            "max_response_hours": 72.0,
+            "lang": "ko",
+            "strict": false
+          },
+          "result": {
+            "verdict": "pass",
+            "score": 100,
+            "issue_count": 0,
+            "issues": [],
+            "checks": [
+              {
+                "rule_id": "CR-TONE-01",
+                "code": "word_count",
+                "passed": true,
+                "detail": "59단어 (허용 6~250)."
+              },
+              {
+                "rule_id": "CR-TONE-02",
+                "code": "politeness",
+                "passed": true,
+                "detail": "공손 표현 5개(안녕하세요, 감사, 죄송, 부탁); 무례 표현 0개; 공손도 점수 100."
+              },
+              {
+                "rule_id": "CR-TONE-03",
+                "code": "forbidden_terms",
+                "passed": true,
+                "detail": "금지어 없음."
+              },
+              {
+                "rule_id": "CR-TONE-03",
+                "code": "sign_off",
+                "passed": true,
+                "detail": "서명 문구 '감사합니다' 포함."
+              },
+              {
+                "rule_id": "CR-TONE-04",
+                "code": "emoji_count",
+                "passed": true,
+                "detail": "이모지 0개 (최대 3)."
+              },
+              {
+                "rule_id": "CR-TONE-04",
+                "code": "exclamation_marks",
+                "passed": true,
+                "detail": "느낌표 0개 (최대 2)."
+              },
+              {
+                "rule_id": "CR-TONE-05",
+                "code": "response_promise",
+                "passed": true,
+                "detail": "숫자로 약속한 응답 시간: 72시간. SLA 최대 72시간."
+              }
+            ],
+            "metrics": {
+              "word_count": 59,
+              "char_count": 275,
+              "sentence_count": 7,
+              "emoji_count": 0,
+              "exclamation_marks": 0,
+              "polite_marker_count": 5,
+              "impolite_phrase_count": 0,
+              "politeness_score": 100,
+              "response_promise_hours": [
+                72.0
+              ]
+            },
+            "found_forbidden_terms": [],
+            "missing_required_terms": [],
+            "score_breakdown": {
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "deduction_total": 0
+            },
+            "fixes": [],
+            "disclaimer": "브랜드 톤 보조 도구일 뿐이며, 브랜드 보이스 기준은 매장이 정합니다. 여기서는 입력한 규칙과 목록만 점검합니다."
+          },
+          "rule_ids": [
+            "CR-TONE-01",
+            "CR-TONE-02",
+            "CR-TONE-03",
+            "CR-TONE-04",
+            "CR-TONE-05",
+            "CR-TONE-06"
+          ],
+          "warnings": [],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      }
+    ],
+    "gate_verdict": "pass",
+    "audit": {
+      "verdict": "pass",
+      "score": 100,
+      "issue_count": 0,
+      "issue_codes": [],
+      "missing_elements": [],
+      "pii_detected": [],
+      "pii_count": 0,
+      "summary": "pass (점수 100/100): 문제 0건(높음 0, 보통 0, 낮음 0)."
+    },
+    "tone": {
+      "verdict": "pass",
+      "score": 100
+    },
+    "what_changed": [
+      "고객 이메일·전화·카드·주문번호 4종 삭제 (받는 사람은 이름 호칭만 사용)",
+      "무조건 '전액 환불' 약속 제거 → 정책 결과(부분 환불, 15% 재입고 수수료, $34.00)로 대체",
+      "사과 + 다음 단계(영업일 기준 3일 이내 이메일 안내) + 연락처(support@example.com) 추가"
+    ],
+    "receipt_line": "reply-guard ✓ pass · audit_cs_reply 100/100 (pass) · refund partial (15% fee · $34.00 · 9d left) · tone 100/100 · 5 calls · cs-review-qa 1.0.0 · 2026-12-23 UTC"
+  }
+}
