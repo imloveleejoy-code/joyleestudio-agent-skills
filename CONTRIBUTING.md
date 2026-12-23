@@ -1,6 +1,6 @@
-# Contributing to Joyleestudio Agent Skills & MCP Directory
+# Contributing to MCPlix Agent Skills & MCP Directory
 
-Thanks for taking a look. This repository is the **public** home of Joyleestudio's drop-in Agent Skills (`skills/reply-guard`, `skills/invoice-guard`, `skills/ship-check`) and the directory of 10 live MCP servers. **Core server code is proprietary/private; this repository contains public documentation, schemas, and agent skills only.**
+Thanks for taking a look. This repository is the **public** home of MCPlix's drop-in Agent Skills (`skills/reply-guard`, `skills/invoice-guard`, `skills/ship-check`) and the directory of 10 live MCP servers. **Core server code is proprietary/private; this repository contains public documentation, schemas, and agent skills only.**
 
 ## What is welcome
 

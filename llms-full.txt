@@ -1,6 +1,6 @@
-# Joyleestudio — Full Agent Guide (llms-full.txt)
+# MCPlix — Full Agent Guide (llms-full.txt)
 
-> Complete, self-contained guide to 10 live deterministic MCP servers and 3 drop-in Agent Skills from Joyleestudio. Every server is stateless Streamable HTTP (JSON-RPC 2.0), makes no LLM calls, needs no API key on the direct Render endpoints, gives 3 free calls/day, and returns a compact JSON receipt with `verdict`, a 0–100 `score` where applicable, rule IDs, fixes and an explicit `unverified` list. Core server code is proprietary/private; this repository contains public documentation, schemas, and agent skills only.
+> Complete, self-contained guide to 10 live deterministic MCP servers and 3 drop-in Agent Skills from MCPlix. Every server is stateless Streamable HTTP (JSON-RPC 2.0), makes no LLM calls, needs no API key on the direct Render endpoints, gives 3 free calls/day, and returns a compact JSON receipt with `verdict`, a 0–100 `score` where applicable, rule IDs, fixes and an explicit `unverified` list. Core server code is proprietary/private; this repository contains public documentation, schemas, and agent skills only.
 
 - Repository: https://imloveleejoy-code.github.io/joyleestudio-agent-skills/
 - Tool Hub: https://imloveleejoy-code.github.io/joyleestudio-tools/
@@ -573,7 +573,7 @@ Claude Desktop: Settings → Connectors → Add custom connector → paste a `/m
 ## 13. Repository, privacy, license
 
 - **Core server code is proprietary/private; this repository contains public documentation, schemas, and agent skills only.**
-- License: documentation, schemas and skills in this repository are MIT © 2026 Joyleestudio (https://imloveleejoy-code.github.io/joyleestudio-agent-skills/LICENSE). The server implementations are not included and are not licensed by this repository.
+- License: documentation, schemas and skills in this repository are MIT © 2026 MCPlix (https://imloveleejoy-code.github.io/joyleestudio-agent-skills/LICENSE). The server implementations are not included and are not licensed by this repository.
 - Privacy: every demo receipt in this repository is synthetic or from a public URL; customer PII is masked and raw values are not stored. Inputs to the CS & Review Safety QA server are never echoed back raw.
 - Contributing: issues, bug reports and skill proposals are welcome — see https://imloveleejoy-code.github.io/joyleestudio-agent-skills/CONTRIBUTING.md. Server source code is private and not available in this repository.
 - Publish checklist (maintainers): https://imloveleejoy-code.github.io/joyleestudio-agent-skills/PUBLISH_CHECKLIST.md

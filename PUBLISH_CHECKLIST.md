@@ -57,7 +57,7 @@ cd joyleestudio-skills-public   # this folder (after downloading or cloning the 
 
 git init -b main
 git add -A
-git commit -m "Initial public release: Joyleestudio Agent Skills & MCP directory"
+git commit -m "Initial public release: MCPlix Agent Skills & MCP directory"
 
 # Create the public repo and push in one step (requires an authenticated gh CLI)
 gh repo create imloveleejoy-code/joyleestudio-agent-skills \
@@ -124,17 +124,17 @@ done
 
 **Smithery / generic MCP directory submission — short line:**
 
-> Joyleestudio MCP QA suite — 10 deterministic Streamable-HTTP MCP servers (invoice math & fraud QA, CS reply safety & PII redaction, web SEO/OG/WCAG audit, Roblox GLB & UGC policy QA, image receipt QA, YouTube hook analyzer, size converter, kitchen calculator, woodworking calculator). 3 free calls/day, no LLM, no API key. Official MCP Registry 10/10 Active · Glama TDQS grade A.
+> MCPlix MCP QA suite — 10 deterministic Streamable-HTTP MCP servers (invoice math & fraud QA, CS reply safety & PII redaction, web SEO/OG/WCAG audit, Roblox GLB & UGC policy QA, image receipt QA, YouTube hook analyzer, size converter, kitchen calculator, woodworking calculator). 3 free calls/day, no LLM, no API key. Official MCP Registry 10/10 Active · Glama TDQS grade A.
 
 **`awesome-mcp-servers` PR — single table row (pick the QA / Developer tools section):**
 
 ```markdown
-| [Joyleestudio MCP suite](https://imloveleejoy-code.github.io/joyleestudio-tools/) | 10 deterministic MCP servers for AI agents — invoice math/fraud QA, CS reply safety & PII redaction, web SEO/OG/WCAG audit, Roblox GLB & UGC policy QA, image receipt QA, YouTube hook analysis, size converter, kitchen calculator, woodworking calculator (Streamable HTTP, no LLM, 3 free calls/day) | ✅ |
+| [MCPlix MCP suite](https://imloveleejoy-code.github.io/joyleestudio-tools/) | 10 deterministic MCP servers for AI agents — invoice math/fraud QA, CS reply safety & PII redaction, web SEO/OG/WCAG audit, Roblox GLB & UGC policy QA, image receipt QA, YouTube hook analysis, size converter, kitchen calculator, woodworking calculator (Streamable HTTP, no LLM, 3 free calls/day) | ✅ |
 ```
 
 **`llms.txt` / AI directory submission — line:**
 
-> Joyleestudio Agent Skills & MCP Directory — https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms.txt
+> MCPlix Agent Skills & MCP Directory — https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms.txt
 
 Before any external PR or submission: re-read the target list's contribution rules (one entry per PR, alphabetical order, no inflated claims) and keep the MCPize wording honest — **completionreceiptqa, robloxglbqamcp, webseoa11y = marketplace listed; invoicereceiptqa, csreviewqa = direct link; Marketplace review pending**.
 
