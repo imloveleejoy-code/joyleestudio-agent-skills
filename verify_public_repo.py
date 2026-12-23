@@ -170,8 +170,18 @@ def url_allowed(u: str, demo: bool = False) -> bool:
     if h == "mcpize.com":
         return path == "/mcp" or path.startswith("/mcp/")
     if h == "apify.com":
-        return path == "/joyleestudio/roblox-glb-spec-qa"
-    if h == "joyleestudio--roblox-glb-spec-qa.apify.actor":
+        return path in (
+            "/joyleestudio/invoice-receipt-qa",
+            "/joyleestudio/cs-review-qa",
+            "/joyleestudio/web-seo-a11y",
+            "/joyleestudio/roblox-glb-spec-qa",
+        )
+    if h in (
+        "joyleestudio--invoice-receipt-qa.apify.actor",
+        "joyleestudio--cs-review-qa.apify.actor",
+        "joyleestudio--web-seo-a11y.apify.actor",
+        "joyleestudio--roblox-glb-spec-qa.apify.actor",
+    ):
         return path == "/mcp"
     if h == "github.com":
         return path.startswith("/imloveleejoy-code/joyleestudio-agent-skills")
@@ -523,6 +533,37 @@ def main() -> int:
 
     cold_missing = [name for name, txt in (("README.md", readme), ("llms.txt", llms), ("llms-full.txt", llms_full), ("DIRECTORY_LISTINGS.md", listings)) if "50 s" not in txt or "90 s" not in txt]
     check("G5", "Render Free cold-start honesty (~50 s) + 90 s timeout guidance present in README, llms.txt, llms-full.txt, DIRECTORY_LISTINGS.md", not cold_missing, f"missing: {cold_missing or 'none'}")
+
+    apify_urls = [
+        "https://apify.com/joyleestudio/invoice-receipt-qa",
+        "https://apify.com/joyleestudio/cs-review-qa",
+        "https://apify.com/joyleestudio/web-seo-a11y",
+        "https://apify.com/joyleestudio/roblox-glb-spec-qa",
+    ]
+    apify_missing = []
+    for name, txt in (("README.md", readme), ("llms.txt", llms), ("llms-full.txt", llms_full), ("index.html", page), ("mcp.json", manifest_text)):
+        for u in apify_urls:
+            if u not in txt:
+                apify_missing.append(f"{name}: {u}")
+    stale_terms = ["1 paid live", "one paid live", "only paid-live checkout", "the Apify Store actor for Roblox GLB Spec QA", "Apify Store #1"]
+    apify_stale = [f"{rel}: {t}" for rel in ("README.md", "llms.txt", "llms-full.txt", "index.html", "DIRECTORY_LISTINGS.md", "mcp.json", ".well-known/mcp.json") for t in stale_terms if t in read(rel)]
+    apify_pricing = m.get("pricing", {}).get("apify_store", {})
+    apify_servers_bad = []
+    for cid in ("invoice-receipt-qa", "cs-review-qa", "web-seo-a11y", "roblox-glb-spec-qa"):
+        ap = by_id.get(cid, {}).get("apify") or {}
+        if ap.get("status") != "published" or ap.get("url") not in apify_urls or not ap.get("endpoint"):
+            apify_servers_bad.append(cid)
+    apify_ok = (
+        apify_pricing.get("paid_live") == 4
+        and len(apify_pricing.get("actors", [])) == 4
+        and m.get("verification_summary", {}).get("apify_store", {}).get("paid_live") == 4
+        and m.get("pricing", {}).get("completion_receipt_qa", {}).get("single_usd") == "0.90"
+        and m.get("pricing", {}).get("completion_receipt_qa", {}).get("bundle_usd") == "4.50"
+        and not apify_missing
+        and not apify_stale
+        and not apify_servers_bad
+    )
+    check("G6", "Apify Store 4 paid live: 4 actor URLs in README/llms/llms-full/index/mcp.json, 4 manifest servers, no stale '1 paid live' wording, Completion Receipt QA $0.90/$4.50", apify_ok, f"missing: {apify_missing[:4] or 'none'}; stale: {apify_stale[:4] or 'none'}; servers: {apify_servers_bad or 'ok'}")
 
     # ------------------------------------------------------------------ H
     fm_errors = []

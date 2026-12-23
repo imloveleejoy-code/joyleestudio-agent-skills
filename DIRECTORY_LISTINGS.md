@@ -6,7 +6,7 @@ Canonical listing copy for MCP directories, awesome-lists, launch posts and AI-a
 - **Tool Hub:** https://imloveleejoy-code.github.io/joyleestudio-tools/
 - **Agent files:** https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms.txt · https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms-full.txt · https://imloveleejoy-code.github.io/joyleestudio-agent-skills/.well-known/mcp.json
 - **Core statement:** Core server code is proprietary/private; this repository contains public documentation, schemas, and agent skills only.
-- **Honest status line:** Official MCP Registry 10/10 Active (v1.0.0) · Glama 10/10 Healthy, ownership verified, uptime 100.0%, TDQS grade A (3.9–4.6 / 5.0) · MCPize 5 live (3 marketplace-listed · 2 direct link, Marketplace review pending) · Apify Store 1 paid live · 3 free calls/day per account (UTC), no LLM, no API key on the direct Render endpoints.
+- **Honest status line:** Official MCP Registry 10/10 Active (v1.0.0) · Glama 10/10 Healthy, ownership verified, uptime 100.0%, TDQS grade A (3.9–4.6 / 5.0) · MCPize 5 live (3 marketplace-listed · 2 direct link, Marketplace review pending) · Apify Store 4 paid live (Invoice & Receipt QA, CS & Review Safety QA, Web SEO, OG & WCAG Audit, Roblox GLB Spec QA) · 3 free calls/day per account (UTC), no LLM, no API key on the direct Render endpoints.
 
 ---
 
@@ -39,7 +39,7 @@ Every server is stateless Streamable HTTP (JSON-RPC 2.0), makes no LLM calls, ne
 
 The three free skills are reply-guard (pre-send QA for customer replies and review responses), invoice-guard (pre-pay QA for invoices, receipts, quotes and vendor payment emails) and ship-check (pre-ship QA for SEO, Open Graph, WCAG contrast and broken links).
 
-Verified 2026-12-22 HST: Official MCP Registry 10/10 Active (v1.0.0); Glama 10/10 Healthy, ownership verified, uptime 100.0%, TDQS grade A (3.9–4.6 / 5.0); MCPize 5 live (3 marketplace-listed; 2 direct link, Marketplace review pending); Apify Store 1 paid live. Render Free cold start: the first call after ~15 min idle can take up to ~50 s — use a 90 s timeout. Core server code is proprietary/private; the repository contains public documentation, schemas and agent skills only.
+Verified 2026-12-22 HST: Official MCP Registry 10/10 Active (v1.0.0); Glama 10/10 Healthy, ownership verified, uptime 100.0%, TDQS grade A (3.9–4.6 / 5.0); MCPize 5 live (3 marketplace-listed; 2 direct link, Marketplace review pending); Apify Store 4 paid live (Invoice & Receipt QA, CS & Review Safety QA, Web SEO, OG & WCAG Audit, Roblox GLB Spec QA). Render Free cold start: the first call after ~15 min idle can take up to ~50 s — use a 90 s timeout. Core server code is proprietary/private; the repository contains public documentation, schemas and agent skills only.
 ```
 
 ### Korean one-liner / 설명
@@ -188,7 +188,7 @@ MCPLIX Agent Skills & MCP Directory — https://imloveleejoy-code.github.io/joyl
 
 **Always true (safe to repeat):**
 
-- 10 live Streamable HTTP MCP servers · Official MCP Registry 10/10 Active (v1.0.0) · Glama 10/10 Healthy, ownership verified, uptime 100.0%, TDQS grade A (3.9–4.6 / 5.0) · Apify Store 1 paid live (`joyleestudio/roblox-glb-spec-qa`).
+- 10 live Streamable HTTP MCP servers · Official MCP Registry 10/10 Active (v1.0.0) · Glama 10/10 Healthy, ownership verified, uptime 100.0%, TDQS grade A (3.9–4.6 / 5.0) · Apify Store 4 paid live (`joyleestudio/invoice-receipt-qa`, `joyleestudio/cs-review-qa`, `joyleestudio/web-seo-a11y`, `joyleestudio/roblox-glb-spec-qa`).
 - MCPize: **5 live — 3 marketplace-listed** (`completionreceiptqa`, `robloxglbqamcp`, `webseoa11y`) and **2 direct link; Marketplace review pending** (`invoicereceiptqa`, `csreviewqa`). MCPize Free plan cap is 5 servers (5/5 reached) — the other 5 are direct Render endpoints only.
 - 3 free calls/day per account (UTC); $0.02/call · $0.08 per 5-call bundle; Completion Receipt QA $0.90/image · $4.50 per 5-image bundle; `check_color_contrast` always free.
 - No LLM calls · no API key on direct Render endpoints · deterministic receipts · explicit `unverified` lists.
@@ -197,7 +197,7 @@ MCPLIX Agent Skills & MCP Directory — https://imloveleejoy-code.github.io/joyl
 **Never say:**
 
 - ❌ "Invoice QA and CS & Review QA are listed on MCPize" — they are **direct link; Marketplace review pending**.
-- ❌ "Paid plans / checkout live" — billing is **not wired to a payment provider yet** (only the Apify Store actor is paid live).
+- ❌ "Paid plans / checkout live" — billing is **not wired to a payment provider yet** (only the 4 Apify Store actors are paid live; MCPize stays on the Free Community Catalog).
 - ❌ Superlative or absolute accuracy claims (for example “100 percent accurate”, “top-ranked”, promises of a certain outcome) or invented latency/RSS numbers — use §3 only, and keep **not benchmarked** where noted.
 - ❌ "Open source server" — core server code is proprietary/private; only docs, schemas and skills are MIT.
 - ❌ "Official Roblox / YouTube / Google tool" — not affiliated with or endorsed by them.

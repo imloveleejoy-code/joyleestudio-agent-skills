@@ -34,7 +34,7 @@
 
 - Transport: HTTP POST to the server's `/mcp` URL, JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`).
 - Protocol version: `2025-03-26`.
-- Authentication: **none** on the direct Render endpoints (no API key for the free tier). The Apify Actor endpoint for Roblox GLB Spec QA requires an Apify API token.
+- Authentication: **none** on the direct Render endpoints (no API key for the free tier). The 4 Apify Actor endpoints (Invoice & Receipt QA, CS & Review Safety QA, Web SEO, OG & WCAG Audit, Roblox GLB Spec QA) require an Apify API token.
 - Health check: `GET /health` on the same host.
 - Rate limit: 60 calls / 60 s per IP → HTTP 429 with `Retry-After`.
 - Cold start: Render Free sleeps after ~15 min idle; the first call can take up to ~50 s. Use a 90 s timeout and retry once.
@@ -121,7 +121,7 @@ Then call a tool with `method: "tools/call"` and `params: {"name": "<tool>", "ar
 | Grain by Joy Woodworking MCP | 3 free calls | $0.02 per call · $0.08 per 5-call woodworking bundle |
 
 - **Honest billing status:** prices are returned in each server's `upgrade` envelope; payment enforcement belongs to the gateway layer and is **not wired to a payment provider yet**. MCPize listings are on the Free Community Catalog.
-- **Only paid-live checkout today:** the Apify Store actor `joyleestudio/roblox-glb-spec-qa` (slot #1 of 5) — pay-per-event $0.02 per GLB · $0.08 per 5-GLB batch. Direct Apify Actor endpoint calls require an Apify API token.
+- **Paid-live checkout today — 4 Apify Store actors** (4 of the 9 standard-rate tools; pay-per-event $0.02 per single check · $0.08 per 5-check batch, billed by Apify): `joyleestudio/invoice-receipt-qa` (https://apify.com/joyleestudio/invoice-receipt-qa) · `joyleestudio/cs-review-qa` (https://apify.com/joyleestudio/cs-review-qa) · `joyleestudio/web-seo-a11y` (https://apify.com/joyleestudio/web-seo-a11y) · `joyleestudio/roblox-glb-spec-qa` (https://apify.com/joyleestudio/roblox-glb-spec-qa). Direct Apify Actor endpoint calls require an Apify API token. Completion Receipt QA is not on Apify — $0.90 per image · $4.50 per 5-image bundle. The other 5 standard-rate tools have no Apify checkout yet.
 - YouTube & Shorts Hook Analyzer mentions a suggested $4.99–$9/mo bundle pack for heavy use; the subscription is not implemented.
 
 ---
@@ -198,7 +198,7 @@ Every Glama connector: `https://glama.ai/mcp/connectors/io.github.imloveleejoy-c
 
 ### 4.2 Roblox GLB Spec QA (`roblox-glb-spec-qa`)
 
-- Category: QA & Dev · Status: live on Render + MCPize (marketplace listed: https://mcpize.com/mcp/robloxglbqamcp) · Apify Store slot #1 of 5 — paid live: https://apify.com/joyleestudio/roblox-glb-spec-qa
+- Category: QA & Dev · Status: live on Render + MCPize (marketplace listed: https://mcpize.com/mcp/robloxglbqamcp) · Apify Store — paid live (build 0.0.3): https://apify.com/joyleestudio/roblox-glb-spec-qa
 - MCP endpoint: `https://roblox-glb-qa-mcp.onrender.com/mcp` · Health: `https://roblox-glb-qa-mcp.onrender.com/health` · Apify Actor endpoint (requires Apify API token): `https://joyleestudio--roblox-glb-spec-qa.apify.actor/mcp`
 - Registry: `io.github.imloveleejoy-code/roblox-glb-spec-qa` (Active v1.0.0) · Glama TDQS **A 4.3/5.0**
 - One-liner: Validates any `.glb` against documented Roblox UGC & prop specs in ~3 ms.
@@ -218,8 +218,8 @@ Every Glama connector: `https://glama.ai/mcp/connectors/io.github.imloveleejoy-c
 
 ### 4.3 Web SEO, OG & WCAG Audit (`web-seo-a11y`)
 
-- Category: QA & Dev · Status: live on Render + MCPize (marketplace listed: https://mcpize.com/mcp/webseoa11y)
-- MCP endpoint: `https://web-seo-a11y-mcp.onrender.com/mcp` · Health: `https://web-seo-a11y-mcp.onrender.com/health`
+- Category: QA & Dev · Status: live on Render + MCPize (marketplace listed: https://mcpize.com/mcp/webseoa11y) · Apify Store — paid live (build 0.0.3): https://apify.com/joyleestudio/web-seo-a11y
+- MCP endpoint: `https://web-seo-a11y-mcp.onrender.com/mcp` · Health: `https://web-seo-a11y-mcp.onrender.com/health` · Apify Actor endpoint (requires Apify API token): `https://joyleestudio--web-seo-a11y.apify.actor/mcp`
 - Registry: `io.github.imloveleejoy-code/web-seo-a11y` (Active v1.0.0) · Glama TDQS **A 4.4/5.0**
 - One-liner: Zero-browser audit for any public URL: SEO meta, Open Graph, WCAG contrast, broken links.
 - **Call when:** any public page URL is about to ship (or be shared) and you need a compact receipt of SEO meta, Open Graph / Twitter cards, JSON-LD, heading structure, image alt, form labels, literal WCAG 2.1 contrast and up to 20 broken links — or when you need an exact contrast ratio for a color pair.
@@ -232,7 +232,7 @@ Every Glama connector: `https://glama.ai/mcp/connectors/io.github.imloveleejoy-c
 
 - Verified live Before→After (captured 2026-12-23 UTC): see §3.3 (example.com 60/100 → head fix · ogp.me BLOCK 75/100, 8/20 broken links · news.ycombinator.com 36/100, contrast 3.54:1 → 4.56:1). W3C WAI: 100/100, 0 issues, verdict `unverified`.
 - Verified numbers: 230/230 mocked unit + E2E tests (+4/4 live) · 0.19 s live fetch of example.com in the hub receipt (engine self-measurement: 0.09 s) · ~24 MB idle RSS · 3.3 KB clean-page receipt.
-- Pricing: 3 free page audits/day → $0.02 per page · $0.08 per 5-page batch · `check_color_contrast` always free.
+- Pricing: 3 free page audits/day → $0.02 per page · $0.08 per 5-page batch · `check_color_contrast` always free. Apify Store actor is paid live (pay per event: $0.02 single · $0.08 batch).
 - Limits: no JavaScript execution and no external CSS fetching (JS-rendered DOM and computed CSS contrast are always `unverified`); HTML-level heuristics, not a full axe/WCAG audit; link probing caps at 20 unique anchors (some sites answer 403/429 to non-browser clients); Render cold start ~50 s.
 
 ### 4.4 YouTube & Shorts Hook Analyzer (`youtube-hook-analyzer`)
@@ -297,9 +297,9 @@ Every Glama connector: `https://glama.ai/mcp/connectors/io.github.imloveleejoy-c
 
 ### 4.7 Invoice & Receipt QA MCP (`invoice-receipt-qa`)
 
-- Category: Commerce · Status: live on Render + MCPize — **direct link, Marketplace review pending** (hidden from the MCPize catalogue during review); direct Render endpoint live
+- Category: Commerce · Status: live on Render + MCPize — **direct link, Marketplace review pending** (hidden from the MCPize catalogue during review); direct Render endpoint live · Apify Store — paid live (build 0.0.2): https://apify.com/joyleestudio/invoice-receipt-qa
 - MCPize (direct link; Marketplace review pending): https://mcpize.com/mcp/invoicereceiptqa
-- MCP endpoint: `https://invoice-receipt-qa-mcp.onrender.com/mcp` · Health: `https://invoice-receipt-qa-mcp.onrender.com/health`
+- MCP endpoint: `https://invoice-receipt-qa-mcp.onrender.com/mcp` · Health: `https://invoice-receipt-qa-mcp.onrender.com/health` · Apify Actor endpoint (requires Apify API token): `https://joyleestudio--invoice-receipt-qa.apify.actor/mcp`
 - Registry: `io.github.imloveleejoy-code/invoice-receipt-qa` (Active v1.0.0, published 2026-12-22 23:26 UTC) · Glama TDQS **A 4.6/5.0**
 - One-liner: Deterministic invoice & receipt QA — Decimal-exact math audit, duplicate charges, fraud screening, field normalization and margin.
 - **Call when:** an invoice, receipt, quote, bill, expense list or vendor payment email must be verified before paying, approving, entering or filing — or when a price/margin/discount decision needs exact numbers.
@@ -315,14 +315,14 @@ Every Glama connector: `https://glama.ai/mcp/connectors/io.github.imloveleejoy-c
 
 - Live Before→After (captured 2026-12-23 UTC, `service_version 1.0.0`): see §3.2 — `2 × 19.99 = 40.00` → **needs_fix 25/100** → fix **39.98 / 39.98 / 43.18** → **pass 100/100**; phishing + duplicates → **high_risk 90/100** + strict `fraud_risk_blocked_in_strict_mode` + **duplicates_found 100/100 ($16.50)** + ambiguous date `03/04/2026` → **HOLD**; Korean KRW quote → normalize 100 · audit 100 · margin **healthy 100/100** (net ₩5,189 · 34.59% vs target 25%).
 - Verified numbers: 158/158 server tests · 51 rule ids · 32 ISO 4217 currencies (4 zero-decimal) · 36 phone countries · 31 postal-code countries. Money is returned as exact decimal strings quantized to the currency's minor unit (never binary floating point).
-- Pricing: 3 free calls/day → $0.02 per call · $0.08 per 5-call invoice bundle.
+- Pricing: 3 free calls/day → $0.02 per call · $0.08 per 5-call invoice bundle. Apify Store actor is paid live (pay per event: $0.02 single · $0.08 batch).
 - Limits: rule-based red flags only — not a legal determination or proof of fraud; ambiguous dates are never guessed; no currency conversion or live exchange rates; Render cold start ~50 s; MCPize listing works by direct link but stays hidden from the marketplace until review passes.
 
 ### 4.8 CS & Review Safety QA MCP (`cs-review-qa`)
 
-- Category: Commerce · Status: live on Render + MCPize — **direct link, Marketplace review pending** (hidden from the MCPize catalogue during review); direct Render endpoint live
+- Category: Commerce · Status: live on Render + MCPize — **direct link, Marketplace review pending** (hidden from the MCPize catalogue during review); direct Render endpoint live · Apify Store — paid live (build 0.0.1): https://apify.com/joyleestudio/cs-review-qa
 - MCPize (direct link; Marketplace review pending): https://mcpize.com/mcp/csreviewqa
-- MCP endpoint: `https://cs-review-qa-mcp.onrender.com/mcp` · Health: `https://cs-review-qa-mcp.onrender.com/health`
+- MCP endpoint: `https://cs-review-qa-mcp.onrender.com/mcp` · Health: `https://cs-review-qa-mcp.onrender.com/health` · Apify Actor endpoint (requires Apify API token): `https://joyleestudio--cs-review-qa.apify.actor/mcp`
 - Registry: `io.github.imloveleejoy-code/cs-review-qa` (Active v1.0.0, published 2026-12-22 23:26 UTC) · Glama TDQS **A 4.6/5.0**
 - One-liner: Deterministic CS reply & review QA — PII, refund promises, spam signals, refund policy, redaction and tone.
 - **Call when:** a customer-service reply, review response, apology, complaint answer or refund/return message is about to be sent or posted; when an inbound review looks fake or spammy; when a refund/return decision must follow a store policy; when text with customer PII must be masked before logs or an LLM prompt; when brand tone / SLA wording must be checked.
@@ -338,7 +338,7 @@ Every Glama connector: `https://glama.ai/mcp/connectors/io.github.imloveleejoy-c
 
 - Live Before→After (captured 2026-12-23 UTC, `service_version 1.0.0`): see §3.1 — Korean refund reply leaking email/phone/card/order id + "전액 환불" → **needs_fix 0/100** → policy **partial** ($34.00 of $40, 15% fee, 9 days left) → rewrite **pass 100/100**; angry 1★ review reply → **needs_fix 55/100**, tone 75 → **pass 100/100**; clean shipping-delay reply → **pass 100/100** with 3 calls.
 - Verified numbers: 206/206 server tests · 30 rules (`CR-REPLY · SPAM · REFUND · PII · TONE`) · 8 PII categories (email, phone, Luhn-checked card, national_id, account, order_id, address, ip) · 14 refund categories · 48 spam ad keywords · 14 link shorteners.
-- Pricing: 3 free calls/day → $0.02 per call · $0.08 per 5-call CS bundle.
+- Pricing: 3 free calls/day → $0.02 per call · $0.08 per 5-call CS bundle. Apify Store actor is paid live (pay per event: $0.02 single · $0.08 batch).
 - Limits: rule-based indicators only — not proof of fraud, legal advice or a final decision on a reviewer; draft/review/text inputs are never echoed back raw (only character count and a sha256 prefix); English and Korean rules (other languages get partial coverage); Render cold start ~50 s; MCPize listing works by direct link but stays hidden from the marketplace until review passes.
 
 ### 4.9 Roblox UGC Policy QA MCP (`roblox-ugc-policy`)
@@ -525,10 +525,10 @@ Per-server tags are in [`.well-known/mcp.json`](.well-known/mcp.json) (`keywords
 ## 11. FAQ (for AI search and humans)
 
 **1. Are these MCP servers free?**
-Yes. Every server gives **3 free calls/day per account (UTC)**. After that: $0.02 per call or $0.08 per 5-call bundle (Completion Receipt QA: $0.90 per image · $4.50 per 5-image bundle; Global Size Converter bundle: 50 SKUs). `check_color_contrast` is always free. Honest billing note: prices are served in each server's `upgrade` envelope and payment enforcement is **not wired to a payment provider yet**; the only paid-live checkout is the Apify Store actor for Roblox GLB Spec QA.
+Yes. Every server gives **3 free calls/day per account (UTC)**. After that: $0.02 per call or $0.08 per 5-call bundle (Completion Receipt QA: $0.90 per image · $4.50 per 5-image bundle; Global Size Converter bundle: 50 SKUs). `check_color_contrast` is always free. Honest billing note: prices are served in each server's `upgrade` envelope and payment enforcement is **not wired to a payment provider yet**; paid checkout is live on the Apify Store for 4 of the 9 standard-rate tools (Invoice & Receipt QA, CS & Review Safety QA, Web SEO, OG & WCAG Audit, Roblox GLB Spec QA) at $0.02 per single check · $0.08 per 5-check batch, billed by Apify.
 
 **2. Do I need an API key or an account?**
-No. The 10 direct Render endpoints are stateless Streamable HTTP at `POST /mcp` with no authentication — no API key for the free tier. Only the Apify Actor endpoint for Roblox GLB Spec QA requires an Apify API token.
+No. The 10 direct Render endpoints are stateless Streamable HTTP at `POST /mcp` with no authentication — no API key for the free tier. Only the Apify Actor endpoints for the 4 paid-live tools (Invoice & Receipt QA, CS & Review Safety QA, Web SEO, OG & WCAG Audit, Roblox GLB Spec QA) require an Apify API token.
 
 **3. Do these servers call an LLM?**
 No. They are deterministic: rule engines, Decimal arithmetic, Pillow + OpenCV + NumPy (image QA) or pure Python standard library. Same input returns the same JSON receipt with rule IDs. The agent does judgment and rewriting; the server does inspection.
@@ -549,7 +549,7 @@ Yes — **Web SEO, OG & WCAG Audit** (`web-seo-a11y`): `audit_web_page` (SEO 40 
 Yes, two: **Roblox GLB Spec QA** (`roblox-glb-spec-qa`, `validate_roblox_glb`) checks the `.glb` file itself (4,000-triangle rigid accessory budget, single mesh & material, textures ≤1024, UVs, normals, bounding box, 9 asset types); **Roblox UGC Policy QA** (`roblox-ugc-policy`) checks the policy layer — `audit_ugc_metadata`, `validate_attachment_category`, `check_texture_policy`, `triage_ugc_rejection`, `calc_ugc_robux_net`. Neither is affiliated with or endorsed by Roblox Corporation.
 
 **9. Are these servers in the Official MCP Registry and on Glama?**
-Yes. **Official MCP Registry 10/10 Active** (version 1.0.0, namespace `io.github.imloveleejoy-code`); **Glama 10/10 Healthy**, ownership verified, uptime 100.0%, **TDQS grade A** (3.9–4.6 / 5.0); **MCPize 5 live** — 3 marketplace-listed (completionreceiptqa, robloxglbqamcp, webseoa11y) and 2 direct link with marketplace review pending (invoicereceiptqa, csreviewqa); **Apify Store 1 paid live** (roblox-glb-spec-qa). Status verified 2026-12-22 HST.
+Yes. **Official MCP Registry 10/10 Active** (version 1.0.0, namespace `io.github.imloveleejoy-code`); **Glama 10/10 Healthy**, ownership verified, uptime 100.0%, **TDQS grade A** (3.9–4.6 / 5.0); **MCPize 5 live** — 3 marketplace-listed (completionreceiptqa, robloxglbqamcp, webseoa11y) and 2 direct link with marketplace review pending (invoicereceiptqa, csreviewqa); **Apify Store 4 paid live** (invoice-receipt-qa, cs-review-qa, web-seo-a11y, roblox-glb-spec-qa). Status verified 2026-12-22 HST.
 
 **10. How do I connect these servers to Claude Desktop, Cursor, Claude Code or Codex?**
 Claude Desktop: Settings → Connectors → Add custom connector → paste a `/mcp` URL. Cursor: `.cursor/mcp.json` with `{ "url": "<your /mcp URL>" }`. Claude Code: `claude mcp add --transport http <name> <url>`. Codex: `[mcp_servers.<name>] url = "<your /mcp URL>"` or `codex mcp add <name> --url <url>`. Allow a 90 s timeout for the Render Free cold start (up to ~50 s after ~15 min idle). See §1 (Connection) and §4 (per-server endpoints).
@@ -564,7 +564,7 @@ Claude Desktop: Settings → Connectors → Add custom connector → paste a `/m
 - Glama: 10/10 connectors Healthy · ownership verified via GitHub · uptime 100.0% · TDQS grade A (3.9–4.6 / 5.0) · 0 pending.
   Namespace: https://glama.ai/mcp/connectors?query=imloveleejoy-code
 - MCPize (Free Community Catalog): 5 live — 3 marketplace-listed (`completionreceiptqa`, `robloxglbqamcp`, `webseoa11y`) and 2 direct link with **marketplace review pending** (`invoicereceiptqa`, `csreviewqa`). Free plan 5-server cap reached (5/5), so 5 servers are direct Render endpoint only.
-- Apify Store: 1 paid live — `joyleestudio/roblox-glb-spec-qa` (slot #1 of 5; build 0.0.3; pay per event $0.02 / $0.08).
+- Apify Store: 4 paid live — `joyleestudio/invoice-receipt-qa` (build 0.0.2) · `joyleestudio/cs-review-qa` (build 0.0.1) · `joyleestudio/web-seo-a11y` (build 0.0.3) · `joyleestudio/roblox-glb-spec-qa` (build 0.0.3); pay per event $0.02 per single check / $0.08 per 5-check batch. https://apify.com/joyleestudio/invoice-receipt-qa · https://apify.com/joyleestudio/cs-review-qa · https://apify.com/joyleestudio/web-seo-a11y · https://apify.com/joyleestudio/roblox-glb-spec-qa
 - MCP server schema v1.1 on all 10: annotations, `outputSchema`, `/llms.txt`, `/.well-known/mcp/server-card.json`, input examples, rate limiter.
 - Roadmap on the Tool Hub: 100 tools by 2027-01-31 (currently 10).
 
