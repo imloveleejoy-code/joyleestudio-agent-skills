@@ -1,0 +1,573 @@
+{
+  "schema": "ship-check-demo/1.0",
+  "demo_id": "demo_03_hn_a11y_contrast_en",
+  "title": "news.ycombinator.com — a11y 누락 + 외부 CSS 대비 3.54:1 → 4.56:1 (AA 통과) 수정안",
+  "title_en": "news.ycombinator.com — a11y gaps + external-CSS contrast 3.54:1 → 4.56:1 (AA pass) fixes",
+  "lang": "en",
+  "endpoint": "https://web-seo-a11y-mcp.onrender.com/mcp",
+  "registry_id": "io.github.imloveleejoy-code/web-seo-a11y",
+  "mcpize_url": "https://mcpize.com/mcp/webseoa11y",
+  "captured_at_utc": "2026-12-23T01:30:50Z",
+  "server_versions": {
+    "service_version": "1.0.0"
+  },
+  "contrast_pair_source": "news.css (external stylesheet, read manually): body/td/.subtext color #828282 on body background #f6f6ef. audit_web_page cannot see external CSS — it lists external_stylesheets + computed_css_contrast as unverified.",
+  "before": {
+    "url": "https://news.ycombinator.com/",
+    "calls": [
+      {
+        "seq": 1,
+        "tool": "audit_web_page",
+        "arguments": {
+          "url": "https://news.ycombinator.com/",
+          "check_links": false
+        },
+        "is_error": false,
+        "note": "check_links=false: audit_web_page only; link checking skipped to keep the demo deterministic",
+        "receipt": {
+          "tool": "audit_web_page",
+          "service": "web-seo-a11y-mcp",
+          "service_version": "1.0.0",
+          "status": "ok",
+          "error_code": null,
+          "error_message": null,
+          "url": "https://news.ycombinator.com/",
+          "final_url": "https://news.ycombinator.com/",
+          "verdict": "needs_fix",
+          "score": 36,
+          "score_basis": "31/85 points (rubric SEO 40 · Social/OG 20 · A11y 25 · Links 15; links excluded when check_links=false)",
+          "breakdown": {
+            "seo": {
+              "earned": 20,
+              "max": 40
+            },
+            "social": {
+              "earned": 0,
+              "max": 20
+            },
+            "a11y": {
+              "earned": 11,
+              "max": 25
+            },
+            "links": {
+              "skipped": true,
+              "max": 15
+            }
+          },
+          "summary": {
+            "title": "Hacker News",
+            "description": null,
+            "canonical": null,
+            "lang": "en",
+            "h1_count": 0,
+            "images_total": 2,
+            "images_missing_alt": 2,
+            "links_checked": 0,
+            "broken_links_count": 0,
+            "contrast_issues_count": 0
+          },
+          "issues_total": 13,
+          "issues": [
+            {
+              "category": "seo",
+              "severity": "medium",
+              "rule": "title_length",
+              "actual": "<title> is 11 chars (ideal 30–60): \"Hacker News\"",
+              "fix": "Rewrite the <title> to 30–60 characters with the main keyword first."
+            },
+            {
+              "category": "seo",
+              "severity": "medium",
+              "rule": "description_missing",
+              "actual": "No <meta name=\"description\"> found.",
+              "fix": "Add <meta name=\"description\" content=\"...\"> with 70–160 characters."
+            },
+            {
+              "category": "seo",
+              "severity": "medium",
+              "rule": "h1_count",
+              "actual": "Found 0 <h1> tag(s); expected exactly 1.",
+              "fix": "Use one clear <h1> for the main page topic; demote extra headings to <h2>."
+            },
+            {
+              "category": "social",
+              "severity": "medium",
+              "rule": "og_title_missing",
+              "actual": "No <meta property=\"og:title\"> found.",
+              "fix": "Add <meta property=\"og:title\" content=\"...\"> for richer link previews on social/messaging apps."
+            },
+            {
+              "category": "social",
+              "severity": "medium",
+              "rule": "og_description_missing",
+              "actual": "No <meta property=\"og:description\"> found.",
+              "fix": "Add <meta property=\"og:description\" content=\"...\"> for richer link previews on social/messaging apps."
+            },
+            {
+              "category": "social",
+              "severity": "medium",
+              "rule": "og_url_missing",
+              "actual": "No <meta property=\"og:url\"> found.",
+              "fix": "Add <meta property=\"og:url\" content=\"...\"> for richer link previews on social/messaging apps."
+            },
+            {
+              "category": "social",
+              "severity": "medium",
+              "rule": "twitter_card_missing",
+              "actual": "No <meta name=\"twitter:card\"> found.",
+              "fix": "Add <meta name=\"twitter:card\" content=\"summary_large_image\"> plus twitter:title/description/image."
+            },
+            {
+              "category": "social",
+              "severity": "medium",
+              "rule": "og_image_missing",
+              "actual": "No <meta property=\"og:image\"> found.",
+              "fix": "Add <meta property=\"og:image\" content=\"https://your-domain/og.png\"> (1200×630 PNG/JPG)."
+            },
+            {
+              "category": "a11y",
+              "severity": "medium",
+              "rule": "img_missing_alt",
+              "actual": "2/2 <img> tag(s) have no alt attribute; samples: y18.svg, s.gif",
+              "fix": "Add a short descriptive alt attribute to every meaningful image (use alt=\"\" only for purely decorative ones)."
+            },
+            {
+              "category": "a11y",
+              "severity": "medium",
+              "rule": "input_missing_label",
+              "actual": "1/1 form control(s) have no <label>/aria-label: input[text] q",
+              "fix": "Associate every input with <label for=\"id\">, wrap it in <label>, or add aria-label (placeholder is not a label)."
+            },
+            {
+              "category": "a11y",
+              "severity": "medium",
+              "rule": "empty_link_or_button_text",
+              "actual": "31/197 link(s)/button(s) have no accessible text; samples: https://news.ycombinator.com, vote?id=51012156&how=up&goto=news, vote?id=51008888&how=up&goto=news",
+              "fix": "Add visible text, aria-label, or an <img alt> inside each link/button so screen readers can announce it."
+            },
+            {
+              "category": "seo",
+              "severity": "low",
+              "rule": "canonical_missing",
+              "actual": "No <link rel=\"canonical\"> found.",
+              "fix": "Add <link rel=\"canonical\" href=\"https://your-domain/path\"> to pick the preferred URL."
+            }
+          ],
+          "fixes": [
+            "Rewrite the <title> to 30–60 characters with the main keyword first.",
+            "Add <meta name=\"description\" content=\"...\"> with 70–160 characters.",
+            "Use one clear <h1> for the main page topic; demote extra headings to <h2>."
+          ],
+          "unverified": [
+            {
+              "item": "js_rendered_dom",
+              "reason": "JavaScript is not executed; only the initial server-rendered HTML was audited (1 script tag(s) present). Client-rendered content, lazy-loaded DOM and JS-injected styles/links are unverified."
+            },
+            {
+              "item": "external_stylesheets",
+              "reason": "1 external stylesheet(s) were not fetched; computed contrast from them is unverified."
+            },
+            {
+              "item": "computed_css_contrast",
+              "reason": "Contrast was computed only from inline style attributes and literal color/background pairs inside <style> blocks. CSS classes, inheritance, CSS variables, media queries and JS-computed colors are unverified."
+            },
+            {
+              "item": "link_check_skipped",
+              "reason": "check_links=false — broken links and og:image reachability were not checked."
+            },
+            {
+              "item": "contrast_not_verifiable_from_static_html",
+              "reason": "No inline style or <style> rule with both a literal color and background-color was found; rendered contrast is unverified."
+            }
+          ],
+          "details": {
+            "final_url": "https://news.ycombinator.com/",
+            "http_status": 200,
+            "bytes_read": 31886,
+            "redirects": 0,
+            "og": {
+              "title": null,
+              "description": null,
+              "image": null,
+              "url": null,
+              "type": null,
+              "twitter_card": null
+            },
+            "meta": {
+              "viewport": "width=device-width, initial-scale=1.0",
+              "robots": null
+            },
+            "jsonld": {
+              "blocks": 0,
+              "valid": 0,
+              "invalid": 0
+            },
+            "heading_skips": [],
+            "a11y": {
+              "missing_alt_samples": [
+                "y18.svg",
+                "s.gif"
+              ],
+              "unlabeled_control_samples": [
+                "input[text] q"
+              ],
+              "empty_link_or_button_count": 31,
+              "form_controls_total": 1,
+              "form_controls_missing_label": 1,
+              "contrast_pairs_checked": 0
+            },
+            "contrast_issues": [],
+            "links": {
+              "checked": 0,
+              "skipped": true,
+              "broken": [],
+              "og_image_status": null,
+              "og_image_ok": null
+            },
+            "css": {
+              "style_blocks": 0,
+              "inline_styles": 37,
+              "external_stylesheets": 1,
+              "script_tags": 1,
+              "external_scripts": 1,
+              "visible_text_chars": 3271
+            }
+          },
+          "processing_ms": 166.7,
+          "request_id": "ship-check-demo03-1-audit",
+          "generated_at": "2026-12-23T01:30:50Z",
+          "_stored_receipt_note": "trimmed keys: upgrade, limitations"
+        }
+      },
+      {
+        "seq": 2,
+        "tool": "check_color_contrast",
+        "arguments": {
+          "foreground": "#828282",
+          "background": "#f6f6ef",
+          "is_large_text": false
+        },
+        "is_error": false,
+        "note": "follow-up on the external-CSS pair the audit could not verify",
+        "receipt": {
+          "tool": "check_color_contrast",
+          "service": "web-seo-a11y-mcp",
+          "service_version": "1.0.0",
+          "status": "ok",
+          "error_code": null,
+          "foreground": {
+            "input": "#828282",
+            "hex": "#828282",
+            "rgb": [
+              130,
+              130,
+              130
+            ]
+          },
+          "background": {
+            "input": "#f6f6ef",
+            "hex": "#f6f6ef",
+            "rgb": [
+              246,
+              246,
+              239
+            ]
+          },
+          "ratio": 3.54,
+          "is_large_text": false,
+          "thresholds": {
+            "aa_normal": 4.5,
+            "aa_large": 3.0,
+            "aaa_normal": 7.0,
+            "aaa_large": 4.5
+          },
+          "required_aa": 4.5,
+          "required_aaa": 7.0,
+          "aa_normal": false,
+          "aa_large": true,
+          "aaa_normal": false,
+          "aaa_large": false,
+          "passes_aa": false,
+          "passes_aaa": false,
+          "grade": "AA_large_only",
+          "adjustment_hint": {
+            "needed": true,
+            "target": "AA",
+            "direction": "darken",
+            "suggested_foreground": "#707070",
+            "new_ratio": 4.56,
+            "steps_percent": 14,
+            "required_ratio": 4.5,
+            "message": "Darken foreground from #828282 to #707070 to reach AA (4.5:1) — new ratio 4.56:1."
+          },
+          "request_id": "ship-check-demo03-2-contrast-before",
+          "generated_at": "2026-12-23T01:30:50Z",
+          "_stored_receipt_note": "trimmed keys: upgrade, limitations"
+        }
+      }
+    ],
+    "gate_verdict": "needs_fix",
+    "audit": {
+      "verdict": "needs_fix",
+      "score": 36,
+      "score_basis": "31/85 points (rubric SEO 40 · Social/OG 20 · A11y 25 · Links 15; links excluded when check_links=false)",
+      "breakdown": {
+        "seo": {
+          "earned": 20,
+          "max": 40
+        },
+        "social": {
+          "earned": 0,
+          "max": 20
+        },
+        "a11y": {
+          "earned": 11,
+          "max": 25
+        },
+        "links": {
+          "skipped": true,
+          "max": 15
+        }
+      },
+      "issues_total": 13,
+      "shown_issues": 12,
+      "severity_counts": {
+        "high": 0,
+        "medium": 11,
+        "low": 1
+      },
+      "rules": [
+        {
+          "category": "seo",
+          "severity": "medium",
+          "rule": "title_length"
+        },
+        {
+          "category": "seo",
+          "severity": "medium",
+          "rule": "description_missing"
+        },
+        {
+          "category": "seo",
+          "severity": "medium",
+          "rule": "h1_count"
+        },
+        {
+          "category": "social",
+          "severity": "medium",
+          "rule": "og_title_missing"
+        },
+        {
+          "category": "social",
+          "severity": "medium",
+          "rule": "og_description_missing"
+        },
+        {
+          "category": "social",
+          "severity": "medium",
+          "rule": "og_url_missing"
+        },
+        {
+          "category": "social",
+          "severity": "medium",
+          "rule": "twitter_card_missing"
+        },
+        {
+          "category": "social",
+          "severity": "medium",
+          "rule": "og_image_missing"
+        },
+        {
+          "category": "a11y",
+          "severity": "medium",
+          "rule": "img_missing_alt"
+        },
+        {
+          "category": "a11y",
+          "severity": "medium",
+          "rule": "input_missing_label"
+        },
+        {
+          "category": "a11y",
+          "severity": "medium",
+          "rule": "empty_link_or_button_text"
+        },
+        {
+          "category": "seo",
+          "severity": "low",
+          "rule": "canonical_missing"
+        }
+      ],
+      "fixes": [
+        "Rewrite the <title> to 30–60 characters with the main keyword first.",
+        "Add <meta name=\"description\" content=\"...\"> with 70–160 characters.",
+        "Use one clear <h1> for the main page topic; demote extra headings to <h2>."
+      ],
+      "unverified_items": [
+        "js_rendered_dom",
+        "external_stylesheets",
+        "computed_css_contrast",
+        "link_check_skipped",
+        "contrast_not_verifiable_from_static_html"
+      ],
+      "summary": {
+        "title": "Hacker News",
+        "description": null,
+        "canonical": null,
+        "lang": "en",
+        "h1_count": 0,
+        "images_total": 2,
+        "images_missing_alt": 2,
+        "links_checked": 0,
+        "broken_links_count": 0,
+        "contrast_issues_count": 0
+      },
+      "details_lite": {
+        "og": {
+          "title": null,
+          "description": null,
+          "image": null,
+          "url": null,
+          "type": null,
+          "twitter_card": null
+        },
+        "meta": {
+          "viewport": "width=device-width, initial-scale=1.0",
+          "robots": null
+        },
+        "jsonld": {
+          "blocks": 0,
+          "valid": 0,
+          "invalid": 0
+        },
+        "heading_skips": [],
+        "a11y": {
+          "missing_alt_samples": [
+            "y18.svg",
+            "s.gif"
+          ],
+          "unlabeled_control_samples": [
+            "input[text] q"
+          ],
+          "empty_link_or_button_count": 31,
+          "form_controls_total": 1,
+          "form_controls_missing_label": 1,
+          "contrast_pairs_checked": 0
+        },
+        "links": {
+          "checked": 0,
+          "skipped": true,
+          "broken_count": 0,
+          "broken": [],
+          "og_image_status": null,
+          "og_image_ok": null
+        }
+      }
+    },
+    "contrast": {
+      "foreground": "#828282",
+      "background": "#f6f6ef",
+      "ratio": 3.54,
+      "is_large_text": false,
+      "passes_aa": false,
+      "passes_aaa": false,
+      "grade": "AA_large_only",
+      "suggested_foreground": "#707070",
+      "suggestion_message": "Darken foreground from #828282 to #707070 to reach AA (4.5:1) — new ratio 4.56:1."
+    }
+  },
+  "after": {
+    "gate_verdict": "fix_ready",
+    "fix_ready": true,
+    "fix_css": "/* news.css (external stylesheet — audit_web_page reports it as unverified) */\n/* was: body, td, .subtext, .comhead, .yclinks { color: #828282; }  → 3.54:1 on #f6f6ef (fails WCAG AA normal text) */\nbody, td, .subtext, .comhead, .yclinks, .subtext a:link, .subtext a:visited { color: #707070; }  /* 4.56:1 — AA passes */",
+    "fix_html": "<!-- 1) header logo: 2/2 <img> tags have no alt -->\n<img src=\"y18.svg\" alt=\"Hacker News\" width=\"18\" height=\"18\">\n<img src=\"s.gif\" alt=\"\" width=\"0\" height=\"0\">\n\n<!-- 2) search form: 1/1 form control has no label -->\n<label for=\"hn-q\" class=\"hn-sr-only\">Search Hacker News</label>\n<input id=\"hn-q\" type=\"text\" name=\"q\" aria-label=\"Search Hacker News\">\n\n<!-- 3) 31/197 icon-only links have no accessible name — add aria-label to vote arrows -->\n<a href=\"vote?id=51012156&amp;how=up&amp;goto=news\" aria-label=\"upvote\">▲</a>",
+    "calls": [
+      {
+        "seq": 3,
+        "tool": "check_color_contrast",
+        "arguments": {
+          "foreground": "#707070",
+          "background": "#f6f6ef",
+          "is_large_text": false
+        },
+        "is_error": false,
+        "note": "verify the proposed foreground #707070",
+        "receipt": {
+          "tool": "check_color_contrast",
+          "service": "web-seo-a11y-mcp",
+          "service_version": "1.0.0",
+          "status": "ok",
+          "error_code": null,
+          "foreground": {
+            "input": "#707070",
+            "hex": "#707070",
+            "rgb": [
+              112,
+              112,
+              112
+            ]
+          },
+          "background": {
+            "input": "#f6f6ef",
+            "hex": "#f6f6ef",
+            "rgb": [
+              246,
+              246,
+              239
+            ]
+          },
+          "ratio": 4.56,
+          "is_large_text": false,
+          "thresholds": {
+            "aa_normal": 4.5,
+            "aa_large": 3.0,
+            "aaa_normal": 7.0,
+            "aaa_large": 4.5
+          },
+          "required_aa": 4.5,
+          "required_aaa": 7.0,
+          "aa_normal": true,
+          "aa_large": true,
+          "aaa_normal": false,
+          "aaa_large": true,
+          "passes_aa": true,
+          "passes_aaa": false,
+          "grade": "AA",
+          "adjustment_hint": {
+            "needed": true,
+            "target": "AAA",
+            "direction": "darken",
+            "suggested_foreground": "#535353",
+            "new_ratio": 7.09,
+            "steps_percent": 26,
+            "required_ratio": 7.0,
+            "message": "Darken foreground from #707070 to #535353 to reach AAA (7.0:1) — new ratio 7.09:1."
+          },
+          "request_id": "ship-check-demo03-3-contrast-after",
+          "generated_at": "2026-12-23T01:30:50Z",
+          "_stored_receipt_note": "trimmed keys: upgrade, limitations"
+        }
+      }
+    ],
+    "contrast": {
+      "foreground": "#707070",
+      "background": "#f6f6ef",
+      "ratio": 4.56,
+      "is_large_text": false,
+      "passes_aa": true,
+      "passes_aaa": false,
+      "grade": "AA",
+      "suggested_foreground": "#535353",
+      "suggestion_message": "Darken foreground from #707070 to #535353 to reach AAA (7.0:1) — new ratio 7.09:1."
+    },
+    "what_changed": [
+      "img alt: 2/2 missing → alt=\"Hacker News\" (logo) and alt=\"\" (decorative s.gif)",
+      "search input: <label for=\"hn-q\"> + aria-label added (1/1 unlabeled control)",
+      "31/197 icon-only links: aria-label on vote arrows",
+      "contrast #828282 → #707070 on #f6f6ef: 3.54:1 (fail AA) → 4.56:1 (passes AA)",
+      "meta: title 11 chars → 30–60, description + OG/Twitter + h1 recommended (same as demo 01)"
+    ],
+    "recheck_note": "배포 후 audit_web_page(url, check_links=true)로 재감사 — 링크 상태(가끔 503)와 대비를 함께 확인.",
+    "receipt_line": "QA: ship-check ✎ needs_fix → fix ready · audit_web_page 36/100 (needs_fix) · issues 13 (shown 12: 0 high, 11 medium, 1 low) · links n/a (skipped) · contrast 3.54:1 → 4.56:1 (AA pass) · 3 calls · web-seo-a11y-mcp 1.0.0 · 2026-12-23 UTC"
+  }
+}

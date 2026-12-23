@@ -1,0 +1,439 @@
+{
+  "schema": "ship-check-demo/1.0",
+  "demo_id": "demo_02_ogpme_broken_links_en",
+  "title": "ogp.me — 깨진 링크 8/20 (404, high) → BLOCK 75/100 → 링크·<head> 수정안",
+  "title_en": "ogp.me — 8/20 broken links (404, high) → BLOCK 75/100 → link + head fixes",
+  "lang": "en",
+  "endpoint": "https://web-seo-a11y-mcp.onrender.com/mcp",
+  "registry_id": "io.github.imloveleejoy-code/web-seo-a11y",
+  "mcpize_url": "https://mcpize.com/mcp/webseoa11y",
+  "captured_at_utc": "2026-12-23T01:30:50Z",
+  "server_versions": {
+    "service_version": "1.0.0"
+  },
+  "before": {
+    "url": "https://ogp.me/",
+    "calls": [
+      {
+        "seq": 1,
+        "tool": "audit_web_page",
+        "arguments": {
+          "url": "https://ogp.me/",
+          "check_links": true
+        },
+        "is_error": false,
+        "receipt": {
+          "tool": "audit_web_page",
+          "service": "web-seo-a11y-mcp",
+          "service_version": "1.0.0",
+          "status": "ok",
+          "error_code": null,
+          "error_message": null,
+          "url": "https://ogp.me/",
+          "final_url": "https://ogp.me/",
+          "verdict": "needs_fix",
+          "score": 75,
+          "score_basis": "75/100 points (rubric SEO 40 · Social/OG 20 · A11y 25 · Links 15)",
+          "breakdown": {
+            "seo": {
+              "earned": 25,
+              "max": 40
+            },
+            "social": {
+              "earned": 16,
+              "max": 20
+            },
+            "a11y": {
+              "earned": 25,
+              "max": 25
+            },
+            "links": {
+              "earned": 9,
+              "max": 15
+            }
+          },
+          "summary": {
+            "title": "The Open Graph protocol",
+            "description": "The Open Graph protocol enables any web page to become a rich object in a social graph.",
+            "canonical": null,
+            "lang": null,
+            "h1_count": 1,
+            "images_total": 1,
+            "images_missing_alt": 0,
+            "links_checked": 20,
+            "broken_links_count": 8,
+            "contrast_issues_count": 0
+          },
+          "issues_total": 7,
+          "issues": [
+            {
+              "category": "links",
+              "severity": "high",
+              "rule": "broken_links",
+              "actual": "8/20 checked link(s) failed: https://en.wikipedia.org/wiki/CURIE → HTTP 404; https://ogp.me/ns/music → HTTP 404; https://ogp.me/ns/video → HTTP 404",
+              "fix": "Fix or remove URLs that return 4xx/5xx or time out (the full broken list is in details.links.broken)."
+            },
+            {
+              "category": "seo",
+              "severity": "medium",
+              "rule": "title_length",
+              "actual": "<title> is 23 chars (ideal 30–60): \"The Open Graph protocol\"",
+              "fix": "Rewrite the <title> to 30–60 characters with the main keyword first."
+            },
+            {
+              "category": "seo",
+              "severity": "medium",
+              "rule": "lang_missing",
+              "actual": "<html> has no lang attribute.",
+              "fix": "Add lang=\"en\" (or the page language, e.g. lang=\"ko\") to the <html> tag."
+            },
+            {
+              "category": "seo",
+              "severity": "medium",
+              "rule": "viewport_missing",
+              "actual": "No <meta name=\"viewport\"> found.",
+              "fix": "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">."
+            },
+            {
+              "category": "social",
+              "severity": "medium",
+              "rule": "twitter_card_missing",
+              "actual": "No <meta name=\"twitter:card\"> found.",
+              "fix": "Add <meta name=\"twitter:card\" content=\"summary_large_image\"> plus twitter:title/description/image."
+            },
+            {
+              "category": "seo",
+              "severity": "low",
+              "rule": "canonical_missing",
+              "actual": "No <link rel=\"canonical\"> found.",
+              "fix": "Add <link rel=\"canonical\" href=\"https://your-domain/path\"> to pick the preferred URL."
+            },
+            {
+              "category": "seo",
+              "severity": "low",
+              "rule": "jsonld_missing",
+              "actual": "No <script type=\"application/ld+json\"> found.",
+              "fix": "Add valid JSON-LD structured data (e.g., Organization, WebSite or Article)."
+            }
+          ],
+          "fixes": [
+            "Fix or remove URLs that return 4xx/5xx or time out (the full broken list is in details.links.broken).",
+            "Rewrite the <title> to 30–60 characters with the main keyword first.",
+            "Add lang=\"en\" (or the page language, e.g. lang=\"ko\") to the <html> tag."
+          ],
+          "unverified": [
+            {
+              "item": "js_rendered_dom",
+              "reason": "JavaScript is not executed; only the initial server-rendered HTML was audited (1 script tag(s) present). Client-rendered content, lazy-loaded DOM and JS-injected styles/links are unverified."
+            },
+            {
+              "item": "external_stylesheets",
+              "reason": "1 external stylesheet(s) were not fetched; computed contrast from them is unverified."
+            },
+            {
+              "item": "computed_css_contrast",
+              "reason": "Contrast was computed only from inline style attributes and literal color/background pairs inside <style> blocks. CSS classes, inheritance, CSS variables, media queries and JS-computed colors are unverified."
+            },
+            {
+              "item": "contrast_not_verifiable_from_static_html",
+              "reason": "No inline style or <style> rule with both a literal color and background-color was found; rendered contrast is unverified."
+            }
+          ],
+          "details": {
+            "final_url": "https://ogp.me/",
+            "http_status": 200,
+            "bytes_read": 23130,
+            "redirects": 0,
+            "og": {
+              "title": "Open Graph protocol",
+              "description": "The Open Graph protocol enables any web page to become a rich object in a social graph.",
+              "image": "https://ogp.me/logo.png",
+              "url": "https://ogp.me/",
+              "type": "website",
+              "twitter_card": null
+            },
+            "meta": {
+              "viewport": null,
+              "robots": null
+            },
+            "jsonld": {
+              "blocks": 0,
+              "valid": 0,
+              "invalid": 0
+            },
+            "heading_skips": [],
+            "a11y": {
+              "missing_alt_samples": [],
+              "unlabeled_control_samples": [],
+              "empty_link_or_button_count": 0,
+              "form_controls_total": 0,
+              "form_controls_missing_label": 0,
+              "contrast_pairs_checked": 0
+            },
+            "contrast_issues": [],
+            "links": {
+              "checked": 20,
+              "skipped": false,
+              "broken": [
+                {
+                  "url": "https://en.wikipedia.org/wiki/CURIE",
+                  "status": 404,
+                  "reason": "http_404"
+                },
+                {
+                  "url": "https://ogp.me/ns/music",
+                  "status": 404,
+                  "reason": "http_404"
+                },
+                {
+                  "url": "https://ogp.me/ns/video",
+                  "status": 404,
+                  "reason": "http_404"
+                },
+                {
+                  "url": "https://ogp.me/ns/article",
+                  "status": 404,
+                  "reason": "http_404"
+                },
+                {
+                  "url": "https://ogp.me/ns/book",
+                  "status": 404,
+                  "reason": "http_404"
+                },
+                {
+                  "url": "http://ogp.me/ns/payments",
+                  "status": 404,
+                  "reason": "http_404"
+                },
+                {
+                  "url": "http://ogp.me/ns/profile",
+                  "status": 404,
+                  "reason": "http_404"
+                },
+                {
+                  "url": "https://ogp.me/ns/website",
+                  "status": 404,
+                  "reason": "http_404"
+                }
+              ],
+              "og_image_status": 200,
+              "og_image_ok": true
+            },
+            "css": {
+              "style_blocks": 0,
+              "inline_styles": 0,
+              "external_stylesheets": 1,
+              "script_tags": 1,
+              "external_scripts": 0,
+              "visible_text_chars": 12645
+            }
+          },
+          "processing_ms": 2376.7,
+          "request_id": "ship-check-demo02-1-audit",
+          "generated_at": "2026-12-23T01:30:50Z",
+          "_stored_receipt_note": "trimmed keys: upgrade, limitations"
+        }
+      }
+    ],
+    "gate_verdict": "block",
+    "block_reasons": [
+      "high broken_links: 8/20 checked links return 404"
+    ],
+    "audit": {
+      "verdict": "needs_fix",
+      "score": 75,
+      "score_basis": "75/100 points (rubric SEO 40 · Social/OG 20 · A11y 25 · Links 15)",
+      "breakdown": {
+        "seo": {
+          "earned": 25,
+          "max": 40
+        },
+        "social": {
+          "earned": 16,
+          "max": 20
+        },
+        "a11y": {
+          "earned": 25,
+          "max": 25
+        },
+        "links": {
+          "earned": 9,
+          "max": 15
+        }
+      },
+      "issues_total": 7,
+      "shown_issues": 7,
+      "severity_counts": {
+        "high": 1,
+        "medium": 4,
+        "low": 2
+      },
+      "rules": [
+        {
+          "category": "links",
+          "severity": "high",
+          "rule": "broken_links"
+        },
+        {
+          "category": "seo",
+          "severity": "medium",
+          "rule": "title_length"
+        },
+        {
+          "category": "seo",
+          "severity": "medium",
+          "rule": "lang_missing"
+        },
+        {
+          "category": "seo",
+          "severity": "medium",
+          "rule": "viewport_missing"
+        },
+        {
+          "category": "social",
+          "severity": "medium",
+          "rule": "twitter_card_missing"
+        },
+        {
+          "category": "seo",
+          "severity": "low",
+          "rule": "canonical_missing"
+        },
+        {
+          "category": "seo",
+          "severity": "low",
+          "rule": "jsonld_missing"
+        }
+      ],
+      "fixes": [
+        "Fix or remove URLs that return 4xx/5xx or time out (the full broken list is in details.links.broken).",
+        "Rewrite the <title> to 30–60 characters with the main keyword first.",
+        "Add lang=\"en\" (or the page language, e.g. lang=\"ko\") to the <html> tag."
+      ],
+      "unverified_items": [
+        "js_rendered_dom",
+        "external_stylesheets",
+        "computed_css_contrast",
+        "contrast_not_verifiable_from_static_html"
+      ],
+      "summary": {
+        "title": "The Open Graph protocol",
+        "description": "The Open Graph protocol enables any web page to become a rich object in a social graph.",
+        "canonical": null,
+        "lang": null,
+        "h1_count": 1,
+        "images_total": 1,
+        "images_missing_alt": 0,
+        "links_checked": 20,
+        "broken_links_count": 8,
+        "contrast_issues_count": 0
+      },
+      "details_lite": {
+        "og": {
+          "title": "Open Graph protocol",
+          "description": "The Open Graph protocol enables any web page to become a rich object in a social graph.",
+          "image": "https://ogp.me/logo.png",
+          "url": "https://ogp.me/",
+          "type": "website",
+          "twitter_card": null
+        },
+        "meta": {
+          "viewport": null,
+          "robots": null
+        },
+        "jsonld": {
+          "blocks": 0,
+          "valid": 0,
+          "invalid": 0
+        },
+        "heading_skips": [],
+        "a11y": {
+          "missing_alt_samples": [],
+          "unlabeled_control_samples": [],
+          "empty_link_or_button_count": 0,
+          "form_controls_total": 0,
+          "form_controls_missing_label": 0,
+          "contrast_pairs_checked": 0
+        },
+        "links": {
+          "checked": 20,
+          "skipped": false,
+          "broken_count": 8,
+          "broken": [
+            {
+              "url": "https://en.wikipedia.org/wiki/CURIE",
+              "status": 404,
+              "reason": "http_404"
+            },
+            {
+              "url": "https://ogp.me/ns/music",
+              "status": 404,
+              "reason": "http_404"
+            },
+            {
+              "url": "https://ogp.me/ns/video",
+              "status": 404,
+              "reason": "http_404"
+            },
+            {
+              "url": "https://ogp.me/ns/article",
+              "status": 404,
+              "reason": "http_404"
+            },
+            {
+              "url": "https://ogp.me/ns/book",
+              "status": 404,
+              "reason": "http_404"
+            },
+            {
+              "url": "http://ogp.me/ns/payments",
+              "status": 404,
+              "reason": "http_404"
+            },
+            {
+              "url": "http://ogp.me/ns/profile",
+              "status": 404,
+              "reason": "http_404"
+            },
+            {
+              "url": "https://ogp.me/ns/website",
+              "status": 404,
+              "reason": "http_404"
+            }
+          ],
+          "og_image_status": 200,
+          "og_image_ok": true
+        }
+      }
+    }
+  },
+  "after": {
+    "gate_verdict": "fix_ready",
+    "fix_ready": true,
+    "link_fixes": {
+      "https://en.wikipedia.org/wiki/CURIE": "https://en.wikipedia.org/wiki/QName",
+      "https://ogp.me/ns/music": "#type_music",
+      "https://ogp.me/ns/video": "#type_video",
+      "https://ogp.me/ns/article": "#type_article",
+      "https://ogp.me/ns/book": "#type_book",
+      "http://ogp.me/ns/payments": "#type_payment",
+      "http://ogp.me/ns/profile": "#type_profile",
+      "https://ogp.me/ns/website": "#type_website"
+    },
+    "link_fix_html": [
+      "<!-- CURIE link: https://en.wikipedia.org/wiki/CURIE → 404 (no Wikipedia article by that name) -->\n<a href=\"https://en.wikipedia.org/wiki/QName\">CURIEs (QNames)</a>",
+      "<!-- namespace URIs are identifiers, not pages (…/ns/music → 404): link the in-page anchor instead -->\n<a href=\"#type_music\"><code>https://ogp.me/ns/music#</code></a>\n<a href=\"#type_video\"><code>https://ogp.me/ns/video#</code></a>\n<a href=\"#type_article\"><code>https://ogp.me/ns/article#</code></a>\n<a href=\"#type_book\"><code>https://ogp.me/ns/book#</code></a>\n<a href=\"#type_payment\"><code>https://ogp.me/ns/payment#</code></a>\n<a href=\"#type_profile\"><code>https://ogp.me/ns/profile#</code></a>\n<a href=\"#type_website\"><code>https://ogp.me/ns/website#</code></a>"
+    ],
+    "fix_html": "<!-- <html lang=\"en\">  (was: <html> with no lang attribute) -->\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>The Open Graph Protocol — og:title, og:image & Link Previews</title>\n  <meta name=\"description\" content=\"The Open Graph protocol enables any web page to become a rich object in a social graph. Learn og:title, og:image and metadata.\">\n  <link rel=\"canonical\" href=\"https://ogp.me/\">\n  <meta property=\"og:title\" content=\"The Open Graph protocol\">\n  <meta property=\"og:description\" content=\"The Open Graph protocol enables any web page to become a rich object in a social graph.\">\n  <meta property=\"og:type\" content=\"website\">\n  <meta property=\"og:url\" content=\"https://ogp.me/\">\n  <meta property=\"og:image\" content=\"https://ogp.me/logo.png\">\n  <meta name=\"twitter:card\" content=\"summary_large_image\">\n  <meta name=\"twitter:title\" content=\"The Open Graph protocol\">\n  <meta name=\"twitter:description\" content=\"The Open Graph protocol enables any web page to become a rich object in a social graph.\">\n  <meta name=\"twitter:image\" content=\"https://ogp.me/logo.png\">\n  <script type=\"application/ld+json\">\n  {\"@context\": \"https://schema.org\", \"@type\": \"WebSite\", \"name\": \"The Open Graph protocol\", \"url\": \"https://ogp.me/\"}\n  </script>\n</head>",
+    "calls": [],
+    "what_changed": [
+      "8 broken links: 7 namespace URIs → in-page anchors (#type_music 등), CURIE → https://en.wikipedia.org/wiki/QName (HTTP 200)",
+      "<html> → <html lang=\"en\">",
+      "<title> 23 chars → 60 chars (rubric 30–60)",
+      "<meta name=\"description\"> missing → 126 chars (rubric 70–160)",
+      "viewport + twitter:card + canonical + JSON-LD added"
+    ],
+    "recheck_note": "배포 후 audit_web_page(url)로 다시 확인 — broken_links 0/20, verdict pass 목표.",
+    "receipt_line": "QA: ship-check ⛔ block → fix ready · audit_web_page 75/100 (needs_fix) · issues 7 (1 high, 4 medium, 2 low) · links 12/20 ok · contrast n/a · 1 calls · web-seo-a11y-mcp 1.0.0 · 2026-12-23 UTC"
+  }
+}

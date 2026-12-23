@@ -1,0 +1,456 @@
+{
+  "schema": "ship-check-demo/1.0",
+  "demo_id": "demo_01_example_com_head_en",
+  "title": "example.com — 메타·OG·JSON-LD·h1 누락 (needs_fix 60/100) → 복붙용 <head> 수정안",
+  "title_en": "example.com — missing meta, OG, JSON-LD and h1 (needs_fix 60/100) → copy-paste head fix",
+  "lang": "en",
+  "endpoint": "https://web-seo-a11y-mcp.onrender.com/mcp",
+  "registry_id": "io.github.imloveleejoy-code/web-seo-a11y",
+  "mcpize_url": "https://mcpize.com/mcp/webseoa11y",
+  "captured_at_utc": "2026-12-23T01:30:47Z",
+  "server_versions": {
+    "service_version": "1.0.0"
+  },
+  "before": {
+    "url": "https://example.com/",
+    "calls": [
+      {
+        "seq": 1,
+        "tool": "audit_web_page",
+        "arguments": {
+          "url": "https://example.com/",
+          "check_links": true
+        },
+        "is_error": false,
+        "receipt": {
+          "tool": "audit_web_page",
+          "service": "web-seo-a11y-mcp",
+          "service_version": "1.0.0",
+          "status": "ok",
+          "error_code": null,
+          "error_message": null,
+          "url": "https://example.com/",
+          "final_url": "https://example.com/",
+          "verdict": "needs_fix",
+          "score": 60,
+          "score_basis": "60/100 points (rubric SEO 40 · Social/OG 20 · A11y 25 · Links 15)",
+          "breakdown": {
+            "seo": {
+              "earned": 20,
+              "max": 40
+            },
+            "social": {
+              "earned": 0,
+              "max": 20
+            },
+            "a11y": {
+              "earned": 25,
+              "max": 25
+            },
+            "links": {
+              "earned": 15,
+              "max": 15
+            }
+          },
+          "summary": {
+            "title": "Example Domain",
+            "description": null,
+            "canonical": null,
+            "lang": "en",
+            "h1_count": 0,
+            "images_total": 0,
+            "images_missing_alt": 0,
+            "links_checked": 0,
+            "broken_links_count": 0,
+            "contrast_issues_count": 0
+          },
+          "issues_total": 10,
+          "issues": [
+            {
+              "category": "seo",
+              "severity": "medium",
+              "rule": "title_length",
+              "actual": "<title> is 14 chars (ideal 30–60): \"Example Domain\"",
+              "fix": "Rewrite the <title> to 30–60 characters with the main keyword first."
+            },
+            {
+              "category": "seo",
+              "severity": "medium",
+              "rule": "description_missing",
+              "actual": "No <meta name=\"description\"> found.",
+              "fix": "Add <meta name=\"description\" content=\"...\"> with 70–160 characters."
+            },
+            {
+              "category": "seo",
+              "severity": "medium",
+              "rule": "h1_count",
+              "actual": "Found 0 <h1> tag(s); expected exactly 1.",
+              "fix": "Use one clear <h1> for the main page topic; demote extra headings to <h2>."
+            },
+            {
+              "category": "social",
+              "severity": "medium",
+              "rule": "og_title_missing",
+              "actual": "No <meta property=\"og:title\"> found.",
+              "fix": "Add <meta property=\"og:title\" content=\"...\"> for richer link previews on social/messaging apps."
+            },
+            {
+              "category": "social",
+              "severity": "medium",
+              "rule": "og_description_missing",
+              "actual": "No <meta property=\"og:description\"> found.",
+              "fix": "Add <meta property=\"og:description\" content=\"...\"> for richer link previews on social/messaging apps."
+            },
+            {
+              "category": "social",
+              "severity": "medium",
+              "rule": "og_url_missing",
+              "actual": "No <meta property=\"og:url\"> found.",
+              "fix": "Add <meta property=\"og:url\" content=\"...\"> for richer link previews on social/messaging apps."
+            },
+            {
+              "category": "social",
+              "severity": "medium",
+              "rule": "twitter_card_missing",
+              "actual": "No <meta name=\"twitter:card\"> found.",
+              "fix": "Add <meta name=\"twitter:card\" content=\"summary_large_image\"> plus twitter:title/description/image."
+            },
+            {
+              "category": "social",
+              "severity": "medium",
+              "rule": "og_image_missing",
+              "actual": "No <meta property=\"og:image\"> found.",
+              "fix": "Add <meta property=\"og:image\" content=\"https://your-domain/og.png\"> (1200×630 PNG/JPG)."
+            },
+            {
+              "category": "seo",
+              "severity": "low",
+              "rule": "canonical_missing",
+              "actual": "No <link rel=\"canonical\"> found.",
+              "fix": "Add <link rel=\"canonical\" href=\"https://your-domain/path\"> to pick the preferred URL."
+            },
+            {
+              "category": "seo",
+              "severity": "low",
+              "rule": "jsonld_missing",
+              "actual": "No <script type=\"application/ld+json\"> found.",
+              "fix": "Add valid JSON-LD structured data (e.g., Organization, WebSite or Article)."
+            }
+          ],
+          "fixes": [
+            "Rewrite the <title> to 30–60 characters with the main keyword first.",
+            "Add <meta name=\"description\" content=\"...\"> with 70–160 characters.",
+            "Use one clear <h1> for the main page topic; demote extra headings to <h2>."
+          ],
+          "unverified": [
+            {
+              "item": "js_rendered_dom",
+              "reason": "JavaScript is not executed; only the initial server-rendered HTML was audited (1 script tag(s) present). Client-rendered content, lazy-loaded DOM and JS-injected styles/links are unverified."
+            },
+            {
+              "item": "external_stylesheets",
+              "reason": "No external stylesheets referenced; computed styles still depend on CSS cascade/inheritance not evaluated here."
+            },
+            {
+              "item": "computed_css_contrast",
+              "reason": "Contrast was computed only from inline style attributes and literal color/background pairs inside <style> blocks. CSS classes, inheritance, CSS variables, media queries and JS-computed colors are unverified."
+            },
+            {
+              "item": "contrast_not_verifiable_from_static_html",
+              "reason": "No inline style or <style> rule with both a literal color and background-color was found; rendered contrast is unverified."
+            },
+            {
+              "item": "no_links_found",
+              "reason": "No http(s) links or og:image URLs were found on the page to check."
+            }
+          ],
+          "details": {
+            "final_url": "https://example.com/",
+            "http_status": 200,
+            "bytes_read": 577,
+            "redirects": 0,
+            "og": {
+              "title": null,
+              "description": null,
+              "image": null,
+              "url": null,
+              "type": null,
+              "twitter_card": null
+            },
+            "meta": {
+              "viewport": "width=device-width,initial-scale=1",
+              "robots": null
+            },
+            "jsonld": {
+              "blocks": 0,
+              "valid": 0,
+              "invalid": 0
+            },
+            "heading_skips": [],
+            "a11y": {
+              "missing_alt_samples": [],
+              "unlabeled_control_samples": [],
+              "empty_link_or_button_count": 0,
+              "form_controls_total": 0,
+              "form_controls_missing_label": 0,
+              "contrast_pairs_checked": 0
+            },
+            "contrast_issues": [],
+            "links": {
+              "checked": 0,
+              "skipped": false,
+              "broken": [],
+              "og_image_status": null,
+              "og_image_ok": null
+            },
+            "css": {
+              "style_blocks": 1,
+              "inline_styles": 0,
+              "external_stylesheets": 0,
+              "script_tags": 1,
+              "external_scripts": 1,
+              "visible_text_chars": 156
+            }
+          },
+          "processing_ms": 86.2,
+          "request_id": "ship-check-demo01-1-audit",
+          "generated_at": "2026-12-23T01:30:47Z",
+          "_stored_receipt_note": "trimmed keys: upgrade, limitations"
+        }
+      }
+    ],
+    "gate_verdict": "needs_fix",
+    "audit": {
+      "verdict": "needs_fix",
+      "score": 60,
+      "score_basis": "60/100 points (rubric SEO 40 · Social/OG 20 · A11y 25 · Links 15)",
+      "breakdown": {
+        "seo": {
+          "earned": 20,
+          "max": 40
+        },
+        "social": {
+          "earned": 0,
+          "max": 20
+        },
+        "a11y": {
+          "earned": 25,
+          "max": 25
+        },
+        "links": {
+          "earned": 15,
+          "max": 15
+        }
+      },
+      "issues_total": 10,
+      "shown_issues": 10,
+      "severity_counts": {
+        "high": 0,
+        "medium": 8,
+        "low": 2
+      },
+      "rules": [
+        {
+          "category": "seo",
+          "severity": "medium",
+          "rule": "title_length"
+        },
+        {
+          "category": "seo",
+          "severity": "medium",
+          "rule": "description_missing"
+        },
+        {
+          "category": "seo",
+          "severity": "medium",
+          "rule": "h1_count"
+        },
+        {
+          "category": "social",
+          "severity": "medium",
+          "rule": "og_title_missing"
+        },
+        {
+          "category": "social",
+          "severity": "medium",
+          "rule": "og_description_missing"
+        },
+        {
+          "category": "social",
+          "severity": "medium",
+          "rule": "og_url_missing"
+        },
+        {
+          "category": "social",
+          "severity": "medium",
+          "rule": "twitter_card_missing"
+        },
+        {
+          "category": "social",
+          "severity": "medium",
+          "rule": "og_image_missing"
+        },
+        {
+          "category": "seo",
+          "severity": "low",
+          "rule": "canonical_missing"
+        },
+        {
+          "category": "seo",
+          "severity": "low",
+          "rule": "jsonld_missing"
+        }
+      ],
+      "fixes": [
+        "Rewrite the <title> to 30–60 characters with the main keyword first.",
+        "Add <meta name=\"description\" content=\"...\"> with 70–160 characters.",
+        "Use one clear <h1> for the main page topic; demote extra headings to <h2>."
+      ],
+      "unverified_items": [
+        "js_rendered_dom",
+        "external_stylesheets",
+        "computed_css_contrast",
+        "contrast_not_verifiable_from_static_html",
+        "no_links_found"
+      ],
+      "summary": {
+        "title": "Example Domain",
+        "description": null,
+        "canonical": null,
+        "lang": "en",
+        "h1_count": 0,
+        "images_total": 0,
+        "images_missing_alt": 0,
+        "links_checked": 0,
+        "broken_links_count": 0,
+        "contrast_issues_count": 0
+      },
+      "details_lite": {
+        "og": {
+          "title": null,
+          "description": null,
+          "image": null,
+          "url": null,
+          "type": null,
+          "twitter_card": null
+        },
+        "meta": {
+          "viewport": "width=device-width,initial-scale=1",
+          "robots": null
+        },
+        "jsonld": {
+          "blocks": 0,
+          "valid": 0,
+          "invalid": 0
+        },
+        "heading_skips": [],
+        "a11y": {
+          "missing_alt_samples": [],
+          "unlabeled_control_samples": [],
+          "empty_link_or_button_count": 0,
+          "form_controls_total": 0,
+          "form_controls_missing_label": 0,
+          "contrast_pairs_checked": 0
+        },
+        "links": {
+          "checked": 0,
+          "skipped": false,
+          "broken_count": 0,
+          "broken": [],
+          "og_image_status": null,
+          "og_image_ok": null
+        }
+      }
+    }
+  },
+  "after": {
+    "gate_verdict": "fix_ready",
+    "fix_ready": true,
+    "fix_html": "<!-- add to <head> (replaces nothing — these tags are missing today) -->\n<meta name=\"description\" content=\"Example Domain is a reserved web page used in documentation examples. No signup, no service, no tracking — safe to link in docs and tests.\">\n<link rel=\"canonical\" href=\"https://example.com/\">\n<meta name=\"robots\" content=\"index, follow\">\n<meta property=\"og:title\" content=\"Example Domain — Documentation Example Page\">\n<meta property=\"og:description\" content=\"A reserved web page used in documentation examples. No signup, no service, no tracking.\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:url\" content=\"https://example.com/\">\n<meta property=\"og:image\" content=\"https://example.com/og-image.png\">\n<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta name=\"twitter:title\" content=\"Example Domain — Documentation Example Page\">\n<meta name=\"twitter:description\" content=\"A reserved web page used in documentation examples. No signup, no service, no tracking.\">\n<meta name=\"twitter:image\" content=\"https://example.com/og-image.png\">\n<script type=\"application/ld+json\">\n{\"@context\": \"https://schema.org\", \"@type\": \"WebSite\", \"name\": \"Example Domain\", \"url\": \"https://example.com/\"}\n</script>\n\n<!-- replace the 14-char title tag \"Example Domain\" with this 43-char title -->\n<title>Example Domain — Documentation Example Page</title>\n\n<!-- add one <h1> inside <body> -->\n<h1>Example Domain</h1>\n\n<!-- optional: verify the body text pair with check_color_contrast (see after.calls) -->\n<style>body { color: #333333; background-color: #f0f0f2; }</style>",
+    "fix_css": "body { color: #333333; background-color: #f0f0f2; }",
+    "calls": [
+      {
+        "seq": 2,
+        "tool": "check_color_contrast",
+        "arguments": {
+          "foreground": "#333333",
+          "background": "#f0f0f2",
+          "is_large_text": false
+        },
+        "is_error": false,
+        "note": "verify the body text pair proposed in fix_css",
+        "receipt": {
+          "tool": "check_color_contrast",
+          "service": "web-seo-a11y-mcp",
+          "service_version": "1.0.0",
+          "status": "ok",
+          "error_code": null,
+          "foreground": {
+            "input": "#333333",
+            "hex": "#333333",
+            "rgb": [
+              51,
+              51,
+              51
+            ]
+          },
+          "background": {
+            "input": "#f0f0f2",
+            "hex": "#f0f0f2",
+            "rgb": [
+              240,
+              240,
+              242
+            ]
+          },
+          "ratio": 11.1,
+          "is_large_text": false,
+          "thresholds": {
+            "aa_normal": 4.5,
+            "aa_large": 3.0,
+            "aaa_normal": 7.0,
+            "aaa_large": 4.5
+          },
+          "required_aa": 4.5,
+          "required_aaa": 7.0,
+          "aa_normal": true,
+          "aa_large": true,
+          "aaa_normal": true,
+          "aaa_large": true,
+          "passes_aa": true,
+          "passes_aaa": true,
+          "grade": "AAA",
+          "adjustment_hint": {
+            "needed": false,
+            "target": null,
+            "message": "Already meets WCAG AAA for this text size (11.1:1)."
+          },
+          "request_id": "ship-check-demo01-2-contrast",
+          "generated_at": "2026-12-23T01:30:47Z",
+          "_stored_receipt_note": "trimmed keys: upgrade, limitations"
+        }
+      }
+    ],
+    "contrast": {
+      "foreground": "#333333",
+      "background": "#f0f0f2",
+      "ratio": 11.1,
+      "is_large_text": false,
+      "passes_aa": true,
+      "passes_aaa": true,
+      "grade": "AAA",
+      "suggested_foreground": null,
+      "suggestion_message": "Already meets WCAG AAA for this text size (11.1:1)."
+    },
+    "what_changed": [
+      "<title> 14 chars \"Example Domain\" → 43 chars (rubric 30–60)",
+      "<meta name=\"description\"> missing → 138 chars (rubric 70–160)",
+      "h1_count 0 → 1 <h1> in <body>",
+      "og:title / og:description / og:url / og:image + twitter:card added (og:image 1200×630, absolute https URL)",
+      "canonical https://example.com/ + JSON-LD WebSite block added",
+      "body text pair #333333 on #f0f0f2 verified 11.1:1 → AAA (passes AA)"
+    ],
+    "recheck_note": "외부 페이지라 수정 후 재감사는 배포 후 audit_web_page(url)로 다시 돌려 verdict pass를 확인합니다.",
+    "receipt_line": "QA: ship-check ✎ needs_fix → fix ready · audit_web_page 60/100 (needs_fix) · issues 10 (0 high, 8 medium, 2 low) · links n/a (0 checked) · contrast #333333 on #f0f0f2 = 11.1:1 (AA pass) · 2 calls · web-seo-a11y-mcp 1.0.0 · 2026-12-23 UTC"
+  }
+}
