@@ -150,14 +150,42 @@
       "check_color_contrast"
     ],
     "apify_store": {
-      "actor": "joyleestudio/roblox-glb-spec-qa",
+      "paid_live": 4,
+      "slots_total": 5,
+      "actors": [
+        {
+          "id": "invoice-receipt-qa",
+          "actor": "joyleestudio/invoice-receipt-qa",
+          "url": "https://apify.com/joyleestudio/invoice-receipt-qa",
+          "build": "0.0.2"
+        },
+        {
+          "id": "cs-review-qa",
+          "actor": "joyleestudio/cs-review-qa",
+          "url": "https://apify.com/joyleestudio/cs-review-qa",
+          "build": "0.0.1"
+        },
+        {
+          "id": "web-seo-a11y",
+          "actor": "joyleestudio/web-seo-a11y",
+          "url": "https://apify.com/joyleestudio/web-seo-a11y",
+          "build": "0.0.3"
+        },
+        {
+          "id": "roblox-glb-spec-qa",
+          "actor": "joyleestudio/roblox-glb-spec-qa",
+          "url": "https://apify.com/joyleestudio/roblox-glb-spec-qa",
+          "build": "0.0.3"
+        }
+      ],
       "pay_per_event": {
         "single_usd": "0.02",
         "batch_usd": "0.08"
       },
-      "requires_apify_token": true
+      "requires_apify_token": true,
+      "note": "Paid checkout is live on the Apify Store for 4 of the 9 standard-rate tools ($0.02 per single check · $0.08 per 5-check batch, billed by Apify). Completion Receipt QA is priced per image ($0.90 per image · $4.50 per 5-image bundle) and is not on Apify."
     },
-    "honest_billing_note": "Prices are served in each server's upgrade envelope; payment enforcement belongs to the gateway layer and is not wired to a payment provider yet. The only paid-live checkout is the Apify Store actor for Roblox GLB Spec QA. MCPize listings are on the Free Community Catalog."
+    "honest_billing_note": "Prices are served in each server's upgrade envelope; payment enforcement belongs to the gateway layer and is not wired to a payment provider yet. Paid checkout is live on the Apify Store for 4 of the 9 standard-rate tools (Invoice & Receipt QA, CS & Review Safety QA, Web SEO, OG & WCAG Audit, Roblox GLB Spec QA) at $0.02 per single check · $0.08 per 5-check batch, billed by Apify. MCPize listings are on the Free Community Catalog."
   },
   "verification_summary": {
     "official_mcp_registry": {
@@ -194,9 +222,20 @@
       "note": "MCPize Free plan holds 5 servers and all 5 slots are used, so the other 5 servers are direct Render endpoints only (they remain Active in the Official MCP Registry and Healthy on Glama)."
     },
     "apify_store": {
-      "paid_live": 1,
+      "paid_live": 4,
       "slots_total": 5,
-      "actor": "joyleestudio/roblox-glb-spec-qa"
+      "actors": [
+        "joyleestudio/invoice-receipt-qa",
+        "joyleestudio/cs-review-qa",
+        "joyleestudio/web-seo-a11y",
+        "joyleestudio/roblox-glb-spec-qa"
+      ],
+      "urls": [
+        "https://apify.com/joyleestudio/invoice-receipt-qa",
+        "https://apify.com/joyleestudio/cs-review-qa",
+        "https://apify.com/joyleestudio/web-seo-a11y",
+        "https://apify.com/joyleestudio/roblox-glb-spec-qa"
+      ]
     }
   },
   "skills": [
@@ -485,7 +524,8 @@
         "slot": 1,
         "slots_total": 5,
         "endpoint": "https://joyleestudio--roblox-glb-spec-qa.apify.actor/mcp",
-        "note": "Published on the Apify Store with pay-per-event monetization ($0.02 per single check · $0.08 per batch of up to 5), KYC verified and PayPal payout set. Store search indexing can take up to 3 days. Direct endpoint calls require an Apify API token."
+        "note": "Published on the Apify Store with pay-per-event monetization ($0.02 per single check · $0.08 per batch of up to 5), KYC verified and PayPal payout set. Store search indexing can take up to 3 days. Direct endpoint calls require an Apify API token.",
+        "build": "0.0.3"
       }
     },
     {
@@ -526,7 +566,8 @@
       },
       "channels": [
         "mcpize",
-        "direct"
+        "direct",
+        "apify"
       ],
       "tool_names": [
         "audit_web_page",
@@ -573,6 +614,15 @@
         "url": "https://mcpize.com/mcp/webseoa11y",
         "status": "marketplace_listed",
         "note": "Listed in the MCPize Free Community Catalog."
+      },
+      "apify": {
+        "actor": "joyleestudio/web-seo-a11y",
+        "url": "https://apify.com/joyleestudio/web-seo-a11y",
+        "status": "published",
+        "slot": 4,
+        "build": "0.0.3",
+        "endpoint": "https://joyleestudio--web-seo-a11y.apify.actor/mcp",
+        "note": "Published on the Apify Store with pay-per-event monetization ($0.02 per single check · $0.08 per batch of up to 5). Direct endpoint calls require an Apify API token."
       }
     },
     {
@@ -857,7 +907,8 @@
       },
       "channels": [
         "mcpize",
-        "direct"
+        "direct",
+        "apify"
       ],
       "tool_names": [
         "audit_invoice_math",
@@ -907,6 +958,15 @@
         "url": "https://mcpize.com/mcp/invoicereceiptqa",
         "status": "direct_link_marketplace_review_pending",
         "note": "Live on MCPize by direct link; marketplace listing review pending (hidden from the MCPize catalogue during review)."
+      },
+      "apify": {
+        "actor": "joyleestudio/invoice-receipt-qa",
+        "url": "https://apify.com/joyleestudio/invoice-receipt-qa",
+        "status": "published",
+        "slot": 2,
+        "build": "0.0.2",
+        "endpoint": "https://joyleestudio--invoice-receipt-qa.apify.actor/mcp",
+        "note": "Published on the Apify Store with pay-per-event monetization ($0.02 per single check · $0.08 per batch of up to 5). Direct endpoint calls require an Apify API token."
       }
     },
     {
@@ -947,7 +1007,8 @@
       },
       "channels": [
         "mcpize",
-        "direct"
+        "direct",
+        "apify"
       ],
       "tool_names": [
         "audit_cs_reply",
@@ -996,6 +1057,15 @@
         "url": "https://mcpize.com/mcp/csreviewqa",
         "status": "direct_link_marketplace_review_pending",
         "note": "Live on MCPize by direct link; marketplace listing review pending (hidden from the MCPize catalogue during review)."
+      },
+      "apify": {
+        "actor": "joyleestudio/cs-review-qa",
+        "url": "https://apify.com/joyleestudio/cs-review-qa",
+        "status": "published",
+        "slot": 3,
+        "build": "0.0.1",
+        "endpoint": "https://joyleestudio--cs-review-qa.apify.actor/mcp",
+        "note": "Published on the Apify Store with pay-per-event monetization ($0.02 per single check · $0.08 per batch of up to 5). Direct endpoint calls require an Apify API token."
       }
     },
     {
@@ -1169,11 +1239,11 @@
   "faq": [
     {
       "question": "Are these MCP servers free?",
-      "answer": "Yes. Every server gives 3 free calls/day per account (UTC). After that: $0.02 per call or $0.08 per 5-call bundle (Completion Receipt QA: $0.90 per image, $4.50 per 5-image bundle; Global Size Converter bundle: 50 SKUs). check_color_contrast is always free. Honest billing note: prices are served in each server's upgrade envelope and payment enforcement is not wired to a payment provider yet; the only paid-live checkout is the Apify Store actor for Roblox GLB Spec QA."
+      "answer": "Yes. Every server gives 3 free calls/day per account (UTC). After that: $0.02 per call or $0.08 per 5-call bundle (Completion Receipt QA: $0.90 per image, $4.50 per 5-image bundle; Global Size Converter bundle: 50 SKUs). check_color_contrast is always free. Honest billing note: prices are served in each server's upgrade envelope and payment enforcement is not wired to a payment provider yet; paid checkout is live on the Apify Store for 4 of the 9 standard-rate tools (Invoice & Receipt QA, CS & Review Safety QA, Web SEO, OG & WCAG Audit, Roblox GLB Spec QA) at $0.02 per single check · $0.08 per 5-check batch, billed by Apify."
     },
     {
       "question": "Do I need an API key or an account?",
-      "answer": "No. The 10 direct Render endpoints are stateless Streamable HTTP at POST /mcp with no authentication and no API key for the free tier. Only the Apify Actor endpoint for Roblox GLB Spec QA requires an Apify API token."
+      "answer": "No. The 10 direct Render endpoints are stateless Streamable HTTP at POST /mcp with no authentication and no API key for the free tier. Only the Apify Actor endpoints for the 4 paid-live tools (Invoice & Receipt QA, CS & Review Safety QA, Web SEO, OG & WCAG Audit, Roblox GLB Spec QA) require an Apify API token."
     },
     {
       "question": "Do these servers call an LLM?",
@@ -1201,7 +1271,7 @@
     },
     {
       "question": "Are these servers in the Official MCP Registry and on Glama?",
-      "answer": "Yes. Official MCP Registry 10/10 Active (version 1.0.0, namespace io.github.imloveleejoy-code); Glama 10/10 Healthy with ownership verified, uptime 100.0% and TDQS grade A (3.9-4.6 / 5.0); MCPize 5 live, of which 3 are marketplace-listed (completionreceiptqa, robloxglbqamcp, webseoa11y) and 2 are direct link with Marketplace review pending (invoicereceiptqa, csreviewqa); Apify Store 1 paid live (roblox-glb-spec-qa). Status verified 2026-12-22 HST."
+      "answer": "Yes. Official MCP Registry 10/10 Active (version 1.0.0, namespace io.github.imloveleejoy-code); Glama 10/10 Healthy with ownership verified, uptime 100.0% and TDQS grade A (3.9-4.6 / 5.0); MCPize 5 live, of which 3 are marketplace-listed (completionreceiptqa, robloxglbqamcp, webseoa11y) and 2 are direct link with Marketplace review pending (invoicereceiptqa, csreviewqa); Apify Store 4 paid live (invoice-receipt-qa, cs-review-qa, web-seo-a11y, roblox-glb-spec-qa). Status verified 2026-12-22 HST."
     },
     {
       "question": "How do I connect these servers to Claude Desktop, Cursor, Claude Code or Codex?",
@@ -1277,7 +1347,8 @@
         "identifier": "io.github.imloveleejoy-code/roblox-glb-spec-qa",
         "sameAs": [
           "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/roblox-glb-spec-qa",
-          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Froblox-glb-spec-qa/versions/1.0.0"
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Froblox-glb-spec-qa/versions/1.0.0",
+          "https://apify.com/joyleestudio/roblox-glb-spec-qa"
         ],
         "publisher": {
           "@type": "Organization",
@@ -1310,7 +1381,8 @@
         "identifier": "io.github.imloveleejoy-code/web-seo-a11y",
         "sameAs": [
           "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/web-seo-a11y",
-          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fweb-seo-a11y/versions/1.0.0"
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fweb-seo-a11y/versions/1.0.0",
+          "https://apify.com/joyleestudio/web-seo-a11y"
         ],
         "publisher": {
           "@type": "Organization",
@@ -1449,7 +1521,8 @@
         "identifier": "io.github.imloveleejoy-code/invoice-receipt-qa",
         "sameAs": [
           "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/invoice-receipt-qa",
-          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Finvoice-receipt-qa/versions/1.0.0"
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Finvoice-receipt-qa/versions/1.0.0",
+          "https://apify.com/joyleestudio/invoice-receipt-qa"
         ],
         "publisher": {
           "@type": "Organization",
@@ -1485,7 +1558,8 @@
         "identifier": "io.github.imloveleejoy-code/cs-review-qa",
         "sameAs": [
           "https://glama.ai/mcp/connectors/io.github.imloveleejoy-code/cs-review-qa",
-          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcs-review-qa/versions/1.0.0"
+          "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.imloveleejoy-code%2Fcs-review-qa/versions/1.0.0",
+          "https://apify.com/joyleestudio/cs-review-qa"
         ],
         "publisher": {
           "@type": "Organization",
@@ -1577,7 +1651,7 @@
             "name": "Are these MCP servers free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every server gives 3 free calls/day per account (UTC). After that: $0.02 per call or $0.08 per 5-call bundle (Completion Receipt QA: $0.90 per image, $4.50 per 5-image bundle; Global Size Converter bundle: 50 SKUs). check_color_contrast is always free. Honest billing note: prices are served in each server's upgrade envelope and payment enforcement is not wired to a payment provider yet; the only paid-live checkout is the Apify Store actor for Roblox GLB Spec QA."
+              "text": "Yes. Every server gives 3 free calls/day per account (UTC). After that: $0.02 per call or $0.08 per 5-call bundle (Completion Receipt QA: $0.90 per image, $4.50 per 5-image bundle; Global Size Converter bundle: 50 SKUs). check_color_contrast is always free. Honest billing note: prices are served in each server's upgrade envelope and payment enforcement is not wired to a payment provider yet; paid checkout is live on the Apify Store for 4 of the 9 standard-rate tools (Invoice & Receipt QA, CS & Review Safety QA, Web SEO, OG & WCAG Audit, Roblox GLB Spec QA) at $0.02 per single check · $0.08 per 5-check batch, billed by Apify."
             }
           },
           {
@@ -1585,7 +1659,7 @@
             "name": "Do I need an API key or an account?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The 10 direct Render endpoints are stateless Streamable HTTP at POST /mcp with no authentication and no API key for the free tier. Only the Apify Actor endpoint for Roblox GLB Spec QA requires an Apify API token."
+              "text": "No. The 10 direct Render endpoints are stateless Streamable HTTP at POST /mcp with no authentication and no API key for the free tier. Only the Apify Actor endpoints for the 4 paid-live tools (Invoice & Receipt QA, CS & Review Safety QA, Web SEO, OG & WCAG Audit, Roblox GLB Spec QA) require an Apify API token."
             }
           },
           {
@@ -1641,7 +1715,7 @@
             "name": "Are these servers in the Official MCP Registry and on Glama?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Official MCP Registry 10/10 Active (version 1.0.0, namespace io.github.imloveleejoy-code); Glama 10/10 Healthy with ownership verified, uptime 100.0% and TDQS grade A (3.9-4.6 / 5.0); MCPize 5 live, of which 3 are marketplace-listed (completionreceiptqa, robloxglbqamcp, webseoa11y) and 2 are direct link with Marketplace review pending (invoicereceiptqa, csreviewqa); Apify Store 1 paid live (roblox-glb-spec-qa). Status verified 2026-12-22 HST."
+              "text": "Yes. Official MCP Registry 10/10 Active (version 1.0.0, namespace io.github.imloveleejoy-code); Glama 10/10 Healthy with ownership verified, uptime 100.0% and TDQS grade A (3.9-4.6 / 5.0); MCPize 5 live, of which 3 are marketplace-listed (completionreceiptqa, robloxglbqamcp, webseoa11y) and 2 are direct link with Marketplace review pending (invoicereceiptqa, csreviewqa); Apify Store 4 paid live (invoice-receipt-qa, cs-review-qa, web-seo-a11y, roblox-glb-spec-qa). Status verified 2026-12-22 HST."
             }
           },
           {
