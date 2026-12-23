@@ -1,7 +1,7 @@
 {
   "schema": "joyleestudio-mcp-directory/1.0",
-  "name": "MCPlix Agent Skills & MCP Directory",
-  "description": "Machine-readable directory of 10 live deterministic MCP servers and 3 drop-in Agent Skills from MCPlix. All servers are stateless Streamable HTTP (JSON-RPC 2.0), make no LLM calls, require no API key on the direct Render endpoints, and give 3 free calls/day.",
+  "name": "MCPLIX Agent Skills & MCP Directory",
+  "description": "Machine-readable directory of 10 live deterministic MCP servers and 3 drop-in Agent Skills from MCPLIX. All servers are stateless Streamable HTTP (JSON-RPC 2.0), make no LLM calls, require no API key on the direct Render endpoints, and give 3 free calls/day.",
   "homepage": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/",
   "manifest_url": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/.well-known/mcp.json",
   "manifest_mirror_url": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/mcp.json",
@@ -19,7 +19,7 @@
   "core_code": "Core server code is proprietary/private; this repository contains public documentation, schemas, and agent skills only.",
   "license": {
     "repository_docs_and_skills": "MIT",
-    "copyright": "Copyright (c) 2026 MCPlix",
+    "copyright": "Copyright (c) 2026 MCPLIX",
     "server_implementations": "Not included in this repository; proprietary and private."
   },
   "keywords": [
@@ -1214,10 +1214,10 @@
       {
         "@type": "WebSite",
         "@id": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/#website",
-        "name": "MCPlix Agent Skills & MCP Directory",
+        "name": "MCPLIX Agent Skills & MCP Directory",
         "url": "https://imloveleejoy-code.github.io/joyleestudio-agent-skills/",
         "inLanguage": "en",
-        "description": "Public documentation, schemas and drop-in Agent Skills for 10 live, deterministic MCP servers from MCPlix: invoice QA, CS reply safety, web SEO/OG/WCAG audit, Roblox GLB & UGC policy QA, image QA, YouTube hook analysis, size conversion, kitchen calculator and woodworking calculator."
+        "description": "Public documentation, schemas and drop-in Agent Skills for 10 live, deterministic MCP servers from MCPLIX: invoice QA, CS reply safety, web SEO/OG/WCAG audit, Roblox GLB & UGC policy QA, image QA, YouTube hook analysis, size conversion, kitchen calculator and woodworking calculator."
       },
       {
         "@type": "SoftwareApplication",
@@ -1248,7 +1248,7 @@
         ],
         "publisher": {
           "@type": "Organization",
-          "name": "MCPlix",
+          "name": "MCPLIX",
           "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
         }
       },
@@ -1281,7 +1281,7 @@
         ],
         "publisher": {
           "@type": "Organization",
-          "name": "MCPlix",
+          "name": "MCPLIX",
           "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
         }
       },
@@ -1314,7 +1314,7 @@
         ],
         "publisher": {
           "@type": "Organization",
-          "name": "MCPlix",
+          "name": "MCPLIX",
           "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
         }
       },
@@ -1347,7 +1347,7 @@
         ],
         "publisher": {
           "@type": "Organization",
-          "name": "MCPlix",
+          "name": "MCPLIX",
           "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
         }
       },
@@ -1381,7 +1381,7 @@
         ],
         "publisher": {
           "@type": "Organization",
-          "name": "MCPlix",
+          "name": "MCPLIX",
           "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
         }
       },
@@ -1417,7 +1417,7 @@
         ],
         "publisher": {
           "@type": "Organization",
-          "name": "MCPlix",
+          "name": "MCPLIX",
           "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
         }
       },
@@ -1453,7 +1453,7 @@
         ],
         "publisher": {
           "@type": "Organization",
-          "name": "MCPlix",
+          "name": "MCPLIX",
           "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
         }
       },
@@ -1489,7 +1489,7 @@
         ],
         "publisher": {
           "@type": "Organization",
-          "name": "MCPlix",
+          "name": "MCPLIX",
           "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
         }
       },
@@ -1525,7 +1525,7 @@
         ],
         "publisher": {
           "@type": "Organization",
-          "name": "MCPlix",
+          "name": "MCPLIX",
           "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
         }
       },
@@ -1561,7 +1561,7 @@
         ],
         "publisher": {
           "@type": "Organization",
-          "name": "MCPlix",
+          "name": "MCPLIX",
           "url": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
         }
       },
