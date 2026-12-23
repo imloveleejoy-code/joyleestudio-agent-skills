@@ -477,7 +477,7 @@
         "validate_roblox_glb",
         "validate_roblox_glb_batch"
       ],
-      "call_when": "A Roblox accessory or prop .glb is about to be uploaded and you need a documented-spec check (4,000-triangle rigid accessory budget, single mesh & material, embedded textures <=1024, UVs, normals, bounding box, GLB integrity) before Roblox Studio.",
+      "call_when": "A Roblox accessory or prop .glb is about to be uploaded and you need a documented-spec check (4,000-triangle rigid accessory budget, single mesh & material, embedded textures <=1024x1024 MCPlix optimization target (Roblox official max 2048x2048), UVs, normals, bounding box, GLB integrity) before Roblox Studio.",
       "keywords": [
         "roblox-glb",
         "glb-validator",
@@ -1267,7 +1267,7 @@
     },
     {
       "question": "Is there a Roblox GLB and UGC validator MCP?",
-      "answer": "Yes, two. Roblox GLB Spec QA (roblox-glb-spec-qa, validate_roblox_glb) checks the .glb file itself: 4,000-triangle rigid accessory budget, single mesh and material, textures up to 1024, UVs, normals, bounding box and 9 asset types. Roblox UGC Policy QA (roblox-ugc-policy) checks the policy layer: audit_ugc_metadata, validate_attachment_category, check_texture_policy, triage_ugc_rejection and calc_ugc_robux_net. Neither is affiliated with or endorsed by Roblox Corporation."
+      "answer": "Yes, two. Roblox GLB Spec QA (roblox-glb-spec-qa, validate_roblox_glb) checks the .glb file itself: 4,000-triangle rigid accessory budget, single mesh and material, textures at the <=1024x1024 MCPlix optimization target (Roblox official max 2048x2048), UVs, normals, bounding box and 9 asset types. Roblox UGC Policy QA (roblox-ugc-policy) checks the policy layer: audit_ugc_metadata, validate_attachment_category, check_texture_policy, triage_ugc_rejection and calc_ugc_robux_net. Neither is affiliated with or endorsed by Roblox Corporation."
     },
     {
       "question": "Are these servers in the Official MCP Registry and on Glama?",
@@ -1707,7 +1707,7 @@
             "name": "Is there a Roblox GLB and UGC validator MCP?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, two. Roblox GLB Spec QA (roblox-glb-spec-qa, validate_roblox_glb) checks the .glb file itself: 4,000-triangle rigid accessory budget, single mesh and material, textures up to 1024, UVs, normals, bounding box and 9 asset types. Roblox UGC Policy QA (roblox-ugc-policy) checks the policy layer: audit_ugc_metadata, validate_attachment_category, check_texture_policy, triage_ugc_rejection and calc_ugc_robux_net. Neither is affiliated with or endorsed by Roblox Corporation."
+              "text": "Yes, two. Roblox GLB Spec QA (roblox-glb-spec-qa, validate_roblox_glb) checks the .glb file itself: 4,000-triangle rigid accessory budget, single mesh and material, textures at the <=1024x1024 MCPlix optimization target (Roblox official max 2048x2048), UVs, normals, bounding box and 9 asset types. Roblox UGC Policy QA (roblox-ugc-policy) checks the policy layer: audit_ugc_metadata, validate_attachment_category, check_texture_policy, triage_ugc_rejection and calc_ugc_robux_net. Neither is affiliated with or endorsed by Roblox Corporation."
             }
           },
           {
