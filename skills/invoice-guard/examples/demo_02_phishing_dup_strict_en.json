@@ -1,0 +1,933 @@
+{
+  "schema": "invoice-guard-demo/1.0",
+  "demo_id": "demo_02_phishing_dup_strict_en",
+  "title": "피싱 '입금 계좌 변경' 메일 + 중복 청구 → strict 차단 → HOLD (영어)",
+  "title_en": "Phishing 'bank account changed' email + duplicate charges → strict blocks → HOLD (English)",
+  "lang": "en",
+  "scenario": "remittance_change_hold",
+  "endpoint": "https://invoice-receipt-qa-mcp.onrender.com/mcp",
+  "registry_id": "io.github.imloveleejoy-code/invoice-receipt-qa",
+  "captured_at_utc": "2026-12-23T01:26:00Z",
+  "server_versions": {
+    "service_version": "1.0.0",
+    "engine_version": "1.0.0"
+  },
+  "synthetic_notice": "All sender/reply-to addresses, vendor domains and transaction rows are synthetic phishing-demo data (acme-invoice.net, acme-payments.com, acmeprinting.com). The routing number 021000021 is a public example routing number. No real person's PII or bank account is present.",
+  "before": {
+    "calls": [
+      {
+        "seq": 1,
+        "tool": "screen_invoice_fraud",
+        "arguments": {
+          "sender_email": "billing@acme-invoice.net",
+          "expected_domain": "acmeprinting.com",
+          "reply_to": "accounts@acme-payments.com",
+          "lang": "en",
+          "strict": true
+        },
+        "is_error": true,
+        "arguments_omitted": [
+          "text"
+        ],
+        "note": "strict=true: fail-closed block receipt (isError=true)",
+        "receipt": {
+          "tool": "screen_invoice_fraud",
+          "service": "invoice-receipt-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "invoice-guard-demo02-1-fraud-strict-block",
+          "status": "error",
+          "verdict": "error",
+          "score": 0,
+          "lang": "en",
+          "error": {
+            "code": "fraud_risk_blocked_in_strict_mode",
+            "message": "strict=true: the message has fraud risk signals (verdict above low_risk), so a structured error is returned so the payment workflow can halt.",
+            "details": {
+              "risk_score": 90,
+              "verdict": "high_risk",
+              "signal_codes": [
+                "urgency_language",
+                "threat_language",
+                "bank_account_change",
+                "secrecy_bypass",
+                "domain_mismatch",
+                "reply_to_mismatch"
+              ]
+            }
+          },
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      },
+      {
+        "seq": 2,
+        "tool": "screen_invoice_fraud",
+        "arguments": {
+          "sender_email": "billing@acme-invoice.net",
+          "expected_domain": "acmeprinting.com",
+          "reply_to": "accounts@acme-payments.com",
+          "lang": "en",
+          "strict": false
+        },
+        "is_error": false,
+        "arguments_omitted": [
+          "text"
+        ],
+        "note": "strict=false: same message, full signals + evidence for the hold report",
+        "receipt": {
+          "tool": "screen_invoice_fraud",
+          "service": "invoice-receipt-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "invoice-guard-demo02-2-fraud-detail",
+          "status": "ok",
+          "verdict": "high_risk",
+          "score": 90,
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "text_length": 231,
+            "text_preview": "URGENT: Final notice - invoice #A-2041 is overdue. Our bank account has changed; please wire the payment immediately to the new account (new routing number 021000021). Keep this confidential and do no",
+            "sender_email": "billing@acme-invoice.net",
+            "reply_to": "accounts@acme-payments.com",
+            "expected_domain": "acmeprinting.com",
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "risk_score": 90,
+            "risk_level": "high_risk",
+            "signal_count": 6,
+            "signals": [
+              {
+                "code": "bank_account_change",
+                "rule_id": "IR-FRAUD-03",
+                "category": "payment_details",
+                "weight": 30,
+                "evidence": "Our bank account has changed"
+              },
+              {
+                "code": "threat_language",
+                "rule_id": "IR-FRAUD-02",
+                "category": "pressure",
+                "weight": 20,
+                "evidence": "overdue"
+              },
+              {
+                "code": "secrecy_bypass",
+                "rule_id": "IR-FRAUD-12",
+                "category": "pressure",
+                "weight": 18,
+                "evidence": "Keep this confidential"
+              },
+              {
+                "code": "reply_to_mismatch",
+                "rule_id": "IR-FRAUD-09",
+                "category": "identity",
+                "weight": 16,
+                "evidence": "billing@acme-invoice.net → reply-to accounts@acme-payments.com"
+              },
+              {
+                "code": "domain_mismatch",
+                "rule_id": "IR-FRAUD-07",
+                "category": "identity",
+                "weight": 14,
+                "evidence": "billing@acme-invoice.net"
+              },
+              {
+                "code": "urgency_language",
+                "rule_id": "IR-FRAUD-01",
+                "category": "pressure",
+                "weight": 12,
+                "evidence": "URGENT"
+              }
+            ],
+            "categories": {
+              "pressure": {
+                "score": 30,
+                "raw": 50,
+                "cap": 30,
+                "signals": 3
+              },
+              "payment_details": {
+                "score": 30,
+                "raw": 30,
+                "cap": 32,
+                "signals": 1
+              },
+              "payment_method": {
+                "score": 0,
+                "raw": 0,
+                "cap": 30,
+                "signals": 0
+              },
+              "identity": {
+                "score": 30,
+                "raw": 30,
+                "cap": 42,
+                "signals": 2
+              },
+              "technical": {
+                "score": 0,
+                "raw": 0,
+                "cap": 24,
+                "signals": 0
+              },
+              "amount": {
+                "score": 0,
+                "raw": 0,
+                "cap": 12,
+                "signals": 0
+              }
+            },
+            "positive_indicators": [],
+            "recommended_actions": [
+              "Do not send any payment or account details yet; hold the payment and report the message to your finance team and email provider.",
+              "Verify any bank-detail or sender change by phone using a number you already have on file — never a number or link from this message.",
+              "Do not let deadlines or threats rush the payment; confirm the debt and amount independently."
+            ],
+            "summary": "High fraud risk (risk score 90/100): 6 red flag(s) found. Do not pay or change bank details until you verify by phone using a number you already have on file.",
+            "disclaimer": "Rule-based red-flag screening only; this is not a fraud determination or legal advice. Always verify payment or bank-detail changes by phone using a number you already have on file.",
+            "meta": {
+              "text_length": 231,
+              "has_sender_email": true,
+              "has_reply_to": true,
+              "has_expected_domain": true,
+              "sender_domain": "acme-invoice.net",
+              "source": "text_patterns+domain_checks"
+            }
+          },
+          "issues": [
+            {
+              "code": "bank_account_change",
+              "rule_id": "IR-FRAUD-03",
+              "severity": "high",
+              "category": "payment_details",
+              "weight": 30,
+              "evidence": "Our bank account has changed",
+              "message": "Request to change bank account, routing or IBAN details",
+              "fix": "Never update bank details from an email alone: call the vendor at a number you already have on file and verify the change."
+            },
+            {
+              "code": "threat_language",
+              "rule_id": "IR-FRAUD-02",
+              "severity": "high",
+              "category": "pressure",
+              "weight": 20,
+              "evidence": "overdue",
+              "message": "Threatening consequences (overdue, legal action, suspension)",
+              "fix": "Do not act on threats in the message; check your account or call the vendor using an independently found number."
+            },
+            {
+              "code": "secrecy_bypass",
+              "rule_id": "IR-FRAUD-12",
+              "severity": "medium",
+              "category": "pressure",
+              "weight": 18,
+              "evidence": "Keep this confidential",
+              "message": "Asks for secrecy or to skip verification",
+              "fix": "A real vendor never asks you to skip verification or keep an invoice secret — verify independently."
+            },
+            {
+              "code": "reply_to_mismatch",
+              "rule_id": "IR-FRAUD-09",
+              "severity": "medium",
+              "category": "identity",
+              "weight": 16,
+              "evidence": "billing@acme-invoice.net → reply-to accounts@acme-payments.com",
+              "message": "Reply-To (acme-payments.com) differs from the sender address (acme-invoice.net)",
+              "fix": "Do not reply to the Reply-To address; verify the sender through an independent channel."
+            },
+            {
+              "code": "domain_mismatch",
+              "rule_id": "IR-FRAUD-07",
+              "severity": "medium",
+              "category": "identity",
+              "weight": 14,
+              "evidence": "billing@acme-invoice.net",
+              "message": "Sender domain acme-invoice.net differs from the expected domain acmeprinting.com",
+              "fix": "Confirm whether the vendor legitimately uses acme-invoice.net; if not, treat the message as suspicious."
+            },
+            {
+              "code": "urgency_language",
+              "rule_id": "IR-FRAUD-01",
+              "severity": "medium",
+              "category": "pressure",
+              "weight": 12,
+              "evidence": "URGENT",
+              "message": "Urgent wording presses for a fast payment",
+              "fix": "Treat urgency as a red flag: confirm the deadline and amount directly with the vendor."
+            }
+          ],
+          "fix_summary": "Do not pay — 6 red flag(s), including: Request to change bank account, routing or IBAN details; Threatening consequences (overdue, legal action, suspension); Asks for secrecy or to skip verification. Verify by phone using a known number.",
+          "rule_ids": [
+            "IR-FRAUD-16",
+            "IR-FRAUD-03",
+            "IR-FRAUD-02",
+            "IR-FRAUD-12",
+            "IR-FRAUD-09",
+            "IR-FRAUD-07",
+            "IR-FRAUD-01",
+            "IR-FRAUD-17"
+          ],
+          "warnings": [
+            "Rule-based red-flag screening only — it is not a fraud determination or legal advice; a low_risk score is not proof that the message is legitimate."
+          ],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      },
+      {
+        "seq": 3,
+        "tool": "detect_duplicate_charges",
+        "arguments": {
+          "currency": "USD",
+          "transactions": [
+            {
+              "id": "t1",
+              "description": "ACME COFFEE #123",
+              "amount": "4.50",
+              "date": "2026-03-04"
+            },
+            {
+              "id": "t2",
+              "description": "ACME COFFEE #123",
+              "amount": "4.50",
+              "date": "2026-03-04"
+            },
+            {
+              "id": "t3",
+              "description": "Blue Bottle Coffee",
+              "amount": "12.00",
+              "date": "2026-03-04",
+              "reference": "INV-1001"
+            },
+            {
+              "id": "t4",
+              "description": "Blue Bottle Coffee",
+              "amount": "12.00",
+              "date": "2026-03-06",
+              "reference": "INV-1001"
+            }
+          ],
+          "lang": "en"
+        },
+        "is_error": false,
+        "receipt": {
+          "tool": "detect_duplicate_charges",
+          "service": "invoice-receipt-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "invoice-guard-demo02-3-duplicates",
+          "status": "ok",
+          "verdict": "duplicates_found",
+          "score": 100,
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "currency": "USD",
+            "date_window_days": 3,
+            "max_pairs": 50,
+            "transactions": [
+              {
+                "id": "t1",
+                "description": "ACME COFFEE #123",
+                "amount": "4.50",
+                "currency": "USD",
+                "date": "2026-03-04",
+                "reference": null
+              },
+              {
+                "id": "t2",
+                "description": "ACME COFFEE #123",
+                "amount": "4.50",
+                "currency": "USD",
+                "date": "2026-03-04",
+                "reference": null
+              },
+              {
+                "id": "t3",
+                "description": "Blue Bottle Coffee",
+                "amount": "12.00",
+                "currency": "USD",
+                "date": "2026-03-04",
+                "reference": "INV1001"
+              },
+              {
+                "id": "t4",
+                "description": "Blue Bottle Coffee",
+                "amount": "12.00",
+                "currency": "USD",
+                "date": "2026-03-06",
+                "reference": "INV1001"
+              }
+            ],
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "currency_default": "USD",
+            "date_window_days": 3,
+            "transaction_count": 4,
+            "analyzed": [
+              {
+                "currency": "USD",
+                "transactions": 4,
+                "amount": "33.00"
+              }
+            ],
+            "pairs": [
+              {
+                "a": {
+                  "index": 1,
+                  "id": "t1",
+                  "description": "ACME COFFEE #123",
+                  "amount": "4.50",
+                  "currency": "USD",
+                  "date": "2026-03-04",
+                  "reference": null
+                },
+                "b": {
+                  "index": 2,
+                  "id": "t2",
+                  "description": "ACME COFFEE #123",
+                  "amount": "4.50",
+                  "currency": "USD",
+                  "date": "2026-03-04",
+                  "reference": null
+                },
+                "risk": "high",
+                "type": "exact_duplicate",
+                "rule_ids": [
+                  "IR-DUP-02",
+                  "IR-DUP-05"
+                ],
+                "amount_at_risk": "4.50",
+                "currency": "USD",
+                "date_gap_days": 0,
+                "description_similarity": 1.0,
+                "reasons": [
+                  "same amount 4.50 USD",
+                  "same merchant 'acme coffee'",
+                  "same date 2026-03-04"
+                ],
+                "recommendation": "Likely duplicate charge — confirm only one charge posted and request a refund or dispute for 4.50 USD.",
+                "indices": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "a": {
+                  "index": 3,
+                  "id": "t3",
+                  "description": "Blue Bottle Coffee",
+                  "amount": "12.00",
+                  "currency": "USD",
+                  "date": "2026-03-04",
+                  "reference": "INV1001"
+                },
+                "b": {
+                  "index": 4,
+                  "id": "t4",
+                  "description": "Blue Bottle Coffee",
+                  "amount": "12.00",
+                  "currency": "USD",
+                  "date": "2026-03-06",
+                  "reference": "INV1001"
+                },
+                "risk": "high",
+                "type": "same_reference",
+                "rule_ids": [
+                  "IR-DUP-01",
+                  "IR-DUP-05"
+                ],
+                "amount_at_risk": "12.00",
+                "currency": "USD",
+                "date_gap_days": 2,
+                "description_similarity": 1.0,
+                "reasons": [
+                  "same reference 'INV1001'",
+                  "same amount 12.00 USD",
+                  "same merchant 'blue bottle coffee'",
+                  "dates 2 day(s) apart"
+                ],
+                "recommendation": "Likely duplicate charge — confirm only one charge posted and request a refund or dispute for 12.00 USD.",
+                "indices": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "pairs_total": 2,
+            "shown_pairs": 2,
+            "truncated": false,
+            "clusters": [
+              {
+                "cluster": 1,
+                "indices": [
+                  1,
+                  2
+                ],
+                "size": 2,
+                "currency": "USD",
+                "amount_at_risk": "4.50",
+                "risk": "high",
+                "type": "exact_duplicate",
+                "rule_ids": [
+                  "IR-DUP-02",
+                  "IR-DUP-05"
+                ]
+              },
+              {
+                "cluster": 2,
+                "indices": [
+                  3,
+                  4
+                ],
+                "size": 2,
+                "currency": "USD",
+                "amount_at_risk": "12.00",
+                "risk": "high",
+                "type": "same_reference",
+                "rule_ids": [
+                  "IR-DUP-01",
+                  "IR-DUP-05"
+                ]
+              }
+            ],
+            "savings": [
+              {
+                "currency": "USD",
+                "amount": "16.50",
+                "clusters": 2,
+                "duplicate_charges": 2
+              }
+            ],
+            "savings_total": "16.50",
+            "summary": "Found 2 high, 0 medium and 0 low risk duplicate pair(s) across 4 transaction(s)."
+          },
+          "issues": [
+            {
+              "code": "duplicate_charge_suspected",
+              "rule_id": "IR-DUP-02",
+              "severity": "high",
+              "field": "transactions[1]",
+              "indices": [
+                1,
+                2
+              ],
+              "risk": "high",
+              "type": "exact_duplicate",
+              "amount_at_risk": "4.50",
+              "currency": "USD",
+              "message": "Transactions #1 and #2 match as exact duplicate (same merchant, amount and date) (high risk).",
+              "fix": "Likely duplicate charge — confirm only one charge posted and request a refund or dispute for 4.50 USD."
+            },
+            {
+              "code": "duplicate_charge_suspected",
+              "rule_id": "IR-DUP-01",
+              "severity": "high",
+              "field": "transactions[3]",
+              "indices": [
+                3,
+                4
+              ],
+              "risk": "high",
+              "type": "same_reference",
+              "amount_at_risk": "12.00",
+              "currency": "USD",
+              "message": "Transactions #3 and #4 match as same reference with the same amount (high risk).",
+              "fix": "Likely duplicate charge — confirm only one charge posted and request a refund or dispute for 12.00 USD."
+            }
+          ],
+          "fix_summary": "Potential duplicate charges: USD 16.50 across 2 cluster(s) — confirm 2 duplicate charge(s) before paying or dispute them.",
+          "rule_ids": [
+            "IR-DUP-01",
+            "IR-DUP-02",
+            "IR-DUP-03",
+            "IR-DUP-04",
+            "IR-DUP-05",
+            "IR-DUP-06",
+            "IR-DUP-07"
+          ],
+          "warnings": [],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      },
+      {
+        "seq": 4,
+        "tool": "detect_duplicate_charges",
+        "arguments": {
+          "currency": "USD",
+          "transactions": [
+            {
+              "id": "u1",
+              "description": "Stars Cafe",
+              "amount": "7.80"
+            },
+            {
+              "id": "u2",
+              "description": "Stars Cafe",
+              "amount": "7.80"
+            }
+          ],
+          "lang": "en",
+          "strict": true
+        },
+        "is_error": true,
+        "note": "strict=true: only low-confidence candidates (missing date) → block receipt",
+        "receipt": {
+          "tool": "detect_duplicate_charges",
+          "service": "invoice-receipt-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "invoice-guard-demo02-4-dup-strict-block",
+          "status": "error",
+          "verdict": "error",
+          "score": 0,
+          "lang": "en",
+          "error": {
+            "code": "unverified_duplicate_blocked_in_strict_mode",
+            "message": "strict=true: only low-confidence duplicate candidates were found (a date or description is missing), so a structured error is returned instead of a receipt.",
+            "details": {
+              "verdict": "review_suggested",
+              "low_pairs": [
+                {
+                  "indices": [
+                    1,
+                    2
+                  ],
+                  "type": "possible_duplicate_missing_date"
+                }
+              ]
+            }
+          },
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      },
+      {
+        "seq": 5,
+        "tool": "normalize_financial_fields",
+        "arguments": {
+          "fields": [
+            {
+              "id": "invoice_date",
+              "kind": "date",
+              "value": "03/04/2026"
+            },
+            {
+              "id": "due_date",
+              "kind": "date",
+              "value": "03/04/2026"
+            },
+            {
+              "id": "amount_due",
+              "kind": "money",
+              "value": "$1,250.00"
+            }
+          ],
+          "default_currency": "USD",
+          "lang": "en"
+        },
+        "is_error": false,
+        "receipt": {
+          "tool": "normalize_financial_fields",
+          "service": "invoice-receipt-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "invoice-guard-demo02-5-normalize",
+          "status": "ok",
+          "verdict": "unverified",
+          "score": 67,
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "default_country": null,
+            "default_currency": "USD",
+            "date_order": "auto",
+            "fields": [
+              {
+                "id": "invoice_date",
+                "kind": "date",
+                "input": "03/04/2026",
+                "country_hint": null
+              },
+              {
+                "id": "due_date",
+                "kind": "date",
+                "input": "03/04/2026",
+                "country_hint": null
+              },
+              {
+                "id": "amount_due",
+                "kind": "money",
+                "input": "$1,250.00",
+                "country_hint": null
+              }
+            ],
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "field_count": 3,
+            "fields": [
+              {
+                "id": "invoice_date",
+                "kind": "date",
+                "input": "03/04/2026",
+                "country_hint": null,
+                "status": "ambiguous",
+                "value": null,
+                "reason": "ambiguous_date",
+                "note": "'03/04/2026' can be read as either 3 April 2026 (day-first) or 4 March 2026 (month-first); it is not guessed. Pass date_order=day_first or month_first to resolve it explicitly.",
+                "notes": [],
+                "candidates": [
+                  {
+                    "iso": "2026-04-03",
+                    "iso_datetime": null,
+                    "order": "day_first",
+                    "display": "3 April 2026"
+                  },
+                  {
+                    "iso": "2026-03-04",
+                    "iso_datetime": null,
+                    "order": "month_first",
+                    "display": "4 March 2026"
+                  }
+                ],
+                "iso": null,
+                "iso_datetime": null,
+                "display": null,
+                "convention": null,
+                "order_source": null,
+                "ambiguous_input": true,
+                "confidence": 50
+              },
+              {
+                "id": "due_date",
+                "kind": "date",
+                "input": "03/04/2026",
+                "country_hint": null,
+                "status": "ambiguous",
+                "value": null,
+                "reason": "ambiguous_date",
+                "note": "'03/04/2026' can be read as either 3 April 2026 (day-first) or 4 March 2026 (month-first); it is not guessed. Pass date_order=day_first or month_first to resolve it explicitly.",
+                "notes": [],
+                "candidates": [
+                  {
+                    "iso": "2026-04-03",
+                    "iso_datetime": null,
+                    "order": "day_first",
+                    "display": "3 April 2026"
+                  },
+                  {
+                    "iso": "2026-03-04",
+                    "iso_datetime": null,
+                    "order": "month_first",
+                    "display": "4 March 2026"
+                  }
+                ],
+                "iso": null,
+                "iso_datetime": null,
+                "display": null,
+                "convention": null,
+                "order_source": null,
+                "ambiguous_input": true,
+                "confidence": 50
+              },
+              {
+                "id": "amount_due",
+                "kind": "money",
+                "input": "$1,250.00",
+                "country_hint": null,
+                "status": "resolved",
+                "value": "1250.00",
+                "reason": null,
+                "note": null,
+                "notes": [],
+                "candidates": [],
+                "currency": "USD",
+                "currency_source": "symbol",
+                "currency_token": "$",
+                "minor_units": 2,
+                "negative": false,
+                "decimal_separator": ".",
+                "thousands_separator": ",",
+                "separator_style": "dot_decimal",
+                "rounded": false,
+                "confidence": 100
+              }
+            ],
+            "counts": {
+              "resolved": 1,
+              "ambiguous": 2,
+              "unverified": 0,
+              "invalid": 0
+            },
+            "unresolved_ids": [
+              "invoice_date",
+              "due_date"
+            ],
+            "default_country": null,
+            "default_currency": "USD",
+            "date_order": "auto",
+            "summary": "Normalized 1 of 3 field(s); 2 need review (ambiguous/unverified/invalid)."
+          },
+          "issues": [
+            {
+              "code": "ambiguous_date",
+              "rule_id": "IR-NORM-03",
+              "severity": "medium",
+              "field": "fields[0]",
+              "id": "invoice_date",
+              "status": "ambiguous",
+              "message": "'03/04/2026' is an ambiguous date: it could be 2026-04-03 (day_first) or 2026-03-04 (month_first). It was not guessed.",
+              "fix": "Confirm whether it is 2026-04-03 (day_first) or 2026-03-04 (month_first), or re-run with date_order='day_first' or 'month_first' (field id 'invoice_date')."
+            },
+            {
+              "code": "ambiguous_date",
+              "rule_id": "IR-NORM-03",
+              "severity": "medium",
+              "field": "fields[1]",
+              "id": "due_date",
+              "status": "ambiguous",
+              "message": "'03/04/2026' is an ambiguous date: it could be 2026-04-03 (day_first) or 2026-03-04 (month_first). It was not guessed.",
+              "fix": "Confirm whether it is 2026-04-03 (day_first) or 2026-03-04 (month_first), or re-run with date_order='day_first' or 'month_first' (field id 'due_date')."
+            }
+          ],
+          "fix_summary": "2 of 3 field(s) need review: invoice_date (2026-04-03/2026-03-04); due_date (2026-04-03/2026-03-04).",
+          "rule_ids": [
+            "IR-NORM-01",
+            "IR-NORM-02",
+            "IR-NORM-03",
+            "IR-NORM-04",
+            "IR-NORM-05",
+            "IR-NORM-06",
+            "IR-NORM-07",
+            "IR-NORM-08",
+            "IR-NORM-09",
+            "IR-NORM-10"
+          ],
+          "warnings": [],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      }
+    ],
+    "gate_verdict": "hold",
+    "fraud": {
+      "verdict": "high_risk",
+      "risk_score": 90,
+      "risk_level": "high_risk",
+      "signal_count": 6,
+      "signal_codes": [
+        "bank_account_change",
+        "threat_language",
+        "secrecy_bypass",
+        "reply_to_mismatch",
+        "domain_mismatch",
+        "urgency_language"
+      ],
+      "summary": "High fraud risk (risk score 90/100): 6 red flag(s) found. Do not pay or change bank details until you verify by phone using a number you already have on file."
+    },
+    "duplicates": {
+      "verdict": "duplicates_found",
+      "score": 100,
+      "pairs_total": 2,
+      "clusters": [
+        {
+          "cluster": 1,
+          "indices": [
+            1,
+            2
+          ],
+          "size": 2,
+          "type": "exact_duplicate",
+          "risk": "high",
+          "amount_at_risk": "4.50",
+          "currency": "USD"
+        },
+        {
+          "cluster": 2,
+          "indices": [
+            3,
+            4
+          ],
+          "size": 2,
+          "type": "same_reference",
+          "risk": "high",
+          "amount_at_risk": "12.00",
+          "currency": "USD"
+        }
+      ],
+      "savings_total": "16.50",
+      "summary": "Found 2 high, 0 medium and 0 low risk duplicate pair(s) across 4 transaction(s)."
+    },
+    "normalize": {
+      "verdict": "unverified",
+      "score": 67,
+      "counts": {
+        "resolved": 1,
+        "ambiguous": 2,
+        "unverified": 0,
+        "invalid": 0
+      },
+      "unresolved_ids": [
+        "invoice_date",
+        "due_date"
+      ],
+      "summary": "Normalized 1 of 3 field(s); 2 need review (ambiguous/unverified/invalid)."
+    },
+    "strict_blocks": [
+      {
+        "tool": "screen_invoice_fraud",
+        "error_code": "fraud_risk_blocked_in_strict_mode",
+        "details": {
+          "risk_score": 90,
+          "verdict": "high_risk",
+          "signal_codes": [
+            "urgency_language",
+            "threat_language",
+            "bank_account_change",
+            "secrecy_bypass",
+            "domain_mismatch",
+            "reply_to_mismatch"
+          ]
+        }
+      },
+      {
+        "tool": "detect_duplicate_charges",
+        "error_code": "unverified_duplicate_blocked_in_strict_mode",
+        "details": {
+          "verdict": "review_suggested",
+          "low_pairs": [
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "type": "possible_duplicate_missing_date"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "after": {
+    "calls": [],
+    "gate_verdict": "hold",
+    "hold_reasons": [
+      "fraud high_risk 90/100 — 6 signals: bank_account_change, threat_language, secrecy_bypass, reply_to_mismatch, domain_mismatch, urgency_language",
+      "strict block: fraud_risk_blocked_in_strict_mode (strict=true receipt isError)",
+      "strict block: unverified_duplicate_blocked_in_strict_mode (low-confidence duplicates, missing date)",
+      "duplicates_found: 2 clusters, 16.50 USD recoverable",
+      "normalize unverified: invoice_date / due_date '03/04/2026' ambiguous (day-first vs month-first) — never guessed"
+    ],
+    "what_to_do": [
+      "Do not pay or change bank details from this e-mail. Call the vendor on a number you already have on file.",
+      "Do not reply to the Reply-To address; the sender domain differs from the expected domain.",
+      "Dispute the duplicate charges with the card issuer (exact duplicate + same-reference duplicate).",
+      "Confirm the date order (month_first for US) before using the invoice date / due date."
+    ],
+    "receipt_line": "QA: invoice-guard ⛔ hold · audit_invoice_math n/a · duplicates duplicates_found (100/100) · fraud high_risk (90/100) · normalize unverified (67/100) · margin n/a · 5 calls · invoice-receipt-qa 1.0.0 · 2026-12-23 UTC"
+  }
+}

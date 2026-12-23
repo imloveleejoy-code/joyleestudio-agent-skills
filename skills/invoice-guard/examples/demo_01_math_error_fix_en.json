@@ -1,0 +1,596 @@
+{
+  "schema": "invoice-guard-demo/1.0",
+  "demo_id": "demo_01_math_error_fix_en",
+  "title": "2 × 19.99 = 40.00 검산 오류 → needs_fix → 수정 후 pass (영어 송장)",
+  "title_en": "Invoice math error 2 × 19.99 = 40.00 → needs_fix → corrected invoice passes (English)",
+  "lang": "en",
+  "scenario": "payable_invoice",
+  "endpoint": "https://invoice-receipt-qa-mcp.onrender.com/mcp",
+  "registry_id": "io.github.imloveleejoy-code/invoice-receipt-qa",
+  "captured_at_utc": "2026-12-23T01:26:00Z",
+  "server_versions": {
+    "service_version": "1.0.0",
+    "engine_version": "1.0.0"
+  },
+  "synthetic_notice": "Northwind Office Supply, billing@northwind-office.com, invoice #A-1042 and all amounts are synthetic demo data. No real person's PII, card, national ID or bank account is present.",
+  "document": {
+    "invoice_id": "INV-A-1042",
+    "vendor": "Northwind Office Supply",
+    "currency": "USD",
+    "stated_total": "43.20",
+    "stated_subtotal": "40.00"
+  },
+  "before": {
+    "calls": [
+      {
+        "seq": 1,
+        "tool": "screen_invoice_fraud",
+        "arguments": {
+          "sender_email": "billing@northwind-office.com",
+          "expected_domain": "northwind-office.com",
+          "lang": "en"
+        },
+        "is_error": false,
+        "arguments_omitted": [
+          "text"
+        ],
+        "receipt": {
+          "tool": "screen_invoice_fraud",
+          "service": "invoice-receipt-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "invoice-guard-demo01-1-fraud",
+          "status": "ok",
+          "verdict": "low_risk",
+          "score": 0,
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "text_length": 266,
+            "text_preview": "Hello, this is the billing team at Northwind Office Supply. Invoice #A-1042 for 2 x Notebook (A5) is attached: subtotal $40.00, sales tax 8% $3.20, total due $43.20 by January 15, 2027. Please pay by ",
+            "sender_email": "billing@northwind-office.com",
+            "reply_to": null,
+            "expected_domain": "northwind-office.com",
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "risk_score": 0,
+            "risk_level": "low_risk",
+            "signal_count": 0,
+            "signals": [],
+            "categories": {
+              "pressure": {
+                "score": 0,
+                "raw": 0,
+                "cap": 30,
+                "signals": 0
+              },
+              "payment_details": {
+                "score": 0,
+                "raw": 0,
+                "cap": 32,
+                "signals": 0
+              },
+              "payment_method": {
+                "score": 0,
+                "raw": 0,
+                "cap": 30,
+                "signals": 0
+              },
+              "identity": {
+                "score": 0,
+                "raw": 0,
+                "cap": 42,
+                "signals": 0
+              },
+              "technical": {
+                "score": 0,
+                "raw": 0,
+                "cap": 24,
+                "signals": 0
+              },
+              "amount": {
+                "score": 0,
+                "raw": 0,
+                "cap": 12,
+                "signals": 0
+              }
+            },
+            "positive_indicators": [
+              {
+                "code": "sender_domain_matches_expected",
+                "message": "Sender domain northwind-office.com matches expected domain northwind-office.com."
+              }
+            ],
+            "recommended_actions": [
+              "No common red flags found. Still verify unexpected invoices or new payment instructions with the vendor."
+            ],
+            "summary": "No common invoice-fraud red flags detected (risk score 0/100). Rule-based screening only — still verify unexpected requests.",
+            "disclaimer": "Rule-based red-flag screening only; this is not a fraud determination or legal advice. Always verify payment or bank-detail changes by phone using a number you already have on file.",
+            "meta": {
+              "text_length": 266,
+              "has_sender_email": true,
+              "has_reply_to": false,
+              "has_expected_domain": true,
+              "sender_domain": "northwind-office.com",
+              "source": "text_patterns+domain_checks"
+            }
+          },
+          "issues": [],
+          "fix_summary": null,
+          "rule_ids": [
+            "IR-FRAUD-16",
+            "IR-FRAUD-17"
+          ],
+          "warnings": [
+            "Rule-based red-flag screening only — it is not a fraud determination or legal advice; a low_risk score is not proof that the message is legitimate."
+          ],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      },
+      {
+        "seq": 2,
+        "tool": "detect_duplicate_charges",
+        "arguments": {
+          "currency": "USD",
+          "transactions": [
+            {
+              "id": "pay-1",
+              "description": "Northwind Office Supply",
+              "amount": "43.20",
+              "date": "2026-12-18",
+              "reference": "INV-A-1042"
+            }
+          ],
+          "lang": "en"
+        },
+        "is_error": false,
+        "receipt": {
+          "tool": "detect_duplicate_charges",
+          "service": "invoice-receipt-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "invoice-guard-demo01-2-duplicates",
+          "status": "ok",
+          "verdict": "clean",
+          "score": 0,
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "currency": "USD",
+            "date_window_days": 3,
+            "max_pairs": 50,
+            "transactions": [
+              {
+                "id": "pay-1",
+                "description": "Northwind Office Supply",
+                "amount": "43.20",
+                "currency": "USD",
+                "date": "2026-12-18",
+                "reference": "INVA1042"
+              }
+            ],
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "currency_default": "USD",
+            "date_window_days": 3,
+            "transaction_count": 1,
+            "analyzed": [
+              {
+                "currency": "USD",
+                "transactions": 1,
+                "amount": "43.20"
+              }
+            ],
+            "pairs": [],
+            "pairs_total": 0,
+            "shown_pairs": 0,
+            "truncated": false,
+            "clusters": [],
+            "savings": [],
+            "savings_total": null,
+            "summary": "No duplicate charges found across 1 transaction(s)."
+          },
+          "issues": [],
+          "fix_summary": null,
+          "rule_ids": [
+            "IR-DUP-01",
+            "IR-DUP-02",
+            "IR-DUP-03",
+            "IR-DUP-04",
+            "IR-DUP-05",
+            "IR-DUP-06",
+            "IR-DUP-07"
+          ],
+          "warnings": [],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      },
+      {
+        "seq": 3,
+        "tool": "audit_invoice_math",
+        "arguments": {
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Notebook (A5)",
+              "qty": 2,
+              "unit_price": "19.99",
+              "line_total": "40.00"
+            }
+          ],
+          "subtotal": "40.00",
+          "tax_rate": "8",
+          "tax_amount": "3.20",
+          "total": "43.20",
+          "lang": "en"
+        },
+        "is_error": false,
+        "receipt": {
+          "tool": "audit_invoice_math",
+          "service": "invoice-receipt-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "invoice-guard-demo01-3-audit-before",
+          "status": "ok",
+          "verdict": "needs_fix",
+          "score": 25,
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "currency": "USD",
+            "line_items": [
+              {
+                "description": "Notebook (A5)",
+                "qty": "2",
+                "unit_price": "19.99",
+                "line_total": "40.00"
+              }
+            ],
+            "subtotal": "40.00",
+            "discount": null,
+            "tax_rate": "8",
+            "tax_amount": "3.20",
+            "tax_base": "after_discount",
+            "taxable_shipping": false,
+            "shipping": "0.00",
+            "tip": "0.00",
+            "total": "43.20",
+            "tolerance": "0.01",
+            "rounding": "half_up",
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "currency": "USD",
+            "minor_units": 2,
+            "rounding": "half_up",
+            "tolerance": "0.01",
+            "line_count": 1,
+            "lines": [
+              {
+                "index": 1,
+                "description": "Notebook (A5)",
+                "qty": "2",
+                "unit_price": "19.99",
+                "computed_line_total": "39.98",
+                "stated_line_total": "40.00",
+                "difference": "0.02",
+                "status": "mismatch",
+                "fix": "Set line_items[0].line_total to 39.98 (2 x 19.99), or set unit_price to 20."
+              }
+            ],
+            "computed_subtotal": "39.98",
+            "stated_subtotal": "40.00",
+            "subtotal_difference": "0.02",
+            "subtotal_status": "mismatch",
+            "discount": {
+              "type": "none",
+              "value": null,
+              "computed_amount": "0.00",
+              "stated_amount": null,
+              "difference": null,
+              "status": "none",
+              "implied_percent": null
+            },
+            "tax_base": "after_discount",
+            "taxable_base": "39.98",
+            "tax_rate": "8",
+            "expected_tax": "3.20",
+            "stated_tax": "3.20",
+            "tax_difference": "0.00",
+            "tax_status": "pass",
+            "shipping": "0.00",
+            "tip": "0.00",
+            "taxable_shipping": false,
+            "computed_total": "43.18",
+            "stated_total": "43.20",
+            "total_difference": "0.02",
+            "total_status": "mismatch",
+            "formula": "39.98 - 0.00 + 3.20 + 0.00 + 0.00 = 43.18",
+            "checks": {
+              "performed": 4,
+              "passed": 1,
+              "failed": 3,
+              "unverified": 0
+            },
+            "checks_performed": [
+              "line_items[0].line_total",
+              "subtotal",
+              "tax_amount",
+              "total"
+            ],
+            "checks_unverified": [],
+            "summary": "3 of 4 checks failed (3 correction(s) needed)."
+          },
+          "issues": [
+            {
+              "code": "line_total_mismatch",
+              "rule_id": "IR-MATH-01",
+              "severity": "high",
+              "field": "line_items[0].line_total",
+              "index": 1,
+              "stated": "40.00",
+              "expected": "39.98",
+              "difference": "0.02",
+              "message": "Line 1 'Notebook (A5)' total is 40.00 but 2 x 19.99 = 39.98 (off by 0.02).",
+              "fix": "Set line_items[0].line_total to 39.98 (2 x 19.99), or set unit_price to 20."
+            },
+            {
+              "code": "subtotal_mismatch",
+              "rule_id": "IR-MATH-02",
+              "severity": "high",
+              "field": "subtotal",
+              "stated": "40.00",
+              "expected": "39.98",
+              "difference": "0.02",
+              "message": "Subtotal is 40.00 but the line totals add up to 39.98 (off by 0.02).",
+              "fix": "Set subtotal to 39.98 (sum of line totals) or correct the line items."
+            },
+            {
+              "code": "total_mismatch",
+              "rule_id": "IR-MATH-05",
+              "severity": "high",
+              "field": "total",
+              "stated": "43.20",
+              "expected": "43.18",
+              "difference": "0.02",
+              "message": "Total is 43.20 but subtotal - discount + tax + shipping + tip = 43.18 (off by 0.02).",
+              "fix": "Set total to 43.18 (subtotal 39.98 - discount 0.00 + tax 3.20 + shipping 0.00 + tip 0.00)."
+            }
+          ],
+          "fix_summary": "Correct 3 value(s): line_items[0].line_total → 39.98; subtotal → 39.98; total → 43.18.",
+          "rule_ids": [
+            "IR-CUR-01",
+            "IR-TOL-01",
+            "IR-MATH-01",
+            "IR-MATH-02",
+            "IR-MATH-03",
+            "IR-MATH-04",
+            "IR-MATH-05",
+            "IR-MATH-06"
+          ],
+          "warnings": [],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      }
+    ],
+    "gate_verdict": "needs_fix",
+    "audit": {
+      "verdict": "needs_fix",
+      "score": 25,
+      "issue_count": 3,
+      "issue_codes": [
+        "line_total_mismatch",
+        "subtotal_mismatch",
+        "total_mismatch"
+      ],
+      "fix_summary": "Correct 3 value(s): line_items[0].line_total → 39.98; subtotal → 39.98; total → 43.18.",
+      "checks": {
+        "performed": 4,
+        "passed": 1,
+        "failed": 3,
+        "unverified": 0
+      },
+      "computed_total": "43.18",
+      "stated_total": "43.20",
+      "summary": "3 of 4 checks failed (3 correction(s) needed)."
+    },
+    "duplicates": {
+      "verdict": "clean",
+      "score": 0,
+      "pairs_total": 0,
+      "clusters": [],
+      "savings_total": null,
+      "summary": "No duplicate charges found across 1 transaction(s)."
+    },
+    "fraud": {
+      "verdict": "low_risk",
+      "risk_score": 0,
+      "risk_level": "low_risk",
+      "signal_count": 0,
+      "signal_codes": [],
+      "summary": "No common invoice-fraud red flags detected (risk score 0/100). Rule-based screening only — still verify unexpected requests."
+    }
+  },
+  "after": {
+    "final_invoice": {
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Notebook (A5)",
+          "qty": 2,
+          "unit_price": "19.99",
+          "line_total": "39.98"
+        }
+      ],
+      "subtotal": "39.98",
+      "tax_rate": "8",
+      "tax_amount": "3.20",
+      "total": "43.18",
+      "lang": "en"
+    },
+    "calls": [
+      {
+        "seq": 4,
+        "tool": "audit_invoice_math",
+        "arguments": {
+          "currency": "USD",
+          "line_items": [
+            {
+              "description": "Notebook (A5)",
+              "qty": 2,
+              "unit_price": "19.99",
+              "line_total": "39.98"
+            }
+          ],
+          "subtotal": "39.98",
+          "tax_rate": "8",
+          "tax_amount": "3.20",
+          "total": "43.18",
+          "lang": "en"
+        },
+        "is_error": false,
+        "receipt": {
+          "tool": "audit_invoice_math",
+          "service": "invoice-receipt-qa",
+          "service_version": "1.0.0",
+          "engine_version": "1.0.0",
+          "request_id": "invoice-guard-demo01-4-audit-after",
+          "status": "ok",
+          "verdict": "pass",
+          "score": 100,
+          "lang": "en",
+          "strict": false,
+          "input": {
+            "currency": "USD",
+            "line_items": [
+              {
+                "description": "Notebook (A5)",
+                "qty": "2",
+                "unit_price": "19.99",
+                "line_total": "39.98"
+              }
+            ],
+            "subtotal": "39.98",
+            "discount": null,
+            "tax_rate": "8",
+            "tax_amount": "3.20",
+            "tax_base": "after_discount",
+            "taxable_shipping": false,
+            "shipping": "0.00",
+            "tip": "0.00",
+            "total": "43.18",
+            "tolerance": "0.01",
+            "rounding": "half_up",
+            "lang": "en",
+            "strict": false
+          },
+          "result": {
+            "currency": "USD",
+            "minor_units": 2,
+            "rounding": "half_up",
+            "tolerance": "0.01",
+            "line_count": 1,
+            "lines": [
+              {
+                "index": 1,
+                "description": "Notebook (A5)",
+                "qty": "2",
+                "unit_price": "19.99",
+                "computed_line_total": "39.98",
+                "stated_line_total": "39.98",
+                "difference": "0.00",
+                "status": "pass",
+                "fix": null
+              }
+            ],
+            "computed_subtotal": "39.98",
+            "stated_subtotal": "39.98",
+            "subtotal_difference": "0.00",
+            "subtotal_status": "pass",
+            "discount": {
+              "type": "none",
+              "value": null,
+              "computed_amount": "0.00",
+              "stated_amount": null,
+              "difference": null,
+              "status": "none",
+              "implied_percent": null
+            },
+            "tax_base": "after_discount",
+            "taxable_base": "39.98",
+            "tax_rate": "8",
+            "expected_tax": "3.20",
+            "stated_tax": "3.20",
+            "tax_difference": "0.00",
+            "tax_status": "pass",
+            "shipping": "0.00",
+            "tip": "0.00",
+            "taxable_shipping": false,
+            "computed_total": "43.18",
+            "stated_total": "43.18",
+            "total_difference": "0.00",
+            "total_status": "pass",
+            "formula": "39.98 - 0.00 + 3.20 + 0.00 + 0.00 = 43.18",
+            "checks": {
+              "performed": 4,
+              "passed": 4,
+              "failed": 0,
+              "unverified": 0
+            },
+            "checks_performed": [
+              "line_items[0].line_total",
+              "subtotal",
+              "tax_amount",
+              "total"
+            ],
+            "checks_unverified": [],
+            "summary": "All 4 checks pass — the invoice math is correct to 0.01 USD."
+          },
+          "issues": [],
+          "fix_summary": null,
+          "rule_ids": [
+            "IR-CUR-01",
+            "IR-TOL-01",
+            "IR-MATH-01",
+            "IR-MATH-02",
+            "IR-MATH-03",
+            "IR-MATH-04",
+            "IR-MATH-05",
+            "IR-MATH-06"
+          ],
+          "warnings": [],
+          "_stored_receipt_note": "trimmed keys: rules, free_taste, upgrade"
+        }
+      }
+    ],
+    "gate_verdict": "pass",
+    "audit": {
+      "verdict": "pass",
+      "score": 100,
+      "issue_count": 0,
+      "issue_codes": [],
+      "fix_summary": null,
+      "checks": {
+        "performed": 4,
+        "passed": 4,
+        "failed": 0,
+        "unverified": 0
+      },
+      "computed_total": "43.18",
+      "stated_total": "43.18",
+      "summary": "All 4 checks pass — the invoice math is correct to 0.01 USD."
+    },
+    "what_changed": [
+      "line_items[0].line_total 40.00 → 39.98 (2 × 19.99)",
+      "subtotal 40.00 → 39.98",
+      "total 43.20 → 43.18 (subtotal 39.98 − discount 0.00 + tax 3.20 + shipping 0.00 + tip 0.00)",
+      "세금은 그대로 3.20 — 8% of 39.98 = 3.1984 → 3.20 (half_up)"
+    ],
+    "receipt_line": "QA: invoice-guard ✎ needs_fix → fixed (rev 1) · audit_invoice_math 100/100 (pass) · duplicates clean (0/100) · fraud low_risk (0/100) · normalize n/a · margin n/a · 4 calls · invoice-receipt-qa 1.0.0 · 2026-12-23 UTC"
+  }
+}
