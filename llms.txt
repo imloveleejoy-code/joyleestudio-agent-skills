@@ -9,6 +9,8 @@ Status snapshot (verified 2026-12-22 HST): Official MCP Registry 10/10 Active (v
 
 ## Docs
 
+- [Live Invoice Guard synthetic smoke test](https://github.com/imloveleejoy-code/joyleestudio-agent-skills/blob/main/examples/invoice-guard-live-smoke-2026-12-24.md): maintainer-run direct MCP example, $100 stated vs $90 computed, returned needs_fix and exact $10 mismatch; not customer or paid usage.
+
 - [README — start here](https://imloveleejoy-code.github.io/joyleestudio-agent-skills/README.md): 10-second overview, 3 skills, 10 live endpoints, connect snippets for Claude Desktop / Cursor / Claude Code / Codex, pricing, license.
 - [Full agent guide — llms-full.txt](https://imloveleejoy-code.github.io/joyleestudio-agent-skills/llms-full.txt): every server's tools, triggers, measured Before→After receipts, call shapes, limits and connection methods.
 - [MCP directory manifest — .well-known/mcp.json](https://imloveleejoy-code.github.io/joyleestudio-agent-skills/.well-known/mcp.json): machine-readable JSON for all 10 endpoints (mirror: https://imloveleejoy-code.github.io/joyleestudio-agent-skills/mcp.json).
